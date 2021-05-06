@@ -1,0 +1,30 @@
+﻿<!DOCTYPE html>
+
+<html>
+<head>
+    <meta name="viewport" content="width=device-width" />
+    <title>@ViewBag.Title</title>
+    <partial name="_Links" />
+</head>
+<body data-col="2-columns" class="2-columns">
+    <div class="wrapper nav-collapsed menu-collapsed">
+
+        <partial name="_Sidebar" />
+        <partial name="_Navbar" />
+        <div class="main-panel">
+            <div class="main-content">
+                <div class="content-wrapper">
+                    <div class="container-fluid">
+                        @RenderBody()
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <partial name="_Aside" />
+    <partial name="_Scripts" />
+    @RenderSection("Scripts",required:false)
+</body>
+</html>

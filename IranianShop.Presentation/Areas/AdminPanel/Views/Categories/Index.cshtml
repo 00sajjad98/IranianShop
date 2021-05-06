@@ -1,0 +1,76 @@
+﻿@model IEnumerable<Category>
+
+@{
+    ViewData["Title"] = "دسته بندی گروه ها";
+    int counter = 1;
+}
+
+<section id="hoverable-rows">
+    <div class="row">
+        <div class="col-sm-12">
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-title-wrap bar-warning">
+                        <h4 class="card-title">مدیریت دسته بندی گروه ها</h4>
+                    </div>
+                    <p>
+                        <a onclick="ShowModal('افزودن دسته بندی','Categories','Create')" class="btn btn-outline-primary">افزودن دسته بندی</a>
+                    </p>
+                </div>
+                <div class="card-body">
+                    <div class="card-block">
+                        <table class="table">
+                            <thead>
+                                <tr>
+                                    <th>#</th>
+                                    <th>
+                                        @Html.DisplayNameFor(model => model.CategoryImage)
+                                    </th>
+                                    <th>
+                                        @Html.DisplayNameFor(model => model.CategoryName)
+                                    </th>
+                                    <th>
+                                        @Html.DisplayNameFor(model => model.DateModified)
+                                    </th>
+                                    <th></th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @foreach (var item in Model)
+                                {
+                                    <tr>
+
+                                        <td>
+                                            @(counter++)
+                                        </td>
+
+                                        <td>
+                                            <img src="~/Site/SitePhotos/Categories/ThumbnailPhoto/@item.CategoryImage" alt="@item.AltImage" />
+                                        </td>
+
+                                        <td>
+                                            @Html.DisplayFor(modelItem => item.CategoryName)
+                                        </td>
+
+                                        <td>
+                                            @item.DateModified.ToShamsi()
+                                        </td>
+
+                                        <td>
+                                            <a onclick="ShowModal('ویرایش دسته بندی', 'Categories', 'Edit', '@item.Id')" class="btn btn-warning"><i class="icon-note"></i></a>
+                                            <a onclick="ShowModal('حذف دسته بندی', 'Categories', 'Delete', '@item.Id')" class="btn btn-danger"><i class="icon-trash"></i></a>
+                                        </td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+@section Scripts{
+    <partial name="_Modal" />
+}

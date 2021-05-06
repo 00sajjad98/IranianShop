@@ -1,0 +1,38 @@
+﻿    <!--#region  Modal -->
+<div class="modal" id="Modal" tabindex="-1" role="dialog">
+    <div class="modal-dialog modal-dialog-centered  modal-dialog-scrollable" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title text-right"></h5>
+                <button type="button" class="btn btn-danger btn-sm text-center" onclick="CloseModal()"
+                        data-dismiss="modal">
+                    <span class="d-block mx-auto" style="margin-top: -4px">x</span>
+                </button>
+            </div>
+            <div class="modal-body">
+            </div>
+
+        </div>
+    </div>
+</div>
+<!--#endregion  End Modal -->
+
+<script>
+    function ShowModal(title, controllername, actionname, id) {
+        debugger;
+        $.get("/AdminPanel/" + controllername + "/" + actionname + "/" + id, function (result) {
+            $(".modal-body").html(result);
+            $(".modal-title").text(title);
+            $(".modal").slideDown(1200);
+        });
+    }
+
+    function CloseModal() {
+        $(".modal").slideUp(1200,
+            function () {
+                $(".modal-body").html(null);
+                $(".modal-title").text("");
+            });
+    }
+
+</script>

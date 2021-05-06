@@ -1,0 +1,116 @@
+﻿@model IEnumerable<Product>
+@{
+    ViewData["Title"] = "تمامی محصولات فروشگاه";
+    Layout = "~/Areas/AdminPanel/Views/Shared/_AdminLayout.cshtml";
+    int counter = 1;
+}
+
+<section id="hoverable-rows">
+    <div class="row">
+        <div class="col-sm-12">
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-title-wrap bar-warning">
+                        <h4 class="card-title">مدیریت محصولات</h4>
+
+                    </div> 
+                    <p>
+                        <a asp-action="Create" class="btn btn-outline-primary">افزودن محصول جدید</a>
+                    </p>
+                </div>
+                <div class="card-body">
+                    <div class="card-block">
+                        <table class="table table-hover">
+                            <thead>
+                                <tr>
+                                    <th>
+                                        #
+                                    </th>
+
+                                    <th>
+                                        @Html.DisplayNameFor(model => model.Image)
+                                    </th>
+
+                                    <th>
+                                        @Html.DisplayNameFor(model => model.ProductName)
+                                    </th>
+
+                                    <th>
+                                        @Html.DisplayNameFor(model => model.StarRate)
+                                    </th>
+
+                                    <th>
+                                        @Html.DisplayNameFor(model => model.Count)
+                                    </th>
+
+                                    <th>
+                                        @Html.DisplayNameFor(model => model.Price)
+                                    </th>
+
+                                    <th>
+                                        @Html.DisplayNameFor(model => model.DateCreated)
+                                    </th>
+
+                                    <th>
+                                        @Html.DisplayNameFor(model => model.DateModified)
+                                    </th>
+
+                                    <th></th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @foreach (var item in Model)
+                                {
+                                    <tr>
+                                        <th scope="row">
+                                            @(counter++)
+                                        </th>
+
+                                        <td>
+                                            <img src="/Site/SitePhotos/Products/ThumbnailPhoto/@item.Image" alt="@item.AltImage" class="img-xxl" />
+                                        </td>
+
+                                        <td>
+                                            @Html.DisplayFor(modelItem => item.ProductName)
+                                        </td>
+
+                                        <td>
+                                            @Html.DisplayFor(modelItem => item.StarRate)
+                                        </td>
+
+                                        <td>
+                                            @Html.DisplayFor(modelItem => item.Count)
+                                        </td>
+
+                                        <td>
+                                            @item.Price.ToString("#,0")
+                                        </td>
+
+                                        <td>
+                                            @item.DateCreated.ToShamsi()
+                                        </td>
+
+                                        <td>
+                                            @item.DateModified.ToShamsi()
+                                        </td>
+
+                                        <td>
+                                            <a asp-action="Edit" asp-route-id="@item.Id" class="btn btn-warning"><i class="icon-note"></i></a>
+                                            <a asp-action="Details" asp-route-id="@item.Id" class="btn btn-info"><i class="icon-info"></i></a>
+                                            <a onclick="ShowModal('حذف محصول', 'Products', 'Delete', '@item.Id')" class="btn btn-danger"><i class="icon-trash"></i></a>
+                                        </td>
+
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+@section Scripts{
+    <partial name="_Modal" />
+}

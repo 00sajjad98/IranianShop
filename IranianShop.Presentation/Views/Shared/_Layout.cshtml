@@ -1,0 +1,19 @@
+﻿<!DOCTYPE html>
+<html dir="rtl" lang="fa-IR">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"]</title>
+    <partial name="_Links" />
+</head>
+<body>
+    <partial name="_Header" />
+    <partial name="_Sidebar" />
+    @RenderSection("Slider", required: false)
+    <partial name="_SomeService" />
+    @RenderBody()
+    <partial name="_Footer" />
+</body>
+<partial name="_Scripts" />
+@RenderSection("Scripts", required: false)
+</html>

@@ -1,0 +1,16 @@
+﻿<script>
+     var message =@(TempData["alert"]is not null?Html.Raw(TempData["alert"]):null);
+
+    if (message != null) {
+        if (message.AlertType == "sweetAlert") {
+            swal.fire({
+                text: message.text,
+                title: message.title,
+                icon: message.AlertActionType
+            });
+        }
+        else {
+            toastr[message.AlertActionType](message.text, message.title, { timeOut: 5000, showMethod: "slideDown", hideMethod: "slideUp", closeButton: true, });
+        }
+    }
+</script>

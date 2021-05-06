@@ -1,0 +1,50 @@
+﻿@model Category
+
+@{
+    ViewData["Title"] = "ویرایش دسته بندی";
+}
+
+<div class="row justify-content-md-center">
+    <div class="col-md-12">
+        <div class="card">
+            
+            <div class="card-body">
+                <div class="px-3">
+                    <form class="form" asp-action="Edit" enctype="multipart/form-data">
+                        <div class="form-body">
+                            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+                            <input type="hidden" asp-for="Id" />
+                            <input type="hidden" asp-for="Hidden" />
+                            <input type="hidden" asp-for="DateOfHiding" />
+                            <input type="hidden" asp-for="DateCreated" />
+                            <input type="hidden" asp-for="DateModified" />
+                            <input type="hidden" asp-for="CategoryImage" />
+
+                            <div class="form-group">
+                                <label asp-for="CategoryName" class="control-label"></label>
+                                <input asp-for="CategoryName" class="form-control" />
+                                <span asp-validation-for="CategoryName" class="text-danger"></span>
+                            </div>
+                            <div class="form-group">
+                                <label asp-for="CategoryImage" class="control-label"></label>
+                                <input asp-for="CategoryImage" class="form-control" type="file" accept="image/*" />
+                                <span asp-validation-for="CategoryImage" class="text-danger"></span>
+                            </div>
+                            <div class="form-group">
+                                <label asp-for="AltImage" class="control-label"></label>
+                                <input asp-for="AltImage" class="form-control" />
+                                <span asp-validation-for="AltImage" class="text-danger"></span>
+                            </div>
+
+                            <div class="form-actions center">
+                                <button type="submit" class="btn btn-success">
+                                    <i class="icon-note"></i> ذخیره
+                                </button>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

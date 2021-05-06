@@ -1,0 +1,118 @@
+﻿@model Article
+
+@{
+    ViewData["Title"] = "درباره مقاله";
+    Layout = "~/Areas/AdminPanel/Views/Shared/_AdminLayout.cshtml";
+}
+
+<section id="hoverable-rows">
+    <div class="row">
+        <div class="col-sm-12">
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-title-wrap bar-warning">
+                        <h4 class="card-title">اطلاعات بیشتر در باره @Model.ArticleName</h4>
+                    </div>
+
+                </div>
+                <div class="card-body">
+                    <div class="card-block">
+                        <table class="table">
+
+                            <tr>
+                                <th>
+                                    @Html.DisplayNameFor(model => model.Image)
+                                </th>
+                                <td>
+                                    <img src="~/Site/SitePhotos/Articles/ThumbnailPhoto/@Model.Image" alt="@Model.AltImage" />
+                                </td>
+                            </tr>
+
+                            <tr>
+                                <th>
+                                    @Html.DisplayNameFor(model => model.ArticleName)
+                                </th>
+                                <td>
+                                    @Html.DisplayFor(model => model.ArticleName)
+                                </td>
+                            </tr>
+
+                            <tr>
+                                <th>
+                                    @Html.DisplayNameFor(model => model.AltImage)
+                                </th>
+                                <td>
+                                    @Html.DisplayFor(model => model.AltImage)
+                                </td>
+                            </tr>
+
+                            <tr>
+                                <th>
+                                    @Html.DisplayNameFor(model => model.ShortDescription)
+                                </th>
+                                <td>
+                                    @Html.DisplayFor(model => model.ShortDescription)
+                                </td>
+                            </tr>
+
+                            <tr>
+                                <th>
+                                    @Html.DisplayNameFor(model => model.CountVisit)
+                                </th>
+                                <td>
+                                    @Html.DisplayFor(model => model.CountVisit)
+                                </td>
+                            </tr>
+
+                            <tr>
+                                <th>
+                                    نویسنده
+                                </th>
+                                <td>
+                                    @Html.DisplayFor(model => model.User.UserName)
+                                </td>
+                            </tr>
+
+                            <tr>
+                                <th>
+                                    @Html.DisplayNameFor(model => model.DateCreated)
+                                </th>
+                                <td>
+                                    @Model.DateCreated.ToShamsi()
+                                </td>
+                            </tr>
+
+                            <tr>
+                                <th>
+                                    @Html.DisplayNameFor(model => model.DateModified)
+                                </th>
+                                <td>
+                                    @Model.DateModified.ToShamsi()
+                                </td>
+                            </tr>
+
+                            <tr>
+                                <th>
+                                    @Html.DisplayNameFor(model => model.DateOfHiding)
+                                </th>
+                                <td>
+                                    @((Model.DateOfHiding is not null)?Model.DateOfHiding:null)
+                                </td>
+                            </tr>
+
+                            <tr>
+                                <th>
+                                    @Html.DisplayNameFor(model => model.Content)
+                                </th>
+                                <td>
+                                    @Html.Raw(Model.Content)
+                                </td>
+                            </tr>
+
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>

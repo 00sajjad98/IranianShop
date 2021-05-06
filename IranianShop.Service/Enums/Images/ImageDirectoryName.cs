@@ -1,0 +1,7 @@
+﻿namespace IranianShop.Service.Enums.Images
+{
+    public enum ImageDirectoryName
+    {
+        Products, Articles, Categories
+    }
+}

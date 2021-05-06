@@ -1,0 +1,91 @@
+﻿@model Product
+
+@{
+    ViewData["Title"] = "ویرایش محصول";
+    Layout = "~/Areas/AdminPanel/Views/Shared/_AdminLayout.cshtml";
+}
+
+<div class="row justify-content-md-center">
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-header">
+                <div class="card-title-wrap bar-primary">
+                    <h4 class="card-title" id="basic-layout-card-center">ویرایش اطلاعات @Model.ProductName</h4>
+                </div>
+            </div>
+            <div class="card-body">
+                <div class="px-3">
+                    <form class="form" enctype="multipart/form-data" asp-action="Edit">
+                        <div class="form-body">
+                            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+                            <input type="hidden" asp-for="Id" />
+                            <input type="hidden" asp-for="DateCreated" />
+                            <input type="hidden" asp-for="DateModified" />
+                            <input type="hidden" asp-for="DateOfHiding" />
+                            <input type="hidden" asp-for="Hidden" />
+                            <input type="hidden" asp-for="Image" />
+
+                            <div class="form-group">
+                                <label asp-for="ProductName" class="control-label"></label>
+                                <input asp-for="ProductName" class="form-control" />
+                                <span asp-validation-for="ProductName" class="text-danger"></span>
+                            </div>
+                            <div class="form-group">
+                                <label asp-for="ShortDescription" class="control-label"></label>
+                                <input asp-for="ShortDescription" class="form-control" />
+                                <span asp-validation-for="ShortDescription" class="text-danger"></span>
+                            </div>
+
+                            <div class="form-group">
+                                <label asp-for="StarRate" class="control-label"></label>
+                                <input asp-for="StarRate" class="form-control" type="number" min="0" max="5" />
+                                <span asp-validation-for="StarRate" class="text-danger"></span>
+                            </div>
+                            <div class="form-group">
+                                <label asp-for="Image" class="control-label"></label>
+                                <input asp-for="Image" class="form-control" type="file" accept="image/*" />
+                                <span asp-validation-for="Image" class="text-danger"></span>
+                            </div>
+                            <div class="form-group">
+                                <label asp-for="AltImage" class="control-label"></label>
+                                <input asp-for="AltImage" class="form-control" />
+                                <span asp-validation-for="AltImage" class="text-danger"></span>
+                            </div>
+                            <div class="form-group">
+                                <label asp-for="Count" class="control-label"></label>
+                                <input asp-for="Count" class="form-control" />
+                                <span asp-validation-for="Count" class="text-danger"></span>
+                            </div>
+                            <div class="form-group">
+                                <label asp-for="ShortLink" class="control-label"></label>
+                                <input asp-for="ShortLink" class="form-control" maxlength="5" />
+                                <span asp-validation-for="ShortLink" class="text-danger"></span>
+                            </div>
+                            <div class="form-group">
+                                <label asp-for="Price" class="control-label"></label>
+                                <input asp-for="Price" class="form-control" />
+                                <span asp-validation-for="Price" class="text-danger"></span>
+                            </div>
+
+                            <div class="form-group">
+                                <label asp-for="FurtherInformation" class="control-label"></label>
+                                <textarea asp-for="FurtherInformation" class="form-control editor"></textarea>
+                                <span asp-validation-for="FurtherInformation" class="text-danger"></span>
+                            </div>
+                            <div class="form-actions center">
+
+                                <button type="submit" class="btn btn-success">
+                                    <i class="icon-note"></i> ذخیره
+                                </button>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts{
+    <partial name="_CKEditor" />
+}
