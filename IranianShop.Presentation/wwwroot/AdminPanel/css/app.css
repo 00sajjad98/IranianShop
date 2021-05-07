@@ -58280,3 +58280,33 @@ input[type='checkbox'].switch, input[type='radio'].switch {
     .main-content .color-palette span.dark {
         color: rgba(0, 0, 0, 0.87);
     }
+
+.custom-checkbox {
+    width: 35px;
+    height: 15px;
+    -webkit-appearance: none;
+    background-color: red;
+    position: relative;
+    border-radius: 10px;
+    transition: all .3s ease
+}
+
+    .custom-checkbox::before {
+        content: '';
+        position: absolute;
+        background-color: #fff;
+        box-shadow: 0 0.125rem 0.25rem rgba(0,0,0,0.075) !important;
+        width: 20px;
+        height: 20px;
+        border-radius: 10px;
+        transition: all .3s ease;
+        margin: -3px -2px 0 0
+    }
+
+    .custom-checkbox:checked {
+        background-color: #198754
+    }
+
+        .custom-checkbox:checked::before {
+            margin-right: 16px
+        }

@@ -76,7 +76,7 @@ namespace IranianShop.Presentation.Areas.AdminPanel.Controllers
                 return NotFound();
             }
 
-            var role = await _roleManager.FindByIdAsync(id);
+            Role role = await _roleManager.FindByIdAsync(id);
             if (role == null)
             {
                 return NotFound();
@@ -136,7 +136,7 @@ namespace IranianShop.Presentation.Areas.AdminPanel.Controllers
                 return NotFound();
             }
 
-            var role = await _roleManager.FindByIdAsync(id);
+            Role role = await _roleManager.FindByIdAsync(id);
             if (role == null)
             {
                 return NotFound();
@@ -149,7 +149,7 @@ namespace IranianShop.Presentation.Areas.AdminPanel.Controllers
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> DeleteConfirmed(string id)
         {
-            var role = await _roleManager.FindByIdAsync(id);
+            Role role = await _roleManager.FindByIdAsync(id);
 
             role.Hidden = true;
             role.DateOfHiding = DateTime.Now;

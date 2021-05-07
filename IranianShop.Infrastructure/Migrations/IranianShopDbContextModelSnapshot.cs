@@ -189,8 +189,8 @@ namespace IranianShop.Infrastructure.Migrations
                     b.Property<DateTime?>("DateOfHiding")
                         .HasColumnType("datetime2");
 
-                    b.Property<double>("DiscountAmount")
-                        .HasColumnType("float");
+                    b.Property<int>("DiscountAmount")
+                        .HasColumnType("int");
 
                     b.Property<string>("DiscountCodeName")
                         .IsRequired()
@@ -601,6 +601,7 @@ namespace IranianShop.Infrastructure.Migrations
                         .HasColumnType("bit");
 
                     b.Property<string>("Name")
+                        .IsRequired()
                         .HasMaxLength(256)
                         .HasColumnType("nvarchar(256)");
 

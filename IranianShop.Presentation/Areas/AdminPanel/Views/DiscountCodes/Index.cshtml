@@ -1,0 +1,76 @@
+﻿@model IEnumerable<DiscountCode>
+
+@{
+    ViewData["Title"] = "کد های تخفیف";
+    int counter = 1;
+}
+
+<section id="hoverable-rows">
+    <div class="row">
+        <div class="col-sm-12">
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-title-wrap bar-warning">
+                        <h4 class="card-title">مدیریت کد ها تخفیف</h4>
+                    </div>
+                    <p>
+                        <a onclick="ShowModal('افزودن کد تخفیف جدید','DiscountCodes','Create')" class="btn btn-outline-primary">افزودن کد تخفیف</a>
+                    </p>
+                </div>
+                <div class="card-body">
+                    <div class="card-block">
+                        <table class="table ">
+                            <thead>
+                                <tr>
+                                    <th>#</th>
+                                    <th>
+                                        @Html.DisplayNameFor(model => model.DiscountCodeName)
+                                    </th>
+                                    <th>
+                                        @Html.DisplayNameFor(model => model.DiscountAmount)
+                                    </th>
+                                    <th>
+                                        @Html.DisplayNameFor(model => model.IsActive)
+                                    </th>
+                                    <th>
+                                        @Html.DisplayNameFor(model => model.DateModified)
+                                    </th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @foreach (var item in Model)
+                                {
+
+                                    <tr>
+                                        <th scope="row">@(counter++)</th>
+                                        <td>
+                                            @Html.DisplayFor(modelItem => item.DiscountCodeName)
+                                        </td>
+                                        <td>
+                                            @Html.DisplayFor(modelItem => item.DiscountAmount)
+                                        </td>
+                                        <td>
+                                            @Html.DisplayFor(modelItem => item.IsActive)
+                                        </td>
+                                        <td>
+                                            @item.DateModified.ToShamsi()
+                                        </td>
+                                        <td>
+                                            <a onclick="ShowModal('ویرایش کد تخفیف', 'DiscountCodes', 'Edit', '@item.Id')" class="btn btn-warning"><i class="icon-note"></i></a>
+                                            <a onclick="ShowModal('حذف کد تخفیف ', 'DiscountCodes', 'Delete', '@item.Id')" class="btn btn-danger"><i class="icon-trash"></i></a>
+                                        </td>
+                                    </tr>
+
+                                }
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+@section Scripts{
+    <partial name="_Modal" />
+}

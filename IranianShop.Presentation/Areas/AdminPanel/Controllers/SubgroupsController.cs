@@ -69,7 +69,7 @@ namespace IranianShop.Presentation.Areas.AdminPanel.Controllers
                 return NotFound();
             }
 
-            var subgroup = await _subgroupRepository.GetEntityByConditionAsync(i => i.Id == id, e => e.Group);
+            Subgroup subgroup = await _subgroupRepository.GetEntityByConditionAsync(i => i.Id == id, e => e.Group);
             if (subgroup == null)
             {
                 return NotFound();
@@ -123,7 +123,7 @@ namespace IranianShop.Presentation.Areas.AdminPanel.Controllers
                 return NotFound();
             }
 
-            var subgroup = await _subgroupRepository.GetEntityByConditionAsync(expression: e => e.Id == id, includes: e => e.Group);
+            Subgroup subgroup = await _subgroupRepository.GetEntityByConditionAsync(expression: e => e.Id == id, includes: e => e.Group);
             if (subgroup == null)
             {
                 return NotFound();
@@ -136,7 +136,7 @@ namespace IranianShop.Presentation.Areas.AdminPanel.Controllers
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> DeleteConfirmed(string id)
         {
-            var subgroup = await _subgroupRepository.GetEntityByIdAsync(id);
+            Subgroup subgroup = await _subgroupRepository.GetEntityByIdAsync(id);
             _subgroupRepository.DeleteEntity(subgroup);
             await _subgroupRepository.SaveChangeAsync();
             TempData["alert"] = _alertService.ShowAlert(AlertType.sweetAlert, AlertActionType.success, "پیغام موفقیت آمیز", "عملیات حذف با موفقیت انجام شد");

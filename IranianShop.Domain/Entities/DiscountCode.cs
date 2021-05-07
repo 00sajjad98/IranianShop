@@ -24,7 +24,7 @@ namespace IranianShop.Domain.Entities
 
         [Display(Name = "مقدار تخفیف")]
         [Required(ErrorMessage = "{0} نمی تواند خالی باشد")]
-        public double DiscountAmount { get; set; }
+        public int DiscountAmount { get; set; }
 
 
         [Display(Name = "فعال است")]
