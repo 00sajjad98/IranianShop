@@ -1,0 +1,38 @@
+﻿@model Role
+
+@{
+    ViewData["Title"] = "ویرایش نقش ";
+}
+
+<div class="row justify-content-md-center">
+    <div class="col-md-12">
+        <div class="card">
+            <div class="card-body">
+                <div class="px-3">
+                    <form class="form" asp-action="Edit">
+                        <div class="form-body">
+                            <input type="hidden" asp-for="Id" />
+                            <input type="hidden" asp-for="DateCreated" />
+                            <input type="hidden" asp-for="DateModified" />
+                            <input type="hidden" asp-for="DateOfHiding" />
+                            <input type="hidden" asp-for="Hidden" />
+                            <input type="hidden" asp-for="ConcurrencyStamp" />
+
+                            <div class="form-group">
+                                <label asp-for="Name" class="control-label"></label>
+                                <input asp-for="Name" class="form-control" />
+                                <span asp-validation-for="Name" class="text-danger"></span>
+                            </div>
+                        </div>
+
+                        <div class="form-actions center">
+                            <button type="submit" class="btn btn-success">
+                                <i class="icon-note"></i> ذخیره
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

@@ -13,13 +13,13 @@
                     <a asp-action="Index" asp-controller="Home" asp-area="AdminPanel"><i class="icon-home"></i><span data-i18n="" class="menu-title">صفحه اصلی</span></a>
                 </li>
                 <li class="has-sub nav-item">
-                    <a href="#"><i class="icon-social-dropbox"></i><span data-i18n="" class="menu-title">محصولات</span>@*<span class="tag badge badge-pill badge-danger mt-1">2</span>*@</a>
+                    <a href="#"><i class="icon-social-dropbox"></i><span data-i18n="" class="menu-title">محصولات</span></a>
                     <ul class="menu-content">
                         <li>
                             <a asp-action="Index" asp-controller="Products" asp-area="AdminPanel" class="menu-item">تمامی محصولات</a>
                         </li>
                         <li>
-                            <a href="dashboard-analytics.html" class="menu-item">کالای فروخته شده</a>
+                            <a href="dashboard-analytics.html" class="menu-item">تخفیف های امروز</a>
                         </li>
                     </ul>
                 </li>
@@ -39,6 +39,20 @@
                             <a asp-action="Index" asp-controller="Subgroups" asp-area="AdminPanel" class="menu-item">زیر گروه ها</a>
                         </li>
                     </ul>
+                </li>
+                <li class="has-sub nav-item">
+                    <a href="#"><i class="icon-users"></i><span data-i18n="" class="menu-title">کاربران</span></a>
+                    <ul class="menu-content">
+                        <li>
+                            <a class="menu-item">تمامی کاربران</a>
+                        </li>
+                        <li>
+                            <a class="menu-item" asp-action="Index" asp-controller="Roles" asp-area="AdminPanel">نقش کابران</a>
+                        </li>
+                    </ul>
+                </li>
+                <li class="nav-item">
+                    <a asp-action="Index" asp-controller="Articles" asp-area="AdminPanel"><i class="ft-percent"></i><span data-i18n="" class="menu-title">کد تخفیف</span></a>
                 </li>
             </ul>
         </div>

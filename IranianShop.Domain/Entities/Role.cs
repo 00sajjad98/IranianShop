@@ -8,6 +8,11 @@ namespace IranianShop.Domain.Entities
     {
         #region Properties
 
+        [Display(Name = "نام نقش")]
+        [Required(ErrorMessage = "{0} نمی تواند خالی باشد")]
+        public override string Name { get => base.Name; set => base.Name = value; }
+
+
         [Display(Name = "تاریخ ایجاد")]
         [Required]
         public DateTime DateCreated { get; set; }
