@@ -21,6 +21,9 @@
                         <li>
                             <a href="dashboard-analytics.html" class="menu-item">تخفیف های امروز</a>
                         </li>
+                        <li>
+                            <a asp-action="Index" asp-controller="NewProducts" asp-area="AdminPanel" class="menu-item">بنر محصولات جدید</a>
+                        </li>
                     </ul>
                 </li>
                 <li class="nav-item">
@@ -44,7 +47,7 @@
                     <a href="#"><i class="icon-users"></i><span data-i18n="" class="menu-title">کاربران</span></a>
                     <ul class="menu-content">
                         <li>
-                            <a class="menu-item">تمامی کاربران</a>
+                            <a asp-action="Index" asp-controller="Users" asp-area="AdminPanel" class="menu-item">تمامی کاربران</a>
                         </li>
                         <li>
                             <a class="menu-item" asp-action="Index" asp-controller="Roles" asp-area="AdminPanel">نقش کابران</a>

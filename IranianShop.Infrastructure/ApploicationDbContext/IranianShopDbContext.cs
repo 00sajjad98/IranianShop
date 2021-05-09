@@ -32,5 +32,9 @@ namespace IranianShop.Infrastructure.ApploicationDbContext
 
         #endregion
 
+        protected override void OnModelCreating(ModelBuilder builder)
+        {
+            base.OnModelCreating(builder);
+        }
     }
 }

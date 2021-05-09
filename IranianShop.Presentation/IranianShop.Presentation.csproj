@@ -24,8 +24,12 @@
     <Folder Include="Models\" />
     <Folder Include="wwwroot\Site\SitePhotos\Categories\MainPhoto\" />
     <Folder Include="wwwroot\Site\SitePhotos\Categories\ThumbnailPhoto\" />
+    <Folder Include="wwwroot\Site\SitePhotos\NewProducts\MainPhoto\" />
+    <Folder Include="wwwroot\Site\SitePhotos\NewProducts\ThumbnailPhoto\" />
     <Folder Include="wwwroot\Site\SitePhotos\Sliders\MainPhoto\" />
     <Folder Include="wwwroot\Site\SitePhotos\Sliders\ThumbnailPhoto\" />
+    <Folder Include="wwwroot\Site\SitePhotos\Users\MainPhoto\" />
+    <Folder Include="wwwroot\Site\SitePhotos\Users\ThumbnailPhoto\" />
   </ItemGroup>
 
 </Project>

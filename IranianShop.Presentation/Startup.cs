@@ -33,7 +33,14 @@ namespace IranianShop.Presentation
                 options.UseSqlServer(Configuration["ConnectionStrings:DefaultConnection"]);
             });
 
-            services.AddIdentity<User, Role>().AddEntityFrameworkStores<IranianShopDbContext>().AddDefaultTokenProviders();
+            services.AddIdentity<User, Role>(option =>
+            {
+                option.Password.RequireDigit = false;
+                option.Password.RequireLowercase = false;
+                option.Password.RequireUppercase = false;
+                option.Password.RequireNonAlphanumeric = false;
+            }).AddEntityFrameworkStores<IranianShopDbContext>().AddDefaultTokenProviders();
+
             services.AddScoped(typeof(IRepository<>), typeof(Repository<>));
             services.AddScoped<IImageService, ImageService>();
             services.AddScoped<IAlertService, AlertService>();

@@ -1,0 +1,75 @@
+﻿@model User
+@{
+    ViewData["Title"] = "افزودن کاربر جدید";
+}
+
+<div class="row justify-content-md-center">
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-header">
+                <div class="card-title-wrap bar-primary">
+                    <h4 class="card-title" id="basic-layout-card-center">ایجاد کاربر جدید</h4>
+                </div>
+            </div>
+            <div class="card-body">
+                <div class="px-3">
+                    <form class="form" asp-action="Create" enctype="multipart/form-data">
+                        <div class="form-body">
+
+                            <div class="form-group">
+                                <label asp-for="UserName" class="control-label"></label>
+                                <input asp-for="UserName" class="form-control" />
+                                <span asp-validation-for="UserName" class="text-danger"></span>
+                            </div>
+
+
+                            <div class="form-group">
+                                <label asp-for="Image" class="control-label"></label>
+                                <input asp-for="Image" class="form-control" accept="image/*" type="file" />
+                                <span asp-validation-for="Image" class="text-danger"></span>
+                            </div>
+
+                            <div class="form-group">
+                                <label asp-for="Email" class="control-label"></label>
+                                <input asp-for="Email" class="form-control" type="email" />
+                                <span asp-validation-for="Email" class="text-danger"></span>
+                            </div>
+
+                            <div class="form-group form-check">
+                                <label class="form-check-label">
+                                    @Html.DisplayNameFor(model => model.EmailConfirmed)         <input class="form-check-input custom-checkbox" asp-for="EmailConfirmed" />
+                                </label>
+                            </div>
+
+                            <div class="form-group">
+                                <label asp-for="PhoneNumber" class="control-label"></label>
+                                <input asp-for="PhoneNumber" class="form-control" type="tel" />
+                                <span asp-validation-for="PhoneNumber" class="text-danger"></span>
+                            </div>
+
+                            <div class="form-group form-check">
+                                <label class="form-check-label">
+                                    @Html.DisplayNameFor(model => model.PhoneNumberConfirmed)         <input class="form-check-input custom-checkbox" asp-for="PhoneNumberConfirmed" />
+                                </label>
+                            </div>
+
+
+                            <div class="form-group">
+                                <label for="password" class="control-label">کلمه عبور</label>
+                                <input name="password" id="password" class="form-control" type="password" required />
+                            </div>
+
+                        </div>
+
+                        <div class="form-actions center">
+
+                            <button type="submit" class="btn btn-success">
+                                <i class="icon-note"></i> ذخیره
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
