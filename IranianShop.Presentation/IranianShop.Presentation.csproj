@@ -24,6 +24,8 @@
     <Folder Include="Models\" />
     <Folder Include="wwwroot\Site\SitePhotos\Categories\MainPhoto\" />
     <Folder Include="wwwroot\Site\SitePhotos\Categories\ThumbnailPhoto\" />
+    <Folder Include="wwwroot\Site\SitePhotos\Sliders\MainPhoto\" />
+    <Folder Include="wwwroot\Site\SitePhotos\Sliders\ThumbnailPhoto\" />
   </ItemGroup>
 
 </Project>

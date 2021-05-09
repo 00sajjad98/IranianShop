@@ -1,12 +1,12 @@
 ﻿using IranianShop.Domain.Entities;
+using IranianShop.Service.Enums.Alert;
 using IranianShop.Service.Serivces.ApplicationServices.Interfaces;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
+using System;
 using System.Linq;
 using System.Threading.Tasks;
-using IranianShop.Service.Enums.Alert;
-using System;
 
 namespace IranianShop.Presentation.Areas.AdminPanel.Controllers
 {
@@ -26,7 +26,7 @@ namespace IranianShop.Presentation.Areas.AdminPanel.Controllers
 
         public async Task<IActionResult> Index()
         {
-            return View(await _roleManager.Roles.Where(e=>e.Hidden==false).ToListAsync());
+            return View(await _roleManager.Roles.Where(e => e.Hidden == false).ToListAsync());
         }
 
         #endregion
@@ -165,7 +165,7 @@ namespace IranianShop.Presentation.Areas.AdminPanel.Controllers
             }
             return RedirectToAction(nameof(Index));
         }
-     
+
         #endregion
 
         #region RoleExists

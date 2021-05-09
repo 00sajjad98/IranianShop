@@ -1,6 +1,7 @@
 ﻿using Microsoft.AspNetCore.Identity;
 using System;
 using System.Collections.Generic;
+using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
 
 namespace IranianShop.Domain.Entities
@@ -19,13 +20,41 @@ namespace IranianShop.Domain.Entities
 
         #region Properties
 
-        public bool Hidden { get; set; }
-        public DateTime DateOfHiding { get; set; }
+        [Display(Name = "تاریخ ایجاد")]
         public DateTime DateCreated { get; set; }
+
+        [Display(Name = "تاریخ تغییر")]
         public DateTime DateModified { get; set; }
+
+        [Display(Name = "مخفی شود")]
+        public bool Hidden { get; set; }
+
+        [Display(Name = "تاریخ پنهان شدن")]
+        public DateTime? DateOfHiding { get; set; }
+
+        [Display(Name = "آخرین بازدید از سایت")]
         public DateTime LastSeen { get; set; }
 
+        [Display(Name ="تصویر کاربر")]
         public string Image { get; set; }
+
+        [Display(Name ="ایمیل")]
+        [EmailAddress(ErrorMessage ="ایمیل وارد شده معتبر نمی باشد")]
+        public override string Email { get => base.Email; set => base.Email = value; }
+
+        [Display(Name = "تلفن همراه")]
+        [StringLength(maximumLength:11,MinimumLength =11,ErrorMessage ="شماره تلفن 11 رقم باید باشد")]
+        [Phone(ErrorMessage ="شماره تلفن وارد شده معتبر نمی باشد")]
+        public override string PhoneNumber { get => base.PhoneNumber; set => base.PhoneNumber = value; }
+
+        [Display(Name ="نام کاربری")]
+        public override string UserName { get => base.UserName; set => base.UserName = value; }
+
+        [Display(Name ="ایمیل تایید شده ؟")]
+        public override bool EmailConfirmed { get => base.EmailConfirmed; set => base.EmailConfirmed = value; }
+
+        [Display(Name ="تلفن همراه تایید شده؟")]
+        public override bool PhoneNumberConfirmed { get => base.PhoneNumberConfirmed; set => base.PhoneNumberConfirmed = value; }
         #endregion
 
         #region NavigationProperty
