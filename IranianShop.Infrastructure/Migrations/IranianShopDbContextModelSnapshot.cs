@@ -700,10 +700,13 @@ namespace IranianShop.Infrastructure.Migrations
                     b.Property<DateTime?>("DateOfHiding")
                         .HasColumnType("datetime2");
 
-                    b.Property<double>("DiscountAmount")
-                        .HasColumnType("float");
+                    b.Property<byte>("DiscountAmount")
+                        .HasColumnType("tinyint");
 
                     b.Property<bool>("Hidden")
+                        .HasColumnType("bit");
+
+                    b.Property<bool>("IsActive")
                         .HasColumnType("bit");
 
                     b.Property<double>("PriceAfterDiscount")

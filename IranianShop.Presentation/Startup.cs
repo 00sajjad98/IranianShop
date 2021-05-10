@@ -4,6 +4,8 @@ using IranianShop.Infrastructure.Infrastructure.Implementation;
 using IranianShop.Infrastructure.Infrastructure.Interface;
 using IranianShop.Service.Serivces.ApplicationServices.Implementatino;
 using IranianShop.Service.Serivces.ApplicationServices.Interfaces;
+using IranianShop.Service.Serivces.DomainService.Implementation;
+using IranianShop.Service.Serivces.DomainService.Interface;
 using Microsoft.AspNetCore.Builder;
 using Microsoft.AspNetCore.Hosting;
 using Microsoft.AspNetCore.Identity;
@@ -45,6 +47,7 @@ namespace IranianShop.Presentation
             services.AddScoped<IImageService, ImageService>();
             services.AddScoped<IAlertService, AlertService>();
             services.AddScoped<IShortLinkService, ShortLinkService>();
+            services.AddScoped<ITodayDiscountService, TodayDiscountService>();
             #endregion
         }
 

@@ -14,12 +14,14 @@ namespace IranianShop.Domain.Entities
 
         [Display(Name = "مقدار تخفیف")]
         [Required(ErrorMessage = "{0} نمی تواند خالی باشد")]
-        public double DiscountAmount { get; set; }
+        public byte DiscountAmount { get; set; }
 
 
         [Display(Name = "قیمت محصول پس از تخفیف")]
-        [Required(ErrorMessage = "{0} نمی تواند خالی باشد")]
         public double PriceAfterDiscount { get; set; }
+
+        [Display(Name = "فعال است")]
+        public bool IsActive { get; set; }
 
         #endregion
         #region NavigationProperties

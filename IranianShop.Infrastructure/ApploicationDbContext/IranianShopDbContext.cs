@@ -36,5 +36,10 @@ namespace IranianShop.Infrastructure.ApploicationDbContext
         {
             base.OnModelCreating(builder);
         }
+        protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
+        {
+            optionsBuilder.EnableSensitiveDataLogging(true);
+            base.OnConfiguring(optionsBuilder);
+        }
     }
 }
