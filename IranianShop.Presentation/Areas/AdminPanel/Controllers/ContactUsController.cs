@@ -37,7 +37,7 @@ namespace IranianShop.Presentation.Areas.AdminPanel.Controllers
                 return NotFound();
             }
 
-            ContactUs contactUs = await _contactUsRepository.GetEntityByIdAsync(id);
+            ContactUs contactUs = await _contactUsRepository.GetEntityByConditionAsync(i => i.Id == id && i.Hidden == false);
             if (contactUs == null)
             {
                 return NotFound();
@@ -57,7 +57,7 @@ namespace IranianShop.Presentation.Areas.AdminPanel.Controllers
                 return NotFound();
             }
 
-            ContactUs contactUs = await _contactUsRepository.GetEntityByIdAsync(id);
+            ContactUs contactUs = await _contactUsRepository.GetEntityByConditionAsync(i => i.Id == id && i.Hidden == false);
             if (contactUs == null)
             {
                 return NotFound();
@@ -70,8 +70,7 @@ namespace IranianShop.Presentation.Areas.AdminPanel.Controllers
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> DeleteConfirmed(string id)
         {
-            ContactUs contactUs = await _contactUsRepository.GetEntityByIdAsync(id);
-            _contactUsRepository.DeleteEntity(contactUs);
+            await _contactUsRepository.DeleteEntityByIdAsync(id);
             await _contactUsRepository.SaveChangeAsync();
             TempData["alert"] = _alertService.ShowAlert(AlertType.sweetAlert, AlertActionType.success, "پیغام موفقیت آمیز", "عملیات حذف با موفقیت انجام شد");
             return RedirectToAction(nameof(Index));

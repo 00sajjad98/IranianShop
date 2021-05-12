@@ -90,7 +90,7 @@ namespace IranianShop.Presentation.Areas.AdminPanel.Controllers
                 return NotFound();
             }
 
-            ProductGallery productGallery = await _productGalleryRepository.GetEntityByConditionAsync(e => e.Id == id, f => f.Product);
+            ProductGallery productGallery = await _productGalleryRepository.GetEntityByConditionAsync(e => e.Id == id && e.Hidden == false, f => f.Product);
             if (productGallery == null)
             {
                 return NotFound();
@@ -190,8 +190,9 @@ namespace IranianShop.Presentation.Areas.AdminPanel.Controllers
 
         private async Task<bool> ProductGalleryExistsAsync(string id)
         {
-            return await _productGalleryRepository.EntityExistsAsync(i => i.Id == id);
+            return await _productGalleryRepository.EntityExistsAsync(i => i.Id == id && i.Hidden == false);
         }
+
         #endregion
     }
 }

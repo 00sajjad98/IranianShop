@@ -88,7 +88,7 @@ namespace IranianShop.Presentation.Areas.AdminPanel.Controllers
                 return NotFound();
             }
 
-            Category category = await _categoryRepository.GetEntityByIdAsync(id);
+            Category category = await _categoryRepository.GetEntityByConditionAsync(e => e.Hidden == false && e.Id == id);
             if (category == null)
             {
                 return NotFound();
@@ -164,7 +164,7 @@ namespace IranianShop.Presentation.Areas.AdminPanel.Controllers
                 return NotFound();
             }
 
-            Category category = await _categoryRepository.GetEntityByIdAsync(id);
+            Category category = await _categoryRepository.GetEntityByConditionAsync(e => e.Hidden == false && e.Id == id);
             if (category == null)
             {
                 return NotFound();
@@ -177,8 +177,7 @@ namespace IranianShop.Presentation.Areas.AdminPanel.Controllers
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> DeleteConfirmed(string id)
         {
-            Category category = await _categoryRepository.GetEntityByIdAsync(id);
-            _categoryRepository.DeleteEntity(category);
+            await _categoryRepository.DeleteEntityByIdAsync(id);
             await _categoryRepository.SaveChangeAsync();
             TempData["alert"] = _alertService.ShowAlert(AlertType.sweetAlert, AlertActionType.success, "پیغام موفقیت آمیز", "عملیات حذف با موفقیت انجام شد");
             return RedirectToAction(nameof(Index));
@@ -189,7 +188,7 @@ namespace IranianShop.Presentation.Areas.AdminPanel.Controllers
         #region CategoryExists
         private async Task<bool> CategoryExistsAsync(string id)
         {
-            return await _categoryRepository.EntityExistsAsync(i => i.Id == id);
+            return await _categoryRepository.EntityExistsAsync(i => i.Id == id&&i.Hidden==false);
         }
         #endregion
     }

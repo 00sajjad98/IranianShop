@@ -491,8 +491,9 @@ namespace IranianShop.Infrastructure.Migrations
                         .IsRequired()
                         .HasColumnType("nvarchar(450)");
 
-                    b.Property<byte>("UserRecommendation")
-                        .HasColumnType("tinyint");
+                    b.Property<string>("UserRecommendation")
+                        .HasMaxLength(100)
+                        .HasColumnType("nvarchar(100)");
 
                     b.HasKey("Id");
 

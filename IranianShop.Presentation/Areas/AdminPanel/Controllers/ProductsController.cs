@@ -46,7 +46,7 @@ namespace IranianShop.Presentation.Areas.AdminPanel.Controllers
                 return NotFound();
             }
 
-            Product product = await _productRepository.GetEntityByIdAsync(id);
+            Product product = await _productRepository.GetEntityByConditionAsync(i => i.Hidden == false && i.Id == id);
 
             if (product is null)
             {
@@ -108,7 +108,7 @@ namespace IranianShop.Presentation.Areas.AdminPanel.Controllers
                 return NotFound();
             }
 
-            Product product = await _productRepository.GetEntityByIdAsync(id);
+            Product product = await _productRepository.GetEntityByConditionAsync(i => i.Id == id && i.Hidden == false);
 
             if (product is null)
             {
@@ -183,7 +183,7 @@ namespace IranianShop.Presentation.Areas.AdminPanel.Controllers
                 return NotFound();
             }
 
-            Product product = await _productRepository.GetEntityByIdAsync(id);
+            Product product = await _productRepository.GetEntityByConditionAsync(i => i.Id == id && i.Hidden == false);
 
             if (product is null)
             {
@@ -199,8 +199,7 @@ namespace IranianShop.Presentation.Areas.AdminPanel.Controllers
 
         public async Task<IActionResult> ConfirmDelete(string id)
         {
-            Product product = await _productRepository.GetEntityByIdAsync(id);
-            _productRepository.DeleteEntity(product);
+            await _productRepository.DeleteEntityByIdAsync(id);
             await _productRepository.SaveChangeAsync();
 
             TempData["alert"] = _alertService.ShowAlert(AlertType.sweetAlert, AlertActionType.success, "پیغام موفقیت آمیز", "عملیات ویرایش با موفقیت انجام شد");
@@ -212,7 +211,7 @@ namespace IranianShop.Presentation.Areas.AdminPanel.Controllers
 
         public async Task<bool> ProductExistsAsync(string id)
         {
-            return await _productRepository.EntityExistsAsync(i => i.Id == id);
+            return await _productRepository.EntityExistsAsync(i => i.Id == id&&i.Hidden==false);
         }
 
         #endregion

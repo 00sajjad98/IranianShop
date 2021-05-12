@@ -63,7 +63,7 @@ namespace IranianShop.Presentation.Areas.AdminPanel.Controllers
                 return NotFound();
             }
 
-            var discountCode = await _discountCodeRepository.GetEntityByIdAsync(id);
+            DiscountCode discountCode = await _discountCodeRepository.GetEntityByConditionAsync(e => e.Id == id && e.Hidden == false);
             if (discountCode == null)
             {
                 return NotFound();
@@ -116,7 +116,7 @@ namespace IranianShop.Presentation.Areas.AdminPanel.Controllers
                 return NotFound();
             }
 
-            var discountCode = await _discountCodeRepository.GetEntityByIdAsync(id);
+            DiscountCode discountCode = await _discountCodeRepository.GetEntityByConditionAsync(e => e.Id == id && e.Hidden == false);
             if (discountCode == null)
             {
                 return NotFound();
@@ -129,8 +129,7 @@ namespace IranianShop.Presentation.Areas.AdminPanel.Controllers
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> DeleteConfirmed(string id)
         {
-            var discountCode = await _discountCodeRepository.GetEntityByIdAsync(id);
-            _discountCodeRepository.DeleteEntity(discountCode);
+            await _discountCodeRepository.DeleteEntityByIdAsync(id);
             await _discountCodeRepository.SaveChangeAsync();
             TempData["alert"] = _alertService.ShowAlert(AlertType.sweetAlert, AlertActionType.success, "پیغام موفقیت آمیز", "عملیات حذف با موفقیت انجام شد");
             return RedirectToAction(nameof(Index));
@@ -142,7 +141,7 @@ namespace IranianShop.Presentation.Areas.AdminPanel.Controllers
 
         private async Task<bool> DiscountCodeExistsAsync(string id)
         {
-            return await _discountCodeRepository.EntityExistsAsync(i => i.Id == id);
+            return await _discountCodeRepository.EntityExistsAsync(i => i.Id == id && i.Hidden == false);
         }
 
         #endregion

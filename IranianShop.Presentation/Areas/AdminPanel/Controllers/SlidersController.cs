@@ -82,7 +82,7 @@ namespace IranianShop.Presentation.Areas.AdminPanel.Controllers
                 return NotFound();
             }
 
-            Slider slider = await _sliderRepository.GetEntityByIdAsync(id);
+            Slider slider = await _sliderRepository.GetEntityByConditionAsync(e => e.Id == id && e.Hidden == false);
             if (slider == null)
             {
                 return NotFound();
@@ -152,7 +152,7 @@ namespace IranianShop.Presentation.Areas.AdminPanel.Controllers
                 return NotFound();
             }
 
-            Slider slider = await _sliderRepository.GetEntityByIdAsync(id);
+            Slider slider = await _sliderRepository.GetEntityByConditionAsync(e => e.Hidden == false && e.Id == id);
             if (slider == null)
             {
                 return NotFound();
@@ -165,8 +165,7 @@ namespace IranianShop.Presentation.Areas.AdminPanel.Controllers
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> DeleteConfirmed(string id)
         {
-            Slider slider = await _sliderRepository.GetEntityByIdAsync(id);
-            _sliderRepository.DeleteEntity(slider);
+            await _sliderRepository.DeleteEntityByIdAsync(id);
             await _sliderRepository.SaveChangeAsync();
             TempData["alert"] = _alertService.ShowAlert(AlertType.sweetAlert, AlertActionType.success, "پیغام موفقیت آمیز", "عملیات حذف با موفقیت انجام شد");
             return RedirectToAction(nameof(Index));
@@ -178,7 +177,7 @@ namespace IranianShop.Presentation.Areas.AdminPanel.Controllers
 
         private async Task<bool> SliderExistsAsync(string id)
         {
-            return await _sliderRepository.EntityExistsAsync(e => e.Id == id);
+            return await _sliderRepository.EntityExistsAsync(e => e.Id == id && e.Hidden == false);
         }
 
         #endregion

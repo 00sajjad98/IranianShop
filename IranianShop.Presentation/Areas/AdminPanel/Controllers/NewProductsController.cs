@@ -40,7 +40,7 @@ namespace IranianShop.Presentation.Areas.AdminPanel.Controllers
 
         public async Task<IActionResult> Create()
         {
-            ViewData["ProductId"] = new SelectList(await _productRepository.GetEntitiesAsync(), "Id", "ProductName");
+            ViewData["ProductId"] = new SelectList(await _productRepository.GetEntitiesByConditionAsync(e=>e.Hidden==false), "Id", "ProductName");
             return PartialView();
         }
 
@@ -87,12 +87,12 @@ namespace IranianShop.Presentation.Areas.AdminPanel.Controllers
                 return NotFound();
             }
 
-            NewProduct newProduct = await _newProductRepository.GetEntityByConditionAsync(e => e.Id == id, f => f.Product);
+            NewProduct newProduct = await _newProductRepository.GetEntityByConditionAsync(e => e.Id == id&&e.Hidden==false, f => f.Product);
             if (newProduct == null)
             {
                 return NotFound();
             }
-            ViewData["ProductId"] = new SelectList(await _productRepository.GetEntitiesAsync(), "Id", "ProductName", newProduct.ProductId);
+            ViewData["ProductId"] = new SelectList(await _productRepository.GetEntitiesByConditionAsync(e=>e.Hidden==false), "Id", "ProductName", newProduct.ProductId);
             return PartialView(newProduct);
         }
 
@@ -157,7 +157,7 @@ namespace IranianShop.Presentation.Areas.AdminPanel.Controllers
                 return NotFound();
             }
 
-            NewProduct newProduct = await _newProductRepository.GetEntityByConditionAsync(i => i.Id == id, f => f.Product);
+            NewProduct newProduct = await _newProductRepository.GetEntityByConditionAsync(i => i.Id == id&&i.Hidden==false, f => f.Product);
             if (newProduct == null)
             {
                 return NotFound();
@@ -170,8 +170,7 @@ namespace IranianShop.Presentation.Areas.AdminPanel.Controllers
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> DeleteConfirmed(string id)
         {
-            NewProduct newProduct = await _newProductRepository.GetEntityByIdAsync(id);
-            _newProductRepository.DeleteEntity(newProduct);
+            await _newProductRepository.DeleteEntityByIdAsync(id);
             await _newProductRepository.SaveChangeAsync();
             TempData["alert"] = _alertService.ShowAlert(AlertType.sweetAlert, AlertActionType.success, "پیغام موفقیت آمیز", "عملیات افزودن با موفقیت انجام شد");
             return RedirectToAction(nameof(Index));
@@ -183,7 +182,7 @@ namespace IranianShop.Presentation.Areas.AdminPanel.Controllers
 
         private async Task<bool> NewProductExistsAsync(string id)
         {
-            return await _newProductRepository.EntityExistsAsync(i => i.Id == id);
+            return await _newProductRepository.EntityExistsAsync(i => i.Id == id&&i.Hidden==false);
 
         }
         #endregion

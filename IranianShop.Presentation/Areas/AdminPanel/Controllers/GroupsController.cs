@@ -38,7 +38,7 @@ namespace IranianShop.Presentation.Areas.AdminPanel.Controllers
 
         public async Task<IActionResult> Create()
         {
-            ViewData["CategoryId"] = new SelectList(await _categoryRepository.GetEntitiesAsync(), "Id", "CategoryName");
+            ViewData["CategoryId"] = new SelectList(await _categoryRepository.GetEntitiesByConditionAsync(e => e.Hidden == false), "Id", "CategoryName");
             return PartialView();
         }
 
@@ -68,12 +68,12 @@ namespace IranianShop.Presentation.Areas.AdminPanel.Controllers
                 return NotFound();
             }
 
-            Group group = await _groupRepository.GetEntityByConditionAsync(e => e.Id == id, e => e.Category);
+            Group group = await _groupRepository.GetEntityByConditionAsync(e => e.Id == id && e.Hidden == false, e => e.Category);
             if (group == null)
             {
                 return NotFound();
             }
-            ViewData["CategoryId"] = new SelectList(await _categoryRepository.GetEntitiesAsync(), "Id", "CategoryName", group.CategoryId);
+            ViewData["CategoryId"] = new SelectList(await _categoryRepository.GetEntitiesByConditionAsync(e => e.Hidden == false), "Id", "CategoryName", group.CategoryId);
             return PartialView(group);
         }
 
@@ -123,7 +123,7 @@ namespace IranianShop.Presentation.Areas.AdminPanel.Controllers
                 return NotFound();
             }
 
-            Group group = await _groupRepository.GetEntityByConditionAsync(i => i.Id == id, f => f.Category);
+            Group group = await _groupRepository.GetEntityByConditionAsync(i => i.Id == id && i.Hidden == false, f => f.Category);
             if (group == null)
             {
                 return NotFound();
@@ -136,8 +136,7 @@ namespace IranianShop.Presentation.Areas.AdminPanel.Controllers
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> DeleteConfirmed(string id)
         {
-            Group group = await _groupRepository.GetEntityByIdAsync(id);
-            _groupRepository.DeleteEntity(group);
+            await _groupRepository.DeleteEntityByIdAsync(id);
             await _groupRepository.SaveChangeAsync();
             TempData["alert"] = _alertService.ShowAlert(AlertType.sweetAlert, AlertActionType.success, "پیغام موفقیت آمیز", "عملیات حذف با موفقیت انجام شد");
 
@@ -150,7 +149,7 @@ namespace IranianShop.Presentation.Areas.AdminPanel.Controllers
 
         private async Task<bool> GroupExistsAsync(string id)
         {
-            return await _groupRepository.EntityExistsAsync(i => i.Id == id);
+            return await _groupRepository.EntityExistsAsync(i => i.Id == id && i.Hidden == false);
         }
         #endregion
     }

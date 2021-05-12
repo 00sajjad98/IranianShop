@@ -38,8 +38,8 @@ namespace IranianShop.Domain.Entities
 
 
         [Display(Name = "توصیه کاربر")]
-        [Required(ErrorMessage = "{0} نمی تواند خالی باشد")]
-        public byte UserRecommendation { get; set; }
+        [MaxLength(100)]
+        public string UserRecommendation { get; set; }
 
 
         [Display(Name = "پاسخ داده شد به")]

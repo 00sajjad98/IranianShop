@@ -1,0 +1,90 @@
+﻿@model IEnumerable<ProductComment>
+
+@{
+    ViewData["Title"] = "نظرات محصولات";
+    int counter = 1;
+}
+
+<section id="hoverable-rows">
+    <div class="row">
+        <div class="col-sm-12">
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-title-wrap bar-warning">
+                        <h4 class="card-title">مدیریت نظرات محصولات</h4>
+                    </div>
+                    <p>
+                        <a asp-action="Create" class="btn btn-outline-primary">افزودن نظر</a>
+                    </p>
+                </div>
+                <div class="card-body">
+                    <div class="card-block">
+                        <table class="table">
+                            <thead>
+                                <tr>
+                                    <th>#</th>
+                                    <th>
+                                        @Html.DisplayNameFor(model => model.Product.ProductName)
+                                    </th>
+                                    <th>
+                                        @Html.DisplayNameFor(model => model.User.UserName)
+                                    </th>
+                                    <th>
+                                        @Html.DisplayNameFor(model => model.Rate)
+                                    </th>
+                                    <th>
+                                        @Html.DisplayNameFor(model => model.UserRecommendation)
+                                    </th>
+                                    <th>
+                                        @Html.DisplayNameFor(model => model.Reply.ReplyTo)
+                                    </th>
+                                    <th>
+                                        @Html.DisplayNameFor(model => model.DateCreated)
+                                    </th>
+                                    <th></th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @foreach (var item in Model)
+                                {
+
+                                    <tr>
+                                        <th scope="row">@(counter++)</th>
+                                        <td>
+                                            @Html.DisplayFor(modelItem => item.Product.ProductName)
+                                        </td>
+                                        <td>
+                                            @Html.DisplayFor(modelItem => item.User.UserName)
+                                        </td>
+                                        <td>
+                                            @Html.DisplayFor(modelItem => item.Rate)
+                                        </td>
+                                        <td>
+                                            @Html.DisplayFor(modelItem => item.UserRecommendation)
+                                        </td>
+                                        <td>
+                                            @Html.DisplayFor(modelItem => item.Reply.User.UserName)
+                                        </td>
+                                        <td>
+                                            @item.DateCreated.ToShamsi()
+                                        </td>
+                                        <td>
+                                            <a asp-action="Edit" asp-route-id="@item.Id" class="btn btn-warning"><i class="icon-note"></i></a>
+                                            <a asp-action="Details" asp-route-id="@item.Id" class="btn btn-info"><i class="icon-info"></i></a>
+                                            <a onclick="ShowModal('حذف', 'ProductComments', 'Delete', '@item.Id')" class="btn btn-danger"><i class="icon-trash"></i></a>
+                                        </td>
+                                    </tr>
+
+                                }
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+@section Scripts{
+    <partial name="_Modal" />
+}

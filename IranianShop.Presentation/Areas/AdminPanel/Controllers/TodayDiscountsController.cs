@@ -29,6 +29,7 @@ namespace IranianShop.Presentation.Areas.AdminPanel.Controllers
         }
 
         #region ListProducts
+
         public async Task<IActionResult> Index()
         {
             return View(await _todayDiscountRepository.GetEntitiesByConditionAsync(e => e.Hidden == false, null, f => f.Product));
@@ -73,7 +74,7 @@ namespace IranianShop.Presentation.Areas.AdminPanel.Controllers
                 return NotFound();
             }
 
-            TodayDiscount todayDiscount = await _todayDiscountRepository.GetEntityByConditionAsync(e => e.Id == id, f => f.Product);
+            TodayDiscount todayDiscount = await _todayDiscountRepository.GetEntityByConditionAsync(e => e.Id == id && e.Hidden == false, f => f.Product);
             if (todayDiscount == null)
             {
                 return NotFound();
@@ -131,7 +132,7 @@ namespace IranianShop.Presentation.Areas.AdminPanel.Controllers
                 return NotFound();
             }
 
-            TodayDiscount todayDiscount = await _todayDiscountRepository.GetEntityByConditionAsync(e => e.Id == id, f => f.Product);
+            TodayDiscount todayDiscount = await _todayDiscountRepository.GetEntityByConditionAsync(e => e.Id == id && e.Hidden == false, f => f.Product);
             if (todayDiscount == null)
             {
                 return NotFound();
@@ -156,8 +157,9 @@ namespace IranianShop.Presentation.Areas.AdminPanel.Controllers
 
         private async Task<bool> TodayDiscountExistsAsync(string id)
         {
-            return await _todayDiscountRepository.EntityExistsAsync(i => i.Id == id);
+            return await _todayDiscountRepository.EntityExistsAsync(i => i.Id == id && i.Hidden == false);
         }
+
         #endregion
     }
 }

@@ -76,7 +76,7 @@ namespace IranianShop.Presentation.Areas.AdminPanel.Controllers
                 return NotFound();
             }
 
-            Role role = await _roleManager.FindByIdAsync(id);
+            Role role = await _roleManager.Roles.SingleOrDefaultAsync(e => e.Hidden == false && e.Id == id);
             if (role == null)
             {
                 return NotFound();
@@ -136,7 +136,7 @@ namespace IranianShop.Presentation.Areas.AdminPanel.Controllers
                 return NotFound();
             }
 
-            Role role = await _roleManager.FindByIdAsync(id);
+            Role role = await _roleManager.Roles.SingleOrDefaultAsync(e => e.Hidden == false && e.Id == id);
             if (role == null)
             {
                 return NotFound();
@@ -172,7 +172,7 @@ namespace IranianShop.Presentation.Areas.AdminPanel.Controllers
 
         private async Task<bool> RoleExistsAsync(string id)
         {
-            Role role = await _roleManager.FindByIdAsync(id);
+            Role role = await _roleManager.Roles.SingleOrDefaultAsync(e => e.Hidden == false && e.Id == id);
             if (role is not null)
             {
                 return true;

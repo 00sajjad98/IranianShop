@@ -27,6 +27,7 @@
                         <li>
                             <a asp-action="Index" asp-controller="ProductGalleries" asp-area="AdminPanel" class="menu-item">گالری محصولات</a>
                         </li>
+                     
                     </ul>
                 </li>
                 <li class="nav-item">
@@ -60,11 +61,20 @@
                 <li class="nav-item">
                     <a asp-action="Index" asp-controller="DiscountCodes" asp-area="AdminPanel"><i class="ft-percent"></i><span data-i18n="" class="menu-title">کد تخفیف</span></a>
                 </li>
-                <li class="nav-item">
-                    <a asp-action="Index" asp-controller="Contactus" asp-area="AdminPanel"><i class="ft-phone-call"></i><span data-i18n="" class="menu-title">تماس با ما</span></a>
-                </li>
+              
                 <li class="nav-item">
                     <a asp-action="Index" asp-controller="Sliders" asp-area="AdminPanel"><i class="icon-picture"></i><span data-i18n="" class="menu-title">اسلایدر</span></a>
+                </li>
+                <li class="has-sub nav-item">
+                    <a href="#"><i class="icon-speech"></i><span data-i18n="" class="menu-title">نظرات</span></a>
+                    <ul class="menu-content">
+                        <li>
+                            <a asp-action="Index" asp-controller="ContactUs" asp-area="AdminPanel" class="menu-item">تماس با ما</a>
+                        </li>
+                        <li>
+                            <a asp-action="Index" asp-controller="ProductComments" asp-area="AdminPanel" class="menu-item">نظرات محصولات</a>
+                        </li>
+                    </ul>
                 </li>
             </ul>
         </div>

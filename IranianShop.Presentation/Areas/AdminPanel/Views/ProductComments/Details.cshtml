@@ -1,0 +1,90 @@
+﻿@model ProductComment
+
+@{
+    ViewData["Title"] = "اطلاعات بیشتر درباره نظرات محصولات";
+}
+
+<section id="hoverable-rows">
+    <div class="row">
+        <div class="col-sm-12">
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-title-wrap bar-warning">
+                        <h4 class="card-title">اطلاعات بیشتر نظر @Model.User.UserName</h4>
+                    </div>
+                </div>
+                <div class="card-body">
+                    <div class="card-block">
+                        <table class="table">
+                            <tr>
+                                <th>
+                                    @Html.DisplayNameFor(model => model.Product.ProductName)
+                                </th>
+                                <td>
+                                    @Html.DisplayFor(model => model.Product.ProductName)
+                                </td>
+                            </tr>
+                            <tr>
+                                <th>
+                                    @Html.DisplayNameFor(model => model.User.UserName)
+                                </th>
+                                <td>
+                                    @Html.DisplayFor(model => model.User.UserName)
+                                </td>
+                            </tr>
+                            <tr>
+                                <th>
+                                    @Html.DisplayNameFor(model => model.UserRecommendation)
+                                </th>
+                                <td>
+                                    @Html.DisplayFor(model => model.UserRecommendation)
+                                </td>
+                            </tr>
+                            <tr>
+                                <th>
+                                    @Html.DisplayNameFor(model => model.Rate)
+                                </th>
+                                <td>
+                                    @Html.DisplayFor(model => model.Rate)
+                                </td>
+                            </tr>
+                            <tr>
+                                <th>
+                                    @Html.DisplayNameFor(model => model.DateCreated)
+                                </th>
+                                <td>
+                                    @Model.DateCreated.ToShamsi()
+                                </td>
+                            </tr>
+                            <tr>
+                                <th>
+                                    @Html.DisplayNameFor(model => model.DateModified)
+                                </th>
+                                <td>
+                                    @Model.DateModified.ToShamsi()
+                                </td>
+                            </tr>
+                        
+                            <tr>
+                                <th>
+                                    @Html.DisplayNameFor(model => model.Reply.ReplyTo)
+                                </th>
+                                <td>
+                                    @Html.DisplayFor(model => model.Reply.User.UserName)
+                                </td>
+                            </tr>
+                            <tr>
+                                <th>
+                                    @Html.DisplayNameFor(model => model.Comment)
+                                </th>
+                                <td>
+                                    @Html.Raw(Model.Comment)
+                                </td>
+                            </tr>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>

@@ -8,6 +8,7 @@ using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.EntityFrameworkCore;
+using System.Linq;
 using System.Threading.Tasks;
 
 namespace IranianShop.Presentation.Areas.AdminPanel.Controllers
@@ -46,7 +47,7 @@ namespace IranianShop.Presentation.Areas.AdminPanel.Controllers
                 return NotFound();
             }
 
-            Article article = await _articleRepository.GetEntityByConditionAsync(null, includes: e => e.User);
+            Article article = await _articleRepository.GetEntityByConditionAsync(f => f.Id == id && f.Hidden == false, includes: e => e.User);
 
             if (article == null)
             {
@@ -62,7 +63,7 @@ namespace IranianShop.Presentation.Areas.AdminPanel.Controllers
 
         public async Task<IActionResult> Create()
         {
-            ViewData["UserId"] = new SelectList(await _userManager.Users.ToListAsync(), "Id", "UserName");
+            ViewData["UserId"] = new SelectList(await _userManager.Users.Where(e => e.Hidden == false).ToListAsync(), "Id", "UserName");
             return View();
         }
 
@@ -93,16 +94,16 @@ namespace IranianShop.Presentation.Areas.AdminPanel.Controllers
                     else
                     {
                         TempData["alert"] = _alertService.ShowAlert(AlertType.sweetAlert, AlertActionType.error, "پیغام شکست عملیات", "عکس توسط سیستم پذیرفته نشد");
-                        ViewData["UserId"] = new SelectList(await _userManager.Users.ToListAsync(), "Id", "UserName", article.UserId);
+                        ViewData["UserId"] = new SelectList(await _userManager.Users.Where(e => e.Hidden == false).ToListAsync(), "Id", "UserName", article.UserId);
                         return View(article);
                     }
                 }
                 TempData["alert"] = _alertService.ShowAlert(AlertType.sweetAlert, AlertActionType.error, "پیغام شکست عملیات", "عکس نمی تواند خالی باشد");
-                ViewData["UserId"] = new SelectList(await _userManager.Users.ToListAsync(), "Id", "UserName", article.UserId);
+                ViewData["UserId"] = new SelectList(await _userManager.Users.Where(e => e.Hidden == false).ToListAsync(), "Id", "UserName", article.UserId);
                 return View(article);
             }
 
-            ViewData["UserId"] = new SelectList(await _userManager.Users.ToListAsync(), "Id", "UserName", article.UserId);
+            ViewData["UserId"] = new SelectList(await _userManager.Users.Where(e => e.Hidden == false).ToListAsync(), "Id", "UserName", article.UserId);
             TempData["alert"] = _alertService.ShowAlert(AlertType.sweetAlert, AlertActionType.error, "پیغام شکست عملیات", "علت شکست خالی بودن برخی از ورودی ها گزارش شده است");
             return View(article);
         }
@@ -118,12 +119,12 @@ namespace IranianShop.Presentation.Areas.AdminPanel.Controllers
                 return NotFound();
             }
 
-            var article = await _articleRepository.GetEntityByConditionAsync(null, e => e.User);
+            Article article = await _articleRepository.GetEntityByConditionAsync(f => f.Id == id && f.Hidden == false, e => e.User);
             if (article == null)
             {
                 return NotFound();
             }
-            ViewData["UserId"] = new SelectList(await _userManager.Users.ToListAsync(), "Id", "UserName", article.UserId);
+            ViewData["UserId"] = new SelectList(await _userManager.Users.Where(e => e.Hidden == false).ToListAsync(), "Id", "UserName", article.UserId);
             return View(article);
         }
 
@@ -157,7 +158,7 @@ namespace IranianShop.Presentation.Areas.AdminPanel.Controllers
                         else
                         {
                             TempData["alert"] = _alertService.ShowAlert(AlertType.sweetAlert, AlertActionType.error, "پیغام شکست عملیات", "عکس توسط سیستم پذیرفته نشد");
-                            ViewData["UserId"] = new SelectList(await _userManager.Users.ToListAsync(), "Id", "UserName", article.UserId);
+                            ViewData["UserId"] = new SelectList(await _userManager.Users.Where(e => e.Hidden == false).ToListAsync(), "Id", "UserName", article.UserId);
                             return View(article);
                         }
                     }
@@ -180,7 +181,7 @@ namespace IranianShop.Presentation.Areas.AdminPanel.Controllers
                 }
                 return RedirectToAction(nameof(Index));
             }
-            ViewData["UserId"] = new SelectList(await _userManager.Users.ToListAsync(), "Id", "UserName", article.UserId);
+            ViewData["UserId"] = new SelectList(await _userManager.Users.Where(e => e.Hidden == false).ToListAsync(), "Id", "UserName", article.UserId);
             TempData["alert"] = _alertService.ShowAlert(AlertType.sweetAlert, AlertActionType.error, "پیغام شکست عملیات", "علت شکست خالی بودن برخی از ورودی ها گزارش شده است");
             return View(article);
         }
@@ -196,7 +197,7 @@ namespace IranianShop.Presentation.Areas.AdminPanel.Controllers
                 return NotFound();
             }
 
-            Article article = await _articleRepository.GetEntityByConditionAsync(null, e => e.User);
+            Article article = await _articleRepository.GetEntityByConditionAsync(i => i.Hidden == false && i.Id == id, e => e.User);
             if (article == null)
             {
                 return NotFound();
@@ -209,19 +210,18 @@ namespace IranianShop.Presentation.Areas.AdminPanel.Controllers
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> DeleteConfirmed(string id)
         {
-            Article article = await _articleRepository.GetEntityByIdAsync(id);
-            _articleRepository.DeleteEntity(article);
+            await _articleRepository.DeleteEntityByIdAsync(id);
             await _articleRepository.SaveChangeAsync();
             TempData["alert"] = _alertService.ShowAlert(AlertType.sweetAlert, AlertActionType.success, "پیغام موفقیت آمیز", "عملیات حذف با موفقیت انجام شد");
             return RedirectToAction(nameof(Index));
         }
 
         #endregion
-
+       
         #region ArticleExists
         private async Task<bool> ArticleExistsAsync(string id)
         {
-            return await _articleRepository.EntityExistsAsync(i => i.Id == id);
+            return await _articleRepository.EntityExistsAsync(i => i.Id == id && i.Hidden == false);
         }
         #endregion
     }
