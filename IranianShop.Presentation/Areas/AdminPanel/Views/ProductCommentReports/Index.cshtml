@@ -1,0 +1,75 @@
+﻿@model IEnumerable<ProductCommentReport>
+
+@{
+    ViewData["Title"] = "گزارشات نظرات";
+    int counter = 1;
+}
+<section id="hoverable-rows">
+    <div class="row">
+        <div class="col-sm-12">
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-title-wrap bar-warning">
+                        <h4 class="card-title">مدیریت گزارشات نظرات</h4>
+                    </div>
+                    <p>
+                        <a onclick="ShowModal('افزودن گزارش نظر','ProductCommentReports','Create')" class="btn btn-outline-primary">افزودن گزارش نظر</a>
+                    </p>
+                </div>
+                <div class="card-body">
+                    <div class="card-block">
+                        <table class="table">
+                            <thead>
+                                <tr>
+                                    <th>#</th>
+                                    <th>
+                                        @Html.DisplayNameFor(model => model.User.UserName)
+                                    </th>
+                                    <th>
+                                        @Html.DisplayNameFor(model => model.ProductComment.Comment)
+                                    </th>
+                                    <th>
+                                        @Html.DisplayNameFor(model => model.ReasonForReporting)
+                                    </th>
+                                    <th>
+                                        @Html.DisplayNameFor(model => model.DateCreated)
+                                    </th>
+                                    <th></th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @foreach (var item in Model)
+                                {
+                                    <tr>
+                                        <th scope="row">@(counter++)</th>
+                                        <td>
+                                            @Html.DisplayFor(modelItem => item.User.UserName)
+                                        </td>
+                                        <td>
+                                            @Html.Raw(item.ProductComment.Comment)
+                                        </td>
+                                        <td>
+                                            @item.ReasonForReporting.Substring(0,50)
+                                        </td>
+                                        <td>
+                                            @item.DateCreated.ToShamsi()
+                                        </td>
+                                        <td>
+                                            <a onclick="ShowModal('ویرایش گزارش نظر', 'ProductCommentReports', 'Edit', '@item.Id')" class="btn btn-warning"><i class="icon-note"></i></a>
+                                            <a onclick="ShowModal('حذف گزارش نظر', 'ProductCommentReports', 'Delete', '@item.Id')" class="btn btn-danger"><i class="icon-trash"></i></a>
+                                        </td>
+                                    </tr>
+
+                                }
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+@section Scripts{
+    <partial name="_Modal" />
+}
