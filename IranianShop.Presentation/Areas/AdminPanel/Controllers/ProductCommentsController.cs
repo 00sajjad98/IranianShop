@@ -1,16 +1,13 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Threading.Tasks;
+﻿using IranianShop.Domain.Entities;
+using IranianShop.Infrastructure.Infrastructure.Interface;
+using IranianShop.Service.Enums.Alert;
+using IranianShop.Service.Serivces.ApplicationServices.Interfaces;
+using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.EntityFrameworkCore;
-using IranianShop.Domain.Entities;
-using IranianShop.Infrastructure.ApploicationDbContext;
-using IranianShop.Infrastructure.Infrastructure.Interface;
-using Microsoft.AspNetCore.Identity;
-using IranianShop.Service.Serivces.ApplicationServices.Interfaces;
-using IranianShop.Service.Enums.Alert;
+using System.Linq;
+using System.Threading.Tasks;
 
 namespace IranianShop.Presentation.Areas.AdminPanel.Controllers
 {
@@ -81,7 +78,7 @@ namespace IranianShop.Presentation.Areas.AdminPanel.Controllers
             }
             ViewData["ProductId"] = new SelectList(await _productRepository.GetEntitiesByConditionAsync(e => e.Hidden == false), "Id", "ProductName", productComment.ProductId);
             ViewData["ReplyTo"] = new SelectList(await _productCommentRepository.GetEntitiesByConditionAsync(e => e.Hidden == false), "Id", "Comment", productComment.ReplyTo);
-            ViewData["UserId"] = new SelectList(await _userManager.Users.Where(e=>e.Hidden==false).ToListAsync(), "Id", "UserName", productComment.UserId);
+            ViewData["UserId"] = new SelectList(await _userManager.Users.Where(e => e.Hidden == false).ToListAsync(), "Id", "UserName", productComment.UserId);
             TempData["alert"] = _alertService.ShowAlert(AlertType.sweetAlert, AlertActionType.error, "پیغام شکست عملیات", "برخی از ورودی ها نمی توانند خالی باشند");
             return View(productComment);
         }
@@ -104,7 +101,7 @@ namespace IranianShop.Presentation.Areas.AdminPanel.Controllers
             }
             ViewData["ProductId"] = new SelectList(await _productRepository.GetEntitiesByConditionAsync(e => e.Hidden == false), "Id", "ProductName", productComment.ProductId);
             ViewData["ReplyTo"] = new SelectList(await _productCommentRepository.GetEntitiesByConditionAsync(e => e.Hidden == false), "Id", "User.UserName", productComment.ReplyTo);
-            ViewData["UserId"] = new SelectList(await _userManager.Users.Where(e=>e.Hidden==false).ToListAsync(), "Id", "UserName", productComment.UserId);
+            ViewData["UserId"] = new SelectList(await _userManager.Users.Where(e => e.Hidden == false).ToListAsync(), "Id", "UserName", productComment.UserId);
             return View(productComment);
         }
 
@@ -184,7 +181,7 @@ namespace IranianShop.Presentation.Areas.AdminPanel.Controllers
         {
             return await _productCommentRepository.EntityExistsAsync(e => e.Id == id && e.Hidden == false);
         }
-      
+
         #endregion
     }
 }

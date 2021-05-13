@@ -201,7 +201,7 @@ namespace IranianShop.Infrastructure.Infrastructure.Implementation
             entity.DateCreated = DateTime.Now;
             entity.DateModified = DateTime.Now;
             entity.DateOfHiding = null;
-            entity.Hidden = false; 
+            entity.Hidden = false;
             await _dbset.AddAsync(entity);
         }
 

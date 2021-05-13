@@ -1,6 +1,6 @@
 ﻿using IranianShop.Domain.Entities;
-using IranianShop.Infrastructure.ApploicationDbContext;
 using IranianShop.Infrastructure.Infrastructure.Interface;
+using IranianShop.Service.Enums.Alert;
 using IranianShop.Service.Serivces.ApplicationServices.Interfaces;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
@@ -8,7 +8,6 @@ using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.EntityFrameworkCore;
 using System.Linq;
 using System.Threading.Tasks;
-using IranianShop.Service.Enums.Alert;
 
 namespace IranianShop.Presentation.Areas.AdminPanel.Controllers
 {

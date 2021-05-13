@@ -2,6 +2,6 @@
 {
     public enum ImageDirectoryName
     {
-        Products, Articles, Categories , Sliders , NewProducts , ProductGalleries
+        Products, Articles, Categories, Sliders, NewProducts, ProductGalleries
     }
 }

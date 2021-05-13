@@ -211,7 +211,7 @@ namespace IranianShop.Presentation.Areas.AdminPanel.Controllers
 
         public async Task<bool> ProductExistsAsync(string id)
         {
-            return await _productRepository.EntityExistsAsync(i => i.Id == id&&i.Hidden==false);
+            return await _productRepository.EntityExistsAsync(i => i.Id == id && i.Hidden == false);
         }
 
         #endregion

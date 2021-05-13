@@ -40,7 +40,7 @@ namespace IranianShop.Presentation.Areas.AdminPanel.Controllers
 
         public async Task<IActionResult> Create()
         {
-            ViewData["ProductId"] = new SelectList(await _productRepository.GetEntitiesByConditionAsync(e=>e.Hidden==false), "Id", "ProductName");
+            ViewData["ProductId"] = new SelectList(await _productRepository.GetEntitiesByConditionAsync(e => e.Hidden == false), "Id", "ProductName");
             return PartialView();
         }
 
@@ -87,12 +87,12 @@ namespace IranianShop.Presentation.Areas.AdminPanel.Controllers
                 return NotFound();
             }
 
-            NewProduct newProduct = await _newProductRepository.GetEntityByConditionAsync(e => e.Id == id&&e.Hidden==false, f => f.Product);
+            NewProduct newProduct = await _newProductRepository.GetEntityByConditionAsync(e => e.Id == id && e.Hidden == false, f => f.Product);
             if (newProduct == null)
             {
                 return NotFound();
             }
-            ViewData["ProductId"] = new SelectList(await _productRepository.GetEntitiesByConditionAsync(e=>e.Hidden==false), "Id", "ProductName", newProduct.ProductId);
+            ViewData["ProductId"] = new SelectList(await _productRepository.GetEntitiesByConditionAsync(e => e.Hidden == false), "Id", "ProductName", newProduct.ProductId);
             return PartialView(newProduct);
         }
 
@@ -157,7 +157,7 @@ namespace IranianShop.Presentation.Areas.AdminPanel.Controllers
                 return NotFound();
             }
 
-            NewProduct newProduct = await _newProductRepository.GetEntityByConditionAsync(i => i.Id == id&&i.Hidden==false, f => f.Product);
+            NewProduct newProduct = await _newProductRepository.GetEntityByConditionAsync(i => i.Id == id && i.Hidden == false, f => f.Product);
             if (newProduct == null)
             {
                 return NotFound();
@@ -182,7 +182,7 @@ namespace IranianShop.Presentation.Areas.AdminPanel.Controllers
 
         private async Task<bool> NewProductExistsAsync(string id)
         {
-            return await _newProductRepository.EntityExistsAsync(i => i.Id == id&&i.Hidden==false);
+            return await _newProductRepository.EntityExistsAsync(i => i.Id == id && i.Hidden == false);
 
         }
         #endregion

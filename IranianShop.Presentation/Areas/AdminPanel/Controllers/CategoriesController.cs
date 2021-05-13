@@ -188,7 +188,7 @@ namespace IranianShop.Presentation.Areas.AdminPanel.Controllers
         #region CategoryExists
         private async Task<bool> CategoryExistsAsync(string id)
         {
-            return await _categoryRepository.EntityExistsAsync(i => i.Id == id&&i.Hidden==false);
+            return await _categoryRepository.EntityExistsAsync(i => i.Id == id && i.Hidden == false);
         }
         #endregion
     }

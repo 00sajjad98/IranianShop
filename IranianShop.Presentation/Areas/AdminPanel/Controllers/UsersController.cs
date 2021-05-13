@@ -1,14 +1,13 @@
 ﻿using IranianShop.Domain.Entities;
+using IranianShop.Service.Enums.Alert;
 using IranianShop.Service.Serivces.ApplicationServices.Interfaces;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using System;
-using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
-using IranianShop.Service.Enums.Alert;
 
 namespace IranianShop.Presentation.Areas.AdminPanel.Controllers
 {
@@ -43,7 +42,7 @@ namespace IranianShop.Presentation.Areas.AdminPanel.Controllers
 
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Create(User user,string password ,IFormFile Image)
+        public async Task<IActionResult> Create(User user, string password, IFormFile Image)
         {
             if (ModelState.IsValid)
             {
@@ -63,7 +62,7 @@ namespace IranianShop.Presentation.Areas.AdminPanel.Controllers
                 user.DateOfHiding = DateTime.Now;
                 user.Hidden = false;
 
-                IdentityResult result = await _userManager.CreateAsync(user,password);
+                IdentityResult result = await _userManager.CreateAsync(user, password);
                 if (result.Succeeded)
                 {
                     TempData["alert"] = _alertService.ShowAlert(AlertType.sweetAlert, AlertActionType.success, "پیغام موفقیت آمیز", "عملیات افزودن با موفقیت انجام شد");
