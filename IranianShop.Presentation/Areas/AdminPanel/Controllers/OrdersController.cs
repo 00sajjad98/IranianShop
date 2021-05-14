@@ -1,10 +1,10 @@
 ﻿using IranianShop.Domain.Entities;
 using IranianShop.Infrastructure.Infrastructure.Interface;
+using IranianShop.Service.Enums.Alert;
 using IranianShop.Service.Serivces.ApplicationServices.Interfaces;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using System.Threading.Tasks;
-using IranianShop.Service.Enums.Alert;
 
 namespace IranianShop.Presentation.Areas.AdminPanel.Controllers
 {
@@ -29,7 +29,7 @@ namespace IranianShop.Presentation.Areas.AdminPanel.Controllers
 
         public async Task<IActionResult> Index()
         {
-            return View(await _orderRepository.GetEntitiesByConditionAsync(e => e.Hidden == false,null,f=>f.User,f=>f.DiscountCode));
+            return View(await _orderRepository.GetEntitiesByConditionAsync(e => e.Hidden == false, null, f => f.User, f => f.DiscountCode));
         }
 
         #endregion
@@ -53,7 +53,7 @@ namespace IranianShop.Presentation.Areas.AdminPanel.Controllers
         }
 
         #endregion
-     
+
         #region DeleteOrder
 
         public async Task<IActionResult> Delete(string id)

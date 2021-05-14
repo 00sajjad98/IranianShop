@@ -14,6 +14,7 @@ namespace IranianShop.Domain.Entities
             ProductComments = new HashSet<ProductComment>();
             NewProducts = new HashSet<NewProduct>();
             TodayDiscounts = new HashSet<TodayDiscount>();
+            ProductFeatures = new HashSet<ProductFeature>();
         }
 
         #region Properties
@@ -63,6 +64,11 @@ namespace IranianShop.Domain.Entities
 
         public string AltImage { get; set; }
 
+
+        [Display(Name = "نام برند")]
+        [Required(ErrorMessage = "{0} نمی تواند خالی باشد")]
+        public string BrandId { get; set; }
+
         #endregion
 
         #region NavigationProperties
@@ -81,6 +87,14 @@ namespace IranianShop.Domain.Entities
 
         [InverseProperty(nameof(TodayDiscount.Product))]
         public virtual ICollection<TodayDiscount> TodayDiscounts { get; set; }
+
+        [InverseProperty(nameof(ProductFeature.Product))]
+        public virtual ICollection<ProductFeature> ProductFeatures { get; set; }
+
+
+        [ForeignKey(nameof(BrandId))]
+        [InverseProperty(nameof(Entities.Brand.Products))]
+        public virtual Brand Brand { get; set; }
 
         #endregion
     }

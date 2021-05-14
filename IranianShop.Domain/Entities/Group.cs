@@ -11,6 +11,8 @@ namespace IranianShop.Domain.Entities
         public Group()
         {
             Subgroups = new HashSet<Subgroup>();
+            PrivateFilters = new HashSet<PrivateFilter>();
+            Features = new HashSet<Feature>();
         }
 
         #region Properties
@@ -28,7 +30,6 @@ namespace IranianShop.Domain.Entities
 
         #endregion
 
-
         #region NavigationProperties
 
         [ForeignKey(nameof(CategoryId))]
@@ -38,6 +39,14 @@ namespace IranianShop.Domain.Entities
 
         [InverseProperty(nameof(Subgroup.Group))]
         public virtual ICollection<Subgroup> Subgroups { get; set; }
+
+
+        [InverseProperty(nameof(PrivateFilter.Group))]
+        public virtual ICollection<PrivateFilter> PrivateFilters { get; set; }
+
+
+        [InverseProperty(nameof(Feature.Group))]
+        public virtual ICollection<Feature> Features { get; set; }
 
         #endregion
     }

@@ -29,6 +29,13 @@ namespace IranianShop.Infrastructure.ApploicationDbContext
         public virtual DbSet<TodayDiscount> TodayDiscounts { get; set; }
         public virtual DbSet<ProductCommentReport> ProductCommentReports { get; set; }
         public virtual DbSet<LikeComment> LikeComments { get; set; }
+        public virtual DbSet<Wallet> Wallets { get; set; }
+        public virtual DbSet<WalletDetail> WalletDetails { get; set; }
+        public virtual DbSet<Brand> Brands { get; set; }
+        public virtual DbSet<PrivateFilter> PrivateFilters { get; set; }
+        public virtual DbSet<Feature> Features { get; set; }
+        public virtual DbSet<ProductFeature> ProductFeatures { get; set; }
+
 
         #endregion
 
@@ -38,7 +45,6 @@ namespace IranianShop.Infrastructure.ApploicationDbContext
         }
         protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
         {
-            optionsBuilder.EnableSensitiveDataLogging(true);
             base.OnConfiguring(optionsBuilder);
         }
     }
