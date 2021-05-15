@@ -104,7 +104,7 @@ namespace IranianShop.Domain.Entities
         public virtual ICollection<LikeComment> LikeComments { get; set; }
 
 
-        [ForeignKey(nameof(WalletId))]
+
         [InverseProperty(nameof(Entities.Wallet.User))]
         public virtual Wallet Wallet { get; set; }
 

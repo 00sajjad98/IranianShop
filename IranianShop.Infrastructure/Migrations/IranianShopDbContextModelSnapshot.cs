@@ -99,6 +99,42 @@ namespace IranianShop.Infrastructure.Migrations
                     b.ToTable("Articles");
                 });
 
+            modelBuilder.Entity("IranianShop.Domain.Entities.Brand", b =>
+                {
+                    b.Property<string>("Id")
+                        .HasColumnType("nvarchar(450)");
+
+                    b.Property<string>("AltImage")
+                        .IsRequired()
+                        .HasMaxLength(200)
+                        .HasColumnType("nvarchar(200)");
+
+                    b.Property<string>("BrandName")
+                        .IsRequired()
+                        .HasMaxLength(200)
+                        .HasColumnType("nvarchar(200)");
+
+                    b.Property<DateTime>("DateCreated")
+                        .HasColumnType("datetime2");
+
+                    b.Property<DateTime>("DateModified")
+                        .HasColumnType("datetime2");
+
+                    b.Property<DateTime?>("DateOfHiding")
+                        .HasColumnType("datetime2");
+
+                    b.Property<bool>("Hidden")
+                        .HasColumnType("bit");
+
+                    b.Property<string>("Image")
+                        .HasMaxLength(200)
+                        .HasColumnType("nvarchar(200)");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("Brands");
+                });
+
             modelBuilder.Entity("IranianShop.Domain.Entities.Category", b =>
                 {
                     b.Property<string>("Id")
@@ -206,6 +242,37 @@ namespace IranianShop.Infrastructure.Migrations
                     b.HasKey("Id");
 
                     b.ToTable("DiscountCodes");
+                });
+
+            modelBuilder.Entity("IranianShop.Domain.Entities.Feature", b =>
+                {
+                    b.Property<string>("Id")
+                        .HasColumnType("nvarchar(450)");
+
+                    b.Property<DateTime>("DateCreated")
+                        .HasColumnType("datetime2");
+
+                    b.Property<DateTime>("DateModified")
+                        .HasColumnType("datetime2");
+
+                    b.Property<DateTime?>("DateOfHiding")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("FeatureTitle")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("GroupId")
+                        .HasColumnType("nvarchar(450)");
+
+                    b.Property<bool>("Hidden")
+                        .HasColumnType("bit");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("GroupId");
+
+                    b.ToTable("Features");
                 });
 
             modelBuilder.Entity("IranianShop.Domain.Entities.Group", b =>
@@ -397,6 +464,42 @@ namespace IranianShop.Infrastructure.Migrations
                     b.ToTable("OrderDetails");
                 });
 
+            modelBuilder.Entity("IranianShop.Domain.Entities.PrivateFilter", b =>
+                {
+                    b.Property<string>("Id")
+                        .HasColumnType("nvarchar(450)");
+
+                    b.Property<DateTime>("DateCreated")
+                        .HasColumnType("datetime2");
+
+                    b.Property<DateTime>("DateModified")
+                        .HasColumnType("datetime2");
+
+                    b.Property<DateTime?>("DateOfHiding")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("GroupId")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(450)");
+
+                    b.Property<bool>("Hidden")
+                        .HasColumnType("bit");
+
+                    b.Property<string>("Title")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("Value")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("GroupId");
+
+                    b.ToTable("PrivateFilters");
+                });
+
             modelBuilder.Entity("IranianShop.Domain.Entities.Product", b =>
                 {
                     b.Property<string>("Id")
@@ -406,6 +509,10 @@ namespace IranianShop.Infrastructure.Migrations
                         .IsRequired()
                         .HasMaxLength(200)
                         .HasColumnType("nvarchar(200)");
+
+                    b.Property<string>("BrandId")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(450)");
 
                     b.Property<int>("Count")
                         .HasColumnType("int");
@@ -451,6 +558,8 @@ namespace IranianShop.Infrastructure.Migrations
                         .HasColumnType("float");
 
                     b.HasKey("Id");
+
+                    b.HasIndex("BrandId");
 
                     b.ToTable("Products");
                 });
@@ -541,6 +650,44 @@ namespace IranianShop.Infrastructure.Migrations
                     b.HasIndex("UserId");
 
                     b.ToTable("ProductCommentReports");
+                });
+
+            modelBuilder.Entity("IranianShop.Domain.Entities.ProductFeature", b =>
+                {
+                    b.Property<string>("Id")
+                        .HasColumnType("nvarchar(450)");
+
+                    b.Property<DateTime>("DateCreated")
+                        .HasColumnType("datetime2");
+
+                    b.Property<DateTime>("DateModified")
+                        .HasColumnType("datetime2");
+
+                    b.Property<DateTime?>("DateOfHiding")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("FeatureId")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(450)");
+
+                    b.Property<bool>("Hidden")
+                        .HasColumnType("bit");
+
+                    b.Property<string>("ProductId")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(450)");
+
+                    b.Property<string>("Value")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("FeatureId");
+
+                    b.HasIndex("ProductId");
+
+                    b.ToTable("ProductFeatures");
                 });
 
             modelBuilder.Entity("IranianShop.Domain.Entities.ProductGallery", b =>
@@ -797,6 +944,10 @@ namespace IranianShop.Infrastructure.Migrations
                         .HasMaxLength(256)
                         .HasColumnType("nvarchar(256)");
 
+                    b.Property<string>("WalletId")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
                     b.HasKey("Id");
 
                     b.HasIndex("NormalizedEmail")
@@ -808,6 +959,72 @@ namespace IranianShop.Infrastructure.Migrations
                         .HasFilter("[NormalizedUserName] IS NOT NULL");
 
                     b.ToTable("AspNetUsers");
+                });
+
+            modelBuilder.Entity("IranianShop.Domain.Entities.Wallet", b =>
+                {
+                    b.Property<string>("Id")
+                        .HasColumnType("nvarchar(450)");
+
+                    b.Property<DateTime>("DateCreated")
+                        .HasColumnType("datetime2");
+
+                    b.Property<DateTime>("DateModified")
+                        .HasColumnType("datetime2");
+
+                    b.Property<DateTime?>("DateOfHiding")
+                        .HasColumnType("datetime2");
+
+                    b.Property<bool>("Hidden")
+                        .HasColumnType("bit");
+
+                    b.Property<string>("UserId")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(450)");
+
+                    b.Property<double>("WalletBalance")
+                        .HasColumnType("float");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("UserId")
+                        .IsUnique();
+
+                    b.ToTable("Wallets");
+                });
+
+            modelBuilder.Entity("IranianShop.Domain.Entities.WalletDetail", b =>
+                {
+                    b.Property<string>("Id")
+                        .HasColumnType("nvarchar(450)");
+
+                    b.Property<double>("Amount")
+                        .HasColumnType("float");
+
+                    b.Property<DateTime>("DateCreated")
+                        .HasColumnType("datetime2");
+
+                    b.Property<DateTime>("DateModified")
+                        .HasColumnType("datetime2");
+
+                    b.Property<DateTime?>("DateOfHiding")
+                        .HasColumnType("datetime2");
+
+                    b.Property<bool>("HasMoneyDeducted")
+                        .HasColumnType("bit");
+
+                    b.Property<bool>("Hidden")
+                        .HasColumnType("bit");
+
+                    b.Property<string>("WalletId")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(450)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("WalletId");
+
+                    b.ToTable("WalletDetails");
                 });
 
             modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityRoleClaim<string>", b =>
@@ -925,6 +1142,15 @@ namespace IranianShop.Infrastructure.Migrations
                     b.Navigation("User");
                 });
 
+            modelBuilder.Entity("IranianShop.Domain.Entities.Feature", b =>
+                {
+                    b.HasOne("IranianShop.Domain.Entities.Group", "Group")
+                        .WithMany("Features")
+                        .HasForeignKey("GroupId");
+
+                    b.Navigation("Group");
+                });
+
             modelBuilder.Entity("IranianShop.Domain.Entities.Group", b =>
                 {
                     b.HasOne("IranianShop.Domain.Entities.Category", "Category")
@@ -996,6 +1222,28 @@ namespace IranianShop.Infrastructure.Migrations
                     b.Navigation("Product");
                 });
 
+            modelBuilder.Entity("IranianShop.Domain.Entities.PrivateFilter", b =>
+                {
+                    b.HasOne("IranianShop.Domain.Entities.Group", "Group")
+                        .WithMany("PrivateFilters")
+                        .HasForeignKey("GroupId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Group");
+                });
+
+            modelBuilder.Entity("IranianShop.Domain.Entities.Product", b =>
+                {
+                    b.HasOne("IranianShop.Domain.Entities.Brand", "Brand")
+                        .WithMany("Products")
+                        .HasForeignKey("BrandId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Brand");
+                });
+
             modelBuilder.Entity("IranianShop.Domain.Entities.ProductComment", b =>
                 {
                     b.HasOne("IranianShop.Domain.Entities.Product", "Product")
@@ -1038,6 +1286,25 @@ namespace IranianShop.Infrastructure.Migrations
                     b.Navigation("User");
                 });
 
+            modelBuilder.Entity("IranianShop.Domain.Entities.ProductFeature", b =>
+                {
+                    b.HasOne("IranianShop.Domain.Entities.Feature", "Feature")
+                        .WithMany("ProductFeatures")
+                        .HasForeignKey("FeatureId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("IranianShop.Domain.Entities.Product", "Product")
+                        .WithMany("ProductFeatures")
+                        .HasForeignKey("ProductId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Feature");
+
+                    b.Navigation("Product");
+                });
+
             modelBuilder.Entity("IranianShop.Domain.Entities.ProductGallery", b =>
                 {
                     b.HasOne("IranianShop.Domain.Entities.Product", "Product")
@@ -1069,6 +1336,28 @@ namespace IranianShop.Infrastructure.Migrations
                         .IsRequired();
 
                     b.Navigation("Product");
+                });
+
+            modelBuilder.Entity("IranianShop.Domain.Entities.Wallet", b =>
+                {
+                    b.HasOne("IranianShop.Domain.Entities.User", "User")
+                        .WithOne("Wallet")
+                        .HasForeignKey("IranianShop.Domain.Entities.Wallet", "UserId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("User");
+                });
+
+            modelBuilder.Entity("IranianShop.Domain.Entities.WalletDetail", b =>
+                {
+                    b.HasOne("IranianShop.Domain.Entities.Wallet", "Wallet")
+                        .WithMany("WalletDetails")
+                        .HasForeignKey("WalletId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Wallet");
                 });
 
             modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityRoleClaim<string>", b =>
@@ -1122,6 +1411,11 @@ namespace IranianShop.Infrastructure.Migrations
                         .IsRequired();
                 });
 
+            modelBuilder.Entity("IranianShop.Domain.Entities.Brand", b =>
+                {
+                    b.Navigation("Products");
+                });
+
             modelBuilder.Entity("IranianShop.Domain.Entities.Category", b =>
                 {
                     b.Navigation("Groups");
@@ -1132,8 +1426,17 @@ namespace IranianShop.Infrastructure.Migrations
                     b.Navigation("Orders");
                 });
 
+            modelBuilder.Entity("IranianShop.Domain.Entities.Feature", b =>
+                {
+                    b.Navigation("ProductFeatures");
+                });
+
             modelBuilder.Entity("IranianShop.Domain.Entities.Group", b =>
                 {
+                    b.Navigation("Features");
+
+                    b.Navigation("PrivateFilters");
+
                     b.Navigation("Subgroups");
                 });
 
@@ -1149,6 +1452,8 @@ namespace IranianShop.Infrastructure.Migrations
                     b.Navigation("OrderDetails");
 
                     b.Navigation("ProductComments");
+
+                    b.Navigation("ProductFeatures");
 
                     b.Navigation("ProductGalleries");
 
@@ -1175,6 +1480,13 @@ namespace IranianShop.Infrastructure.Migrations
                     b.Navigation("ProductCommentReports");
 
                     b.Navigation("ProductComments");
+
+                    b.Navigation("Wallet");
+                });
+
+            modelBuilder.Entity("IranianShop.Domain.Entities.Wallet", b =>
+                {
+                    b.Navigation("WalletDetails");
                 });
 #pragma warning restore 612, 618
         }

@@ -1,0 +1,13 @@
+﻿@model Brand
+
+@{
+    ViewData["Title"] = "حذف برند";
+}
+
+<h3>آیا از حذف برند @Model.BrandName مطمئن هستید؟</h3>
+<div>
+    <form asp-action="Delete">
+        <input type="hidden" asp-for="Id" />
+        <input type="submit" value="حذف" class="btn btn-danger" />
+    </form>
+</div>
