@@ -1,0 +1,77 @@
+﻿@model IEnumerable<ProductFeature>
+
+@{
+    ViewData["Title"] = "ویژگی های محصول";
+    int counter = 1;
+}
+
+<section id="hoverable-rows">
+    <div class="row">
+        <div class="col-sm-12">
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-title-wrap bar-warning">
+                        <h4 class="card-title">مدیریت ویژگی های محصولات</h4>
+                    </div>
+                    <p>
+                        <a onclick="ShowModal('افزودن','ProductFeatures','Create')" class="btn btn-outline-primary">افزودن</a>
+                    </p>
+                </div>
+                <div class="card-body">
+                    <div class="card-block">
+                        <table class="table">
+                            <thead>
+                                <tr>
+                                    <th>#</th>
+                                    <th>
+                                        @Html.DisplayNameFor(model => model.Product.ProductName)
+                                    </th>
+                                    <th>
+                                        @Html.DisplayNameFor(model => model.Feature.FeatureTitle)
+                                    </th>
+                                    <th>
+                                        @Html.DisplayNameFor(model => model.Value)
+                                    </th>
+                                    <th>
+                                        @Html.DisplayNameFor(model => model.DateModified)
+                                    </th>
+                                    <th></th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @foreach (var item in Model)
+                                {
+
+                                    <tr>
+                                        <th scope="row">@(counter++)</th>
+                                        <td>
+                                            @Html.DisplayFor(modelItem => item.Product.ProductName)
+                                        </td>
+                                        <td>
+                                            @Html.DisplayFor(modelItem => item.Feature.FeatureTitle)
+                                        </td>
+                                        <td>
+                                            @Html.DisplayFor(modelItem => item.Value)
+                                        </td>
+                                        <td>
+                                            @item.DateModified.ToShamsi()
+                                        </td>
+                                        <td>
+                                            <a onclick="ShowModal('ویرایش', 'ProductFeatures', 'Edit', '@item.Id')" class="btn btn-warning"><i class="icon-note"></i></a>
+                                            <a onclick="ShowModal('حذف', 'ProductFeatures', 'Delete', '@item.Id')" class="btn btn-danger"><i class="icon-trash"></i></a>
+                                        </td>
+                                    </tr>
+
+                                }
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+@section Scripts{ 
+<partial name="_Modal" />
+} 

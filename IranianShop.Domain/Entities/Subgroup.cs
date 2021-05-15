@@ -1,4 +1,5 @@
 ﻿using IranianShop.Domain.Common;
+using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
 
@@ -6,6 +7,10 @@ namespace IranianShop.Domain.Entities
 {
     public class Subgroup : BaseEntity
     {
+        public Subgroup()
+        {
+            Products = new HashSet<Product>();
+        }
 
         #region Properties
 
@@ -24,6 +29,10 @@ namespace IranianShop.Domain.Entities
         [ForeignKey(nameof(GroupId))]
         [InverseProperty(nameof(Entities.Group.Subgroups))]
         public virtual Group Group { get; set; }
+
+
+        [InverseProperty(nameof(Product.Subgroup))]
+        public virtual ICollection<Product> Products { get; set; }
 
         #endregion
     }

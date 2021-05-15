@@ -69,6 +69,11 @@ namespace IranianShop.Domain.Entities
         [Required(ErrorMessage = "{0} نمی تواند خالی باشد")]
         public string BrandId { get; set; }
 
+
+        [Display(Name = "نام زیر گروه")]
+        [Required(ErrorMessage = "{0} نمی تواند خالی باشد")]
+        public string SubgroupId { get; set; }
+
         #endregion
 
         #region NavigationProperties
@@ -95,6 +100,11 @@ namespace IranianShop.Domain.Entities
         [ForeignKey(nameof(BrandId))]
         [InverseProperty(nameof(Entities.Brand.Products))]
         public virtual Brand Brand { get; set; }
+
+
+        [ForeignKey(nameof(SubgroupId))]
+        [InverseProperty(nameof(Entities.Subgroup.Products))]
+        public virtual Subgroup Subgroup { get; set; }
 
         #endregion
     }

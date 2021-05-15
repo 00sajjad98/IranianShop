@@ -16,7 +16,7 @@ namespace IranianShop.Infrastructure.Migrations
 #pragma warning disable 612, 618
             modelBuilder
                 .HasAnnotation("Relational:MaxIdentifierLength", 128)
-                .HasAnnotation("ProductVersion", "5.0.5")
+                .HasAnnotation("ProductVersion", "5.0.6")
                 .HasAnnotation("SqlServer:ValueGenerationStrategy", SqlServerValueGenerationStrategy.IdentityColumn);
 
             modelBuilder.Entity("IranianShop.Domain.Entities.AboutUs", b =>
@@ -557,9 +557,15 @@ namespace IranianShop.Infrastructure.Migrations
                     b.Property<double>("StarRate")
                         .HasColumnType("float");
 
+                    b.Property<string>("SubgroupId")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(450)");
+
                     b.HasKey("Id");
 
                     b.HasIndex("BrandId");
+
+                    b.HasIndex("SubgroupId");
 
                     b.ToTable("Products");
                 });
@@ -1241,7 +1247,15 @@ namespace IranianShop.Infrastructure.Migrations
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
+                    b.HasOne("IranianShop.Domain.Entities.Subgroup", "Subgroup")
+                        .WithMany("Products")
+                        .HasForeignKey("SubgroupId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
                     b.Navigation("Brand");
+
+                    b.Navigation("Subgroup");
                 });
 
             modelBuilder.Entity("IranianShop.Domain.Entities.ProductComment", b =>
@@ -1467,6 +1481,11 @@ namespace IranianShop.Infrastructure.Migrations
                     b.Navigation("LikeComments");
 
                     b.Navigation("ProductCommentReports");
+                });
+
+            modelBuilder.Entity("IranianShop.Domain.Entities.Subgroup", b =>
+                {
+                    b.Navigation("Products");
                 });
 
             modelBuilder.Entity("IranianShop.Domain.Entities.User", b =>

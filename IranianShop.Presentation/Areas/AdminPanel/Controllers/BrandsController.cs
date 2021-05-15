@@ -6,7 +6,6 @@ using IranianShop.Service.Serivces.ApplicationServices.Interfaces;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
-using System.Linq;
 using System.Threading.Tasks;
 
 namespace IranianShop.Presentation.Areas.AdminPanel.Controllers
@@ -19,7 +18,7 @@ namespace IranianShop.Presentation.Areas.AdminPanel.Controllers
         private readonly IImageService _imageService;
         private readonly IAlertService _alertService;
 
-        public BrandsController(IRepository<Brand> brandRepository,IImageService imageService,IAlertService alertService)
+        public BrandsController(IRepository<Brand> brandRepository, IImageService imageService, IAlertService alertService)
         {
             _brandRepository = brandRepository;
             _imageService = imageService;

@@ -12,11 +12,11 @@ namespace IranianShop.Domain.Entities
         [Required(ErrorMessage = "{0} نمی تواند خالی باشد")]
         public string ProductId { get; set; }
 
-        [Display(Name = "محصول")]
+        [Display(Name = "ویژگی")]
         [Required(ErrorMessage = "{0} نمی تواند خالی باشد")]
         public string FeatureId { get; set; }
 
-        [Display(Name = "محصول")]
+        [Display(Name = "مقدار")]
         [Required(ErrorMessage = "{0} نمی تواند خالی باشد")]
         public string Value { get; set; }
 

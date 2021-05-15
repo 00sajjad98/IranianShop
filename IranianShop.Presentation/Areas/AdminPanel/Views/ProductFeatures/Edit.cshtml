@@ -1,0 +1,46 @@
+﻿@model ProductFeature
+
+@{
+    ViewData["Title"] = "ویرایش ویژگی محصول";
+}
+
+<div class="row justify-content-md-center">
+    <div class="col-md-12">
+        <div class="card">
+             <div class="card-body">
+                <div class="px-3">
+                    <form class="form" asp-action="Edit">
+                        <div class="form-body">
+                            <input type="hidden" asp-for="Id" />
+                            <input type="hidden" asp-for="DateCreated" />
+                            <input type="hidden" asp-for="DateModified" />
+                            <input type="hidden" asp-for="DateOfHiding" />
+                            <input type="hidden" asp-for="Hidden" />
+
+                            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+                            <div class="form-group">
+                                <label asp-for="ProductId" class="control-label"></label>
+                                <select asp-for="ProductId" class="form-control" asp-items="ViewBag.ProductId"></select>
+                            </div>
+                            <div class="form-group">
+                                <label asp-for="FeatureId" class="control-label"></label>
+                                <select asp-for="FeatureId" class="form-control" asp-items="ViewBag.FeatureId"></select>
+                            </div>
+                            <div class="form-group">
+                                <label asp-for="Value" class="control-label"></label>
+                                <input asp-for="Value" class="form-control" />
+                                <span asp-validation-for="Value" class="text-danger"></span>
+                            </div>
+                        </div>
+
+                        <div class="form-actions center">
+                            <button type="submit" class="btn btn-success">
+                                <i class="icon-note"></i> ذخیره
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
