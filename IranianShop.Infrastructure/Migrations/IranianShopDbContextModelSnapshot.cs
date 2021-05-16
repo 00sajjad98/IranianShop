@@ -262,7 +262,34 @@ namespace IranianShop.Infrastructure.Migrations
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
+                    b.Property<bool>("Hidden")
+                        .HasColumnType("bit");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("Features");
+                });
+
+            modelBuilder.Entity("IranianShop.Domain.Entities.FeatureGroup", b =>
+                {
+                    b.Property<string>("Id")
+                        .HasColumnType("nvarchar(450)");
+
+                    b.Property<DateTime>("DateCreated")
+                        .HasColumnType("datetime2");
+
+                    b.Property<DateTime>("DateModified")
+                        .HasColumnType("datetime2");
+
+                    b.Property<DateTime?>("DateOfHiding")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("FeatureId")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(450)");
+
                     b.Property<string>("GroupId")
+                        .IsRequired()
                         .HasColumnType("nvarchar(450)");
 
                     b.Property<bool>("Hidden")
@@ -270,9 +297,11 @@ namespace IranianShop.Infrastructure.Migrations
 
                     b.HasKey("Id");
 
+                    b.HasIndex("FeatureId");
+
                     b.HasIndex("GroupId");
 
-                    b.ToTable("Features");
+                    b.ToTable("FeatureGroups");
                 });
 
             modelBuilder.Entity("IranianShop.Domain.Entities.Group", b =>
@@ -1148,11 +1177,21 @@ namespace IranianShop.Infrastructure.Migrations
                     b.Navigation("User");
                 });
 
-            modelBuilder.Entity("IranianShop.Domain.Entities.Feature", b =>
+            modelBuilder.Entity("IranianShop.Domain.Entities.FeatureGroup", b =>
                 {
+                    b.HasOne("IranianShop.Domain.Entities.Feature", "Feature")
+                        .WithMany("FeatureGroups")
+                        .HasForeignKey("FeatureId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
                     b.HasOne("IranianShop.Domain.Entities.Group", "Group")
-                        .WithMany("Features")
-                        .HasForeignKey("GroupId");
+                        .WithMany("FeatureGroups")
+                        .HasForeignKey("GroupId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Feature");
 
                     b.Navigation("Group");
                 });
@@ -1442,12 +1481,14 @@ namespace IranianShop.Infrastructure.Migrations
 
             modelBuilder.Entity("IranianShop.Domain.Entities.Feature", b =>
                 {
+                    b.Navigation("FeatureGroups");
+
                     b.Navigation("ProductFeatures");
                 });
 
             modelBuilder.Entity("IranianShop.Domain.Entities.Group", b =>
                 {
-                    b.Navigation("Features");
+                    b.Navigation("FeatureGroups");
 
                     b.Navigation("PrivateFilters");
 

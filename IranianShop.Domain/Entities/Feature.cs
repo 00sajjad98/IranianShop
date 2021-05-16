@@ -10,26 +10,25 @@ namespace IranianShop.Domain.Entities
         public Feature()
         {
             ProductFeatures = new HashSet<ProductFeature>();
+            FeatureGroups = new HashSet<FeatureGroup>();
         }
 
         #region Properties
+
         [Display(Name = "عنوان ویژگی")]
         [Required(ErrorMessage = "{0} نمی تواند خالی باشد")]
         public string FeatureTitle { get; set; }
-
-        [Display(Name = "گروه")]
-        public string GroupId { get; set; }
+      
         #endregion
 
         #region NavigationProperties
 
-        [ForeignKey(nameof(GroupId))]
-        [InverseProperty(nameof(Entities.Group.Features))]
-        public virtual Group Group { get; set; }
-
-
         [InverseProperty(nameof(ProductFeature.Feature))]
         public virtual ICollection<ProductFeature> ProductFeatures { get; set; }
+
+
+        [InverseProperty(nameof(FeatureGroup.Feature))]
+        public virtual ICollection<FeatureGroup> FeatureGroups { get; set; }
 
         #endregion
     }

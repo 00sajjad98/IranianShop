@@ -26,9 +26,6 @@
                                         @Html.DisplayNameFor(model => model.FeatureTitle)
                                     </th>
                                     <th>
-                                        @Html.DisplayNameFor(model => model.Group.GroupName)
-                                    </th>
-                                    <th>
                                         @Html.DisplayNameFor(model => model.DateModified)
                                     </th>
                                     <th></th>
@@ -42,9 +39,6 @@
                                         <th scope="row">@(counter++)</th>
                                         <td>
                                             @Html.DisplayFor(modelItem => item.FeatureTitle)
-                                        </td>
-                                        <td>
-                                            @Html.DisplayFor(modelItem => item.Group.GroupName)
                                         </td>
                                         <td>
                                             @item.DateModified.ToShamsi()

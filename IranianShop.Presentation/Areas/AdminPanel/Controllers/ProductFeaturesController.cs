@@ -5,6 +5,8 @@ using IranianShop.Service.Serivces.ApplicationServices.Interfaces;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.EntityFrameworkCore;
+using System.Collections.Generic;
+using System.Linq;
 using System.Threading.Tasks;
 
 namespace IranianShop.Presentation.Areas.AdminPanel.Controllers
@@ -15,11 +17,13 @@ namespace IranianShop.Presentation.Areas.AdminPanel.Controllers
         private readonly IRepository<ProductFeature> _productFeatureRepository;
         private readonly IRepository<Product> _productRepository;
         private readonly IRepository<Feature> _featureRepository;
+        private readonly IRepository<FeatureGroup> _featureGroupRepository;
         private readonly IAlertService _alertService;
-        public ProductFeaturesController(IRepository<ProductFeature> productFeatureRepository, IRepository<Product> productRepository, IRepository<Feature> featureRepository, IAlertService alertService)
+        public ProductFeaturesController(IRepository<ProductFeature> productFeatureRepository, IRepository<Product> productRepository, IRepository<Feature> featureRepository, IAlertService alertService, IRepository<FeatureGroup> featureGroupRepository)
         {
             _featureRepository = featureRepository;
             _productFeatureRepository = productFeatureRepository;
+            _featureGroupRepository = featureGroupRepository;
             _productRepository = productRepository;
             _alertService = alertService;
         }
@@ -48,13 +52,15 @@ namespace IranianShop.Presentation.Areas.AdminPanel.Controllers
         {
             if (ModelState.IsValid)
             {
-                string groupIdFromProduct = _productRepository.GetEntityByCondition(e => e.Hidden == false && e.Id == productFeature.ProductId, f => f.Subgroup.Group, f => f.Subgroup).Subgroup.Group.Id;
-                string groupIdFromFeature = _featureRepository.GetEntityByCondition(e => e.Hidden == false && e.Id == productFeature.FeatureId).GroupId;
-
-                if (groupIdFromFeature is not null && groupIdFromProduct != groupIdFromFeature)
+                if (await _featureGroupRepository.EntityExistsAsync(i => i.FeatureId == productFeature.FeatureId && i.Hidden == false))
                 {
-                    TempData["alert"] = _alertService.ShowAlert(AlertType.sweetAlert, AlertActionType.error, "پیغام شکست عملیات", "این ویژگی مناسب این محصول نمی باشد");
-                    return RedirectToAction(nameof(Index));
+                    string groupIdFromProduct = _productRepository.GetEntityByCondition(e => e.Hidden == false && e.Id == productFeature.ProductId, f => f.Subgroup.Group, f => f.Subgroup).Subgroup.Group.Id;
+                    FeatureGroup featureGroups = _featureGroupRepository.GetEntityByCondition(e => e.FeatureId == productFeature.FeatureId && e.GroupId == groupIdFromProduct && e.Hidden == false);
+                    if (featureGroups is null)
+                    {
+                        TempData["alert"] = _alertService.ShowAlert(AlertType.sweetAlert, AlertActionType.error, "پیغام شکست عملیات", "این ویژگی مناسب این محصول نمی باشد");
+                        return RedirectToAction(nameof(Index));
+                    }
                 }
 
                 await _productFeatureRepository.InsertEntityAsync(productFeature);
@@ -100,13 +106,15 @@ namespace IranianShop.Presentation.Areas.AdminPanel.Controllers
             {
                 try
                 {
-                    string groupIdFromProduct = _productRepository.GetEntityByCondition(e => e.Hidden == false && e.Id == productFeature.ProductId, f => f.Subgroup.Group, f => f.Subgroup).Subgroup.Group.Id;
-                    string groupIdFromFeature = _featureRepository.GetEntityByCondition(e => e.Hidden == false && e.Id == productFeature.FeatureId).GroupId;
-
-                    if (groupIdFromFeature is not null && groupIdFromProduct != groupIdFromFeature)
+                    if (await _featureGroupRepository.EntityExistsAsync(i => i.FeatureId == productFeature.FeatureId && i.Hidden == false))
                     {
-                        TempData["alert"] = _alertService.ShowAlert(AlertType.sweetAlert, AlertActionType.error, "پیغام شکست عملیات", "این ویژگی مناسب این محصول نمی باشد");
-                        return RedirectToAction(nameof(Index));
+                        string groupIdFromProduct = _productRepository.GetEntityByCondition(e => e.Hidden == false && e.Id == productFeature.ProductId, f => f.Subgroup.Group, f => f.Subgroup).Subgroup.Group.Id;
+                        FeatureGroup featureGroups = _featureGroupRepository.GetEntityByCondition(e => e.FeatureId == productFeature.FeatureId && e.GroupId == groupIdFromProduct && e.Hidden == false);
+                        if (featureGroups is null)
+                        {
+                            TempData["alert"] = _alertService.ShowAlert(AlertType.sweetAlert, AlertActionType.error, "پیغام شکست عملیات", "این ویژگی مناسب این محصول نمی باشد");
+                            return RedirectToAction(nameof(Index));
+                        }
                     }
                     _productFeatureRepository.UpdateEntity(productFeature);
                     await _productFeatureRepository.SaveChangeAsync();

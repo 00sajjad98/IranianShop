@@ -28,22 +28,21 @@ namespace IranianShop.Presentation.Areas.AdminPanel.Controllers
 
         public async Task<IActionResult> Index()
         {
-            return View(await _featureRepository.GetEntitiesByConditionAsync(e => e.Hidden == false, null, f => f.Group));
+            return View(await _featureRepository.GetEntitiesByConditionAsync(e => e.Hidden == false));
         }
 
         #endregion
 
         #region CreateFeature
 
-        public async Task<IActionResult> Create()
+        public IActionResult Create()
         {
-            ViewData["GroupId"] = new SelectList(await _groupRepository.GetEntitiesByConditionAsync(e => e.Hidden == false), "Id", "GroupName");
             return PartialView();
         }
 
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Create([Bind("FeatureTitle,GroupId,Id,DateCreated,DateModified,Hidden,DateOfHiding")] Feature feature)
+        public async Task<IActionResult> Create([Bind("FeatureTitle,Id,DateCreated,DateModified,Hidden,DateOfHiding")] Feature feature)
         {
             if (ModelState.IsValid)
             {
@@ -67,18 +66,17 @@ namespace IranianShop.Presentation.Areas.AdminPanel.Controllers
                 return NotFound();
             }
 
-            Feature feature = await _featureRepository.GetEntityByConditionAsync(e => e.Id == id && e.Hidden == false, f => f.Group);
+            Feature feature = await _featureRepository.GetEntityByConditionAsync(e => e.Id == id && e.Hidden == false);
             if (feature == null)
             {
                 return NotFound();
             }
-            ViewData["GroupId"] = new SelectList(await _groupRepository.GetEntitiesByConditionAsync(e => e.Hidden == false), "Id", "GroupName", feature.GroupId);
             return PartialView(feature);
         }
 
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Edit(string id, [Bind("FeatureTitle,GroupId,Id,DateCreated,DateModified,Hidden,DateOfHiding")] Feature feature)
+        public async Task<IActionResult> Edit(string id, [Bind("FeatureTitle,Id,DateCreated,DateModified,Hidden,DateOfHiding")] Feature feature)
         {
             if (id != feature.Id)
             {
@@ -121,7 +119,7 @@ namespace IranianShop.Presentation.Areas.AdminPanel.Controllers
                 return NotFound();
             }
 
-            Feature feature = await _featureRepository.GetEntityByConditionAsync(e => e.Hidden == false && e.Id == id, f => f.Group);
+            Feature feature = await _featureRepository.GetEntityByConditionAsync(e => e.Hidden == false && e.Id == id);
             if (feature == null)
             {
                 return NotFound();

@@ -90,8 +90,16 @@
                 <li class="nav-item">
                     <a asp-action="Index" asp-controller="Brands" asp-area="AdminPanel"><i class="ft-grid"></i><span data-i18n="" class="menu-title">برند ها</span></a>
                 </li>
-                <li class="nav-item">
-                    <a asp-action="Index" asp-controller="Features" asp-area="AdminPanel"><i class="icon-star"></i><span data-i18n="" class="menu-title">ویژگی ها</span></a>
+                <li class="has-sub nav-item">
+                    <a href="#"><i class="icon-star"></i><span data-i18n="" class="menu-title">ویژگی ها</span></a>
+                    <ul class="menu-content">
+                        <li>
+                            <a asp-action="Index" asp-controller="Features" asp-area="AdminPanel" class="menu-item">ویژگی ها</a>
+                        </li>
+                        <li>
+                            <a class="menu-item" asp-action="Index" asp-controller="FeatureGroups" asp-area="AdminPanel">ویژگی های مخصوص گروه ها</a>
+                        </li>
+                    </ul>
                 </li>
             </ul>
         </div>
