@@ -36,16 +36,25 @@ namespace IranianShop.Service.Serivces.ApplicationServices.Implementation
             return number[0] == '0' && number[1] == '9' && number.Length == 11 && IsDigitPhoneNumber(number);
         }
 
-        public async Task<User> RegisterWithEmail(RegisterViewModel registerViewModel)
+        public async Task<User> RegisterUser(RegisterViewModel registerViewModel)
         {
             User user = _mapper.Map<User>(registerViewModel);
+            user.DateCreated = DateTime.Now;
+            user.DateModified = DateTime.Now;
+            user.Hidden = false;
             await _userManager.CreateAsync(user, registerViewModel.Password);
             return user;
         }
 
-        public Task RegisterWithMobile(RegisterViewModel registerViewModel)
+        public async Task<User> RegisterUser(RegisterViewModel registerViewModel, string verificationCode)
         {
-            throw new NotImplementedException();
+            User user = _mapper.Map<User>(registerViewModel);
+            user.VerificatoinCode = verificationCode;
+            user.DateCreated = DateTime.Now;
+            user.DateModified = DateTime.Now;
+            user.Hidden = false;
+            await _userManager.CreateAsync(user, registerViewModel.Password);
+            return user;
         }
     }
 }

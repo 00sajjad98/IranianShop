@@ -978,6 +978,9 @@ namespace IranianShop.Infrastructure.Migrations
                         .HasMaxLength(256)
                         .HasColumnType("nvarchar(256)");
 
+                    b.Property<string>("VerificatoinCode")
+                        .HasColumnType("nvarchar(max)");
+
                     b.Property<string>("WalletId")
                         .HasColumnType("nvarchar(max)");
 

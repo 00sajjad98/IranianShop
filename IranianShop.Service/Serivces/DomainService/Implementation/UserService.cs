@@ -3,10 +3,6 @@ using IranianShop.Infrastructure.Infrastructure.Interface;
 using IranianShop.Service.Serivces.DomainService.Interface;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
 using System.Threading.Tasks;
 
 namespace IranianShop.Service.Serivces.DomainService.Implementation
@@ -21,7 +17,7 @@ namespace IranianShop.Service.Serivces.DomainService.Implementation
             _walletRepository = walletRepository;
         }
 
-        public async Task AddWalletToUser(User user,string walletId)
+        public async Task AddWalletToUser(User user, string walletId)
         {
             user.WalletId = walletId;
             await _userManager.UpdateAsync(user);
@@ -44,11 +40,11 @@ namespace IranianShop.Service.Serivces.DomainService.Implementation
         {
             Wallet wallet = new Wallet
             {
-                UserId =user.Id,
+                UserId = user.Id,
                 WalletBalance = 0
             };
             await _walletRepository.InsertEntityAsync(wallet);
-            await AddWalletToUser(user,wallet.Id);
+            await AddWalletToUser(user, wallet.Id);
         }
 
         public async Task<bool> PhoneNumberExistsAsync(string phoneNumber)

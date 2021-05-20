@@ -36,8 +36,8 @@ namespace IranianShop.Domain.Entities
         public DateTime? DateOfHiding { get; set; }
 
 
-        [Display(Name ="فعال شده؟")]
-        public bool IsActive{ get; set; }
+        [Display(Name = "فعال شده؟")]
+        public bool IsActive { get; set; }
 
 
 
@@ -49,6 +49,9 @@ namespace IranianShop.Domain.Entities
         [Display(Name = "کیف پول کاربر")]
         public string WalletId { get; set; }
 
+
+        [Display(Name ="کد فعالسازی")]
+        public string VerificatoinCode { get; set; }
 
 
         [Display(Name = "ایمیل")]

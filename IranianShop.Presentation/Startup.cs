@@ -58,6 +58,7 @@ namespace IranianShop.Presentation
             services.AddScoped<ISenderService, SenderService>();
             services.AddScoped<IUserService, UserService>();
             services.AddScoped<IRenderViewService, RenderViewService>();
+            services.AddScoped<ISendRequestToParsGreenService, SendRequestToParsGreenService>();
 
             #endregion
         }

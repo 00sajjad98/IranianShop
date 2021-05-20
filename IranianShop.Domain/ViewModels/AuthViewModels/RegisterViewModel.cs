@@ -12,15 +12,15 @@ namespace IranianShop.Domain.ViewModels.AuthViewModels
 
         [Display(Name = "ایمیل")]
         [MaxLength(200, ErrorMessage = "شما بیش از حد مجاز کاراکتر وارد کرده اید")]
-        [EmailAddress(ErrorMessage ="ایمیل وارد شده معتبر نمی باشد")]
+        [EmailAddress(ErrorMessage = "ایمیل وارد شده معتبر نمی باشد")]
         public string Email { get; set; }
 
 
         [Display(Name = "شماره تلفن")]
         [MaxLength(11, ErrorMessage = "شما بیش از حد مجاز کاراکتر وارد کرده اید")]
         [MinLength(11, ErrorMessage = "شما کم تر از حد مجاز کاراکتر وارد کرده اید ")]
-        [Phone(ErrorMessage ="تلفن همراه وارد شده معتبر نمی باشد")]
-        public string Mobile { get; set; }
+        [Phone(ErrorMessage = "تلفن همراه وارد شده معتبر نمی باشد")]
+        public string PhoneNumber { get; set; }
 
 
         [Display(Name = "کلمه عبور")]
@@ -36,7 +36,7 @@ namespace IranianShop.Domain.ViewModels.AuthViewModels
         [MaxLength(200, ErrorMessage = "شما بیش از حد مجاز کاراکتر وارد کرده اید")]
         [MinLength(5, ErrorMessage = "شما باید حداقل 5 کاراکتر وارد کنید ")]
         [DataType(DataType.Password)]
-        [Compare(nameof(Password),ErrorMessage ="کلمه های عبور وارد شده مغایرت دارند")]
+        [Compare(nameof(Password), ErrorMessage = "کلمه های عبور وارد شده مغایرت دارند")]
         public string ConfirmPassword { get; set; }
     }
 }

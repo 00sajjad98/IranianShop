@@ -46,7 +46,7 @@ namespace IranianShop.Domain.Entities
 
 
         [InverseProperty(nameof(FeatureGroup.Group))]
-        public virtual ICollection<FeatureGroup> FeatureGroups{ get; set; }
+        public virtual ICollection<FeatureGroup> FeatureGroups { get; set; }
 
         #endregion
     }

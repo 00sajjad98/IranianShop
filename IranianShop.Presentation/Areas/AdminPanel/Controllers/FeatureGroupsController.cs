@@ -1,15 +1,11 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Threading.Tasks;
+﻿using IranianShop.Domain.Entities;
+using IranianShop.Infrastructure.Infrastructure.Interface;
+using IranianShop.Service.Enums.Alert;
+using IranianShop.Service.Serivces.ApplicationServices.Interfaces;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.EntityFrameworkCore;
-using IranianShop.Domain.Entities;
-using IranianShop.Infrastructure.ApploicationDbContext;
-using IranianShop.Infrastructure.Infrastructure.Interface;
-using IranianShop.Service.Serivces.ApplicationServices.Interfaces;
-using IranianShop.Service.Enums.Alert;
+using System.Threading.Tasks;
 
 namespace IranianShop.Presentation.Areas.AdminPanel.Controllers
 {
@@ -156,7 +152,7 @@ namespace IranianShop.Presentation.Areas.AdminPanel.Controllers
         {
             return await _featureGroupRepository.EntityExistsAsync(i => i.Id == id && i.Hidden == false);
         }
-      
+
         #endregion
     }
 }

@@ -1,8 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+﻿using System.Threading.Tasks;
 
 namespace IranianShop.Service.Serivces.ApplicationServices.Interfaces
 {
@@ -10,6 +6,6 @@ namespace IranianShop.Service.Serivces.ApplicationServices.Interfaces
     {
         void SendEmail(string To, string Subject, string Body);
 
-        void SendSms();
+        Task SendOTPSms(string apiUrl, string authorizationApiKey, string phoneNumber, string smsCode);
     }
 }

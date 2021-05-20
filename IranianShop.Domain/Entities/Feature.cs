@@ -18,7 +18,7 @@ namespace IranianShop.Domain.Entities
         [Display(Name = "عنوان ویژگی")]
         [Required(ErrorMessage = "{0} نمی تواند خالی باشد")]
         public string FeatureTitle { get; set; }
-      
+
         #endregion
 
         #region NavigationProperties
