@@ -58,7 +58,6 @@ namespace IranianShop.Presentation.Areas.AdminPanel.Controllers
 
                 user.DateCreated = DateTime.Now;
                 user.DateModified = DateTime.Now;
-                user.LastSeen = DateTime.Now;
                 user.DateOfHiding = DateTime.Now;
                 user.Hidden = false;
 

@@ -2,7 +2,8 @@ using IranianShop.Domain.Entities;
 using IranianShop.Infrastructure.ApploicationDbContext;
 using IranianShop.Infrastructure.Infrastructure.Implementation;
 using IranianShop.Infrastructure.Infrastructure.Interface;
-using IranianShop.Service.Serivces.ApplicationServices.Implementatino;
+using IranianShop.Service.AutoMapper;
+using IranianShop.Service.Serivces.ApplicationServices.Implementation;
 using IranianShop.Service.Serivces.ApplicationServices.Interfaces;
 using IranianShop.Service.Serivces.DomainService.Implementation;
 using IranianShop.Service.Serivces.DomainService.Interface;
@@ -43,11 +44,21 @@ namespace IranianShop.Presentation
                 option.Password.RequireNonAlphanumeric = false;
             }).AddEntityFrameworkStores<IranianShopDbContext>().AddDefaultTokenProviders();
 
+            services.AddAutoMapper(options =>
+            {
+                options.AddProfile<AutoMapperProfile>();
+            });
+
             services.AddScoped(typeof(IRepository<>), typeof(Repository<>));
             services.AddScoped<IImageService, ImageService>();
             services.AddScoped<IAlertService, AlertService>();
             services.AddScoped<IShortLinkService, ShortLinkService>();
             services.AddScoped<ITodayDiscountService, TodayDiscountService>();
+            services.AddScoped<IAuthService, AuthService>();
+            services.AddScoped<ISenderService, SenderService>();
+            services.AddScoped<IUserService, UserService>();
+            services.AddScoped<IRenderViewService, RenderViewService>();
+
             #endregion
         }
 

@@ -218,29 +218,3 @@ $(function () {
 });
 //#endregion CKEditor
 
-$(function () {
-  var swiper = new Swiper(".text-decoration", {
-    autoplay: {
-      delay: 5000,
-      disableOnInteraction: false,
-    },
-    breakpoints: {
-      300: {
-        slidesPerView: 1,
-        spaceBetween: 20,
-      },
-      992: {
-        slidesPerView: 2,
-        spaceBetween: 20,
-      },
-      1400: {
-        slidesPerView: 3,
-        spaceBetween: 20,
-      },
-    },
-    navigation: {
-      nextEl: "#next-today-discount",
-      prevEl: "#prev-today-discount",
-    },
-  });
-});

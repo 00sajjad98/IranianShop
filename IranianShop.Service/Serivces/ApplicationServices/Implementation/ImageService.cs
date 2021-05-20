@@ -8,7 +8,7 @@ using System.IO;
 using System.Text.RegularExpressions;
 using System.Threading.Tasks;
 
-namespace IranianShop.Service.Serivces.ApplicationServices.Implementatino
+namespace IranianShop.Service.Serivces.ApplicationServices.Implementation
 {
     public class ImageService : IImageService
     {

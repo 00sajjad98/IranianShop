@@ -1,0 +1,15 @@
+﻿@model User
+@inject IConfiguration configuration
+
+<div style="width:100%;font-family:Calibri;direction:rtl;color:black">
+    <h1>ثبت نام شما با موفقیت انجام شد</h1>
+    <h4 style="font-size:15pt">@Model.UserName گرامی !</h4>
+    <p style="font-size:13pt">با تشکر از ثبت نام شما در سایت فروشگاه ایرانیان</p>
+    <p style="font-size:13pt">جهت فعالسازی حساب کاربری خود روی لینک زیر کلیک فرمایید</p>
+    <a style="padding: 5px;
+        background-color: #0d6efd;
+        color: white;
+        font-size: 15pt;
+        border-radius:8px;
+        text-decoration: none;" href="@(configuration["applicationUrl"]+"ActiveAccount/"+Model.SecurityStamp+"/"+Model.ConcurrencyStamp)">اینجا کلیک بفرمایید</a>
+</div>

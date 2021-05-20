@@ -35,7 +35,7 @@
                                         </th>
 
                                         <th class="border-top-0">
-                                            @Html.DisplayNameFor(model => model.LastSeen)
+                                            @Html.DisplayNameFor(model => model.DateCreated)
                                         </th>
                                         <th class="border-top-0"></th>
                                     </tr>
@@ -107,7 +107,7 @@
                                             </td>
                                             <td class="text-truncate">@item.Email</td>
                                             <td class="text-truncate">@item.PhoneNumber</td>
-                                            <td class="text-truncate">@item.LastSeen.ToShamsi()</td>
+                                            <td class="text-truncate">@item.DateCreated.ToShamsi()</td>
                                             <td class="text-truncate">
                                                 <a asp-action="Edit" class="btn btn-warning"><i class="icon-note"></i></a>
                                                 <a asp-action="Details" class="btn btn-info"><i class="icon-info"></i></a>

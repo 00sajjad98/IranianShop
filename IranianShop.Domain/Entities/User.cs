@@ -36,9 +36,8 @@ namespace IranianShop.Domain.Entities
         public DateTime? DateOfHiding { get; set; }
 
 
-
-        [Display(Name = "آخرین بازدید از سایت")]
-        public DateTime LastSeen { get; set; }
+        [Display(Name ="فعال شده؟")]
+        public bool IsActive{ get; set; }
 
 
 
@@ -48,22 +47,19 @@ namespace IranianShop.Domain.Entities
 
 
         [Display(Name = "کیف پول کاربر")]
-        [Required(ErrorMessage = "{0} نمی تواند خالی باشد")]
         public string WalletId { get; set; }
 
 
 
         [Display(Name = "ایمیل")]
         [EmailAddress(ErrorMessage = "ایمیل وارد شده معتبر نمی باشد")]
-        [Required(ErrorMessage = "{0} نمی تواند خالی باشد")]
         public override string Email { get => base.Email; set => base.Email = value; }
 
 
 
         [Display(Name = "تلفن همراه")]
-        //[StringLength(maximumLength:11,MinimumLength =11,ErrorMessage ="شماره تلفن 11 رقم باید باشد")]
-        //[Phone(ErrorMessage ="شماره تلفن وارد شده معتبر نمی باشد")]
-        [Required(ErrorMessage = "{0} نمی تواند خالی باشد")]
+        [StringLength(maximumLength: 11, MinimumLength = 11, ErrorMessage = "شماره تلفن 11 رقم باید باشد")]
+        [Phone(ErrorMessage = "شماره تلفن وارد شده معتبر نمی باشد")]
         public override string PhoneNumber { get => base.PhoneNumber; set => base.PhoneNumber = value; }
 
 

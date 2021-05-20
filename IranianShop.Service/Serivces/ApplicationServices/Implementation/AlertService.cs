@@ -2,7 +2,7 @@
 using IranianShop.Service.Serivces.ApplicationServices.Interfaces;
 using Newtonsoft.Json;
 
-namespace IranianShop.Service.Serivces.ApplicationServices.Implementatino
+namespace IranianShop.Service.Serivces.ApplicationServices.Implementation
 {
     public class AlertService : IAlertService
     {
