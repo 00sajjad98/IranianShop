@@ -14,6 +14,7 @@ using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
+using System;
 
 namespace IranianShop.Presentation
 {
@@ -42,7 +43,20 @@ namespace IranianShop.Presentation
                 option.Password.RequireLowercase = false;
                 option.Password.RequireUppercase = false;
                 option.Password.RequireNonAlphanumeric = false;
+                option.Lockout.DefaultLockoutTimeSpan = TimeSpan.FromDays(365);
             }).AddEntityFrameworkStores<IranianShopDbContext>().AddDefaultTokenProviders();
+
+            services.AddAuthentication(config=>
+            {
+                config.RequireAuthenticatedSignIn = true;
+            });
+
+            services.ConfigureApplicationCookie(options =>
+            {
+                options.Cookie.HttpOnly = false;
+                options.LoginPath = "/Login";
+                options.ExpireTimeSpan=TimeSpan.FromDays(365);
+            });
 
             services.AddAutoMapper(options =>
             {
@@ -71,13 +85,13 @@ namespace IranianShop.Presentation
             }
             else
             {
-                app.UseHsts();
+                //app.UseHsts();
             }
             app.UseStatusCodePagesWithReExecute("/Error/NotFoundError");
-            app.UseHttpsRedirection();
+            //app.UseHttpsRedirection();
             app.UseStaticFiles();
             app.UseRouting();
-
+            app.UseAuthentication();
             app.UseAuthorization();
 
             app.UseEndpoints(endpoints =>

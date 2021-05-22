@@ -1,4 +1,5 @@
-﻿<!-- #region Header -->
+﻿@inject SignInManager<User> signInManager
+<!-- #region Header -->
 
 <section class="header">
     <div class="container">
@@ -17,9 +18,18 @@
                         </a>
                     </div>
                     <div class="login-or-register">
-                        <span><a href="#">ورود</a></span>
-                        <span>/</span>
-                        <span><a href="#">ثبت نام</a></span>
+                        @if (signInManager.IsSignedIn(User))
+                        {
+                            <form asp-action="SignOut" asp-controller="Auth" method="post">
+                                <input type="submit" value="خروج از حساب کاربری" class="border-0 bg-white"/>
+                            </form>
+                        }
+                        else
+                        {
+                            <span><a asp-action="Login" asp-controller="Auth">ورود</a></span>
+                            <span>/</span>
+                            <span><a asp-action="Register" asp-controller="Auth">ثبت نام</a></span>
+                        }
                     </div>
                 </div>
             </div>

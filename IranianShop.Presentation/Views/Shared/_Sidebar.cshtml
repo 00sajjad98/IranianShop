@@ -1,4 +1,5 @@
-﻿    <!-- #region sidebar -->
+﻿@inject SignInManager<User> signInManager
+<!-- #region sidebar -->
 <section class="sidebar">
     <div class="sidebar-button">
         <a onclick="AddActiveClass('.sidebar-button , .sidebar')">
@@ -104,19 +105,21 @@
                     </ul>
                 </li>
 
-                <li>
-                    <a asp-action="Register" asp-controller="Auth">
-                        <span><i class="fas fa-user-plus"></i></span>
-                        <span>ثبت نام</span>
-                    </a>
-                </li>
-
-                <li>
-                    <a href="#">
-                        <span><i class="fas fa-sign-in-alt"></i></span>
-                        <span>ورود</span>
-                    </a>
-                </li>
+                @if (signInManager.IsSignedIn(User) == false)
+                {
+                    <li>
+                        <a asp-action="Register" asp-controller="Auth">
+                            <span><i class="fas fa-user-plus"></i></span>
+                            <span>ثبت نام</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a asp-action="Login" asp-controller="Auth">
+                            <span><i class="fas fa-sign-in-alt"></i></span>
+                            <span>ورود</span>
+                        </a>
+                    </li>
+                }
 
                 <li>
                     <a href="#">

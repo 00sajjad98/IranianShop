@@ -47,6 +47,7 @@ namespace IranianShop.Presentation.Areas.AdminPanel.Controllers
                 role.DateCreated = DateTime.Now;
                 role.DateModified = DateTime.Now;
                 role.Hidden = false;
+                role.Id = Guid.NewGuid().ToString();
 
                 IdentityResult result = await _roleManager.CreateAsync(role);
 
