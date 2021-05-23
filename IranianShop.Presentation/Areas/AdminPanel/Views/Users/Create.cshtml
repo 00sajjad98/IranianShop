@@ -1,4 +1,4 @@
-﻿@model User
+﻿@model UserOnAdminViewModel
 @{
     ViewData["Title"] = "افزودن کاربر جدید";
 }
@@ -31,7 +31,7 @@
 
                             <div class="form-group">
                                 <label asp-for="Email" class="control-label"></label>
-                                <input asp-for="Email" class="form-control" type="email" />
+                                <input asp-for="Email" class="form-control" />
                                 <span asp-validation-for="Email" class="text-danger"></span>
                             </div>
 
@@ -43,7 +43,7 @@
 
                             <div class="form-group">
                                 <label asp-for="PhoneNumber" class="control-label"></label>
-                                <input asp-for="PhoneNumber" class="form-control" type="tel" />
+                                <input asp-for="PhoneNumber" class="form-control" />
                                 <span asp-validation-for="PhoneNumber" class="text-danger"></span>
                             </div>
 
@@ -53,11 +53,18 @@
                                 </label>
                             </div>
 
+                            <div class="form-group">
+                                <label asp-for="Password" class="control-label"></label>
+                                <input asp-for="Password" class="form-control" />
+                                <span asp-validation-for="Password" class="text-danger"></span>
+                            </div>
 
                             <div class="form-group">
-                                <label for="password" class="control-label">کلمه عبور</label>
-                                <input name="password" id="password" class="form-control" type="password" required />
+                                <label asp-for="ConfirmPassword" class="control-label"></label>
+                                <input asp-for="ConfirmPassword" class="form-control" />
+                                <span asp-validation-for="ConfirmPassword" class="text-danger"></span>
                             </div>
+
 
                         </div>
 
@@ -73,3 +80,6 @@
         </div>
     </div>
 </div>
+@section Scripts{
+    <partial name="_ValidationScriptsPartial" />
+}

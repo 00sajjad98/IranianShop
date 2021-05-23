@@ -36,14 +36,8 @@ namespace IranianShop.Domain.Entities
         public DateTime? DateOfHiding { get; set; }
 
 
-        [Display(Name = "فعال شده؟")]
-        public bool IsActive { get; set; }
-
-
-
         [Display(Name = "تصویر کاربر")]
         public string Image { get; set; }
-
 
 
         [Display(Name = "کیف پول کاربر")]

@@ -52,25 +52,11 @@ namespace IranianShop.Presentation.Controllers
             if (ModelState.IsValid)
             {
 
-                registerViewModel.UserName = registerViewModel.UserName.Trim().ToLower();
-                if (await _userService.UserNameExistsAsync(registerViewModel.UserName) == false)
-                {
-                    ModelState.AddModelError("UserName", "این نام کاربری قبلا مورد استفاده قرار گرفته ");
-                    TempData["alert"] = _alertService.ShowAlert(AlertType.toastr, AlertActionType.error, "پیغام شکست عملیات", "این نام کاربری قبلا مورد استفاده قرار گرفته ");
-                    return View(registerViewModel);
-                }
-
+                registerViewModel.UserName = registerViewModel.UserName.Trim();
 
                 if (registerViewModel.Email is not null)
                 {
                     registerViewModel.Email = registerViewModel.Email.Trim().ToLower();
-
-                    if (await _userService.EmailExistsAsync(registerViewModel.Email) == false)
-                    {
-                        ModelState.AddModelError("Email", "این ایمیل قبلا مورد استفاده قرار گرفته ");
-                        TempData["alert"] = _alertService.ShowAlert(AlertType.toastr, AlertActionType.error, "پیغام شکست عملیات", "این ایمیل قبلا مورد استفاده قرار گرفته ");
-                        return View(registerViewModel);
-                    }
 
                     User user = await _authService.RegisterUser(registerViewModel);
                     await _userService.GenerateWalletForThisUser(user);
@@ -87,12 +73,6 @@ namespace IranianShop.Presentation.Controllers
                 {
                     if (_authService.IsPhoneNumber(registerViewModel.PhoneNumber))
                     {
-                        if (await _userService.PhoneNumberExistsAsync(registerViewModel.PhoneNumber) == false)
-                        {
-                            ModelState.AddModelError("Mobile", "این شماره تلفن همراه قبلا مورد استفاده قرار گرفته ");
-                            TempData["alert"] = _alertService.ShowAlert(AlertType.toastr, AlertActionType.error, "پیغام شکست عملیات", "این شماره تلفن همراه قبلا مورد استفاده قرار گرفته ");
-                            return View(registerViewModel);
-                        }
 
                         Random randomNumber = new Random();
                         string verificationCode = randomNumber.Next(10000, 99999).ToString();
@@ -324,7 +304,7 @@ namespace IranianShop.Presentation.Controllers
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> SignOut()
         {
-            if (_signInManager.IsSignedIn(User))
+            if (!_signInManager.IsSignedIn(User))
             {
                 await _signInManager.SignOutAsync();
                 TempData["alert"] = _alertService.ShowAlert(AlertType.toastr, AlertActionType.success, "پیغام موفقیت آمیز", "شما با موفقیت از حساب کاربری خود خارج شدید");

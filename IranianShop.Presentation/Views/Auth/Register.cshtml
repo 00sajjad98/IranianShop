@@ -89,7 +89,7 @@
                                             <label asp-for="Password"></label> :
                                         </legend>
                                         <span asp-validation-for="Password" class="text-danger font-small"></span>
-                                        <input  asp-for="Password" class="form-control"  />
+                                        <input asp-for="Password" class="form-control" />
                                     </fieldset>
 
                                     <fieldset>
@@ -97,7 +97,7 @@
                                             <label asp-for="ConfirmPassword"></label> :
                                         </legend>
                                         <span asp-validation-for="ConfirmPassword" class="text-danger font-small"></span>
-                                        <input  asp-for="ConfirmPassword" class="form-control" />
+                                        <input asp-for="ConfirmPassword" class="form-control" />
                                     </fieldset>
 
                                     <div class="submit-button d-block mt-2">
@@ -132,7 +132,7 @@
                                             <label asp-for="Password"></label> :
                                         </legend>
                                         <span asp-validation-for="Password" class="text-danger font-small"></span>
-                                        <input  asp-for="Password" class="form-control" />
+                                        <input asp-for="Password" class="form-control" />
                                     </fieldset>
 
                                     <fieldset>
@@ -156,3 +156,7 @@
     </div>
 </section>
 <!-- #endregion Register -->
+
+@section Scripts{
+    <partial name="_ValidationScriptsPartial" />
+}

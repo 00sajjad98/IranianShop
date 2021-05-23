@@ -2,6 +2,7 @@
 using IranianShop.Domain.Entities;
 using IranianShop.Domain.ViewModels.AuthViewModels;
 using IranianShop.Domain.ViewModels.ContactUs;
+using IranianShop.Domain.ViewModels.User;
 
 namespace IranianShop.Service.AutoMapper
 {
@@ -11,6 +12,7 @@ namespace IranianShop.Service.AutoMapper
         {
             CreateMap<RegisterViewModel, User>();
             CreateMap<ContactUsViewModel, ContactUs>();
+            CreateMap<UserOnAdminViewModel, User>();
         }
     }
 }

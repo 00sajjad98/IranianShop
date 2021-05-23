@@ -34,5 +34,6 @@ namespace IranianShop.Domain.Entities
         public virtual Feature Feature { get; set; }
 
         #endregion
+
     }
 }
