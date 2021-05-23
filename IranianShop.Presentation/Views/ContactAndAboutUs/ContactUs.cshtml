@@ -1,0 +1,100 @@
+﻿@model ContactUsViewModel
+@{
+    ViewData["Title"] = "تماس با ما";
+}
+
+<!-- #region Beardcrumb -->
+
+<section class="custom-beardcrumb">
+    <div class="container">
+        <div class="row">
+            <div class="col-12">
+                <a asp-action="Index" asp-controller="Home" class="custom-beardcrumb-content">صفحه اصلی</a>
+                <a aria-readonly="true">تماس با ما</a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- #endregion Beardcrumb -->
+<!-- #region ContactUs -->
+
+<section class="contactus">
+    <div class="container">
+        <div class="row">
+            <div class="col-12">
+                <div class="contactus-content">
+                    <div class="contactus-header">
+                        <h1>تماس با ما</h1>
+                    </div>
+                    <div class="contact-info">
+                        <p>
+                            <span>
+                                <i class="fas fa-phone"></i>
+                            </span>
+                            <span> 021-33445566 </span>
+                        </p>
+                        <p>
+                            <span>
+                                <i class="fa fa-envelope" aria-hidden="true"></i>
+                            </span>
+                            <span> shabgardetanha0098@gmail.com </span>
+                        </p>
+                        <p>
+                            <span>
+                                <i class="fa fa-map-marker" aria-hidden="true"></i>
+                            </span>
+                            <span>
+                                میدان شهدا ، خیابان پیروزی ، بعد از خیابان شکوفه ، خیابان
+                                بید هندی ، کوچه سناردک ، مدرسه حمزه السید الشهدا
+                            </span>
+                        </p>
+                    </div>
+                    <div class="contact-form">
+                        <form asp-action="ContactUs" asp-controller="ContactAndAboutUs" method="post">
+                            <div class="row">
+                                <div class="col-12 col-lg-6">
+                                    <fieldset>
+                                        <legend><label asp-for="FullName"></label></legend>
+                                        <span class="font-small" asp-validation-for="FullName"></span>
+                                        <input class="form-control" asp-for="FullName">
+                                    </fieldset>
+                                </div>
+                                <div class="col-12 col-lg-6">
+                                    <fieldset>
+                                        <legend><label asp-for="Email"></label></legend>
+                                        <span asp-validation-for="Email" class="font-small"></span>
+                                        <input asp-for="Email" class="form-control">
+                                    </fieldset>
+                                </div>
+                                <div class="col-12">
+                                    <fieldset>
+                                        <legend><label asp-for="Title"></label></legend>
+                                        <span asp-validation-for="Title" class="font-small"></span>
+                                        <input asp-for="Title" class="form-control">
+                                    </fieldset>
+                                </div>
+                                <div class="col-12">
+                                    <fieldset>
+                                        <legend><label asp-for="Comment"></label></legend>
+                                        <span asp-validation-for="Comment" class="font-small"></span>
+                                        <textarea asp-for="Comment" class="form-control editor"></textarea>
+                                    </fieldset>
+                                </div>
+                                <div class="col-12 d-flex justify-content-end">
+                                    <input type="submit" value="ارسال نظر" class="btn btn-primary mt-1">
+                                </div>
+                            </div>
+
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+<!-- #endregion ContactUs -->
+
+@section Scripts{
+<partial name="_CKEditor" />
+}

@@ -27,7 +27,7 @@ namespace IranianShop.Domain.Entities
 
         [Display(Name = "نظر شما")]
         [Required(ErrorMessage = "{0} نمی تواند خالی باشد")]
-        public string Content { get; set; }
+        public string Comment { get; set; }
 
         #endregion
     }
