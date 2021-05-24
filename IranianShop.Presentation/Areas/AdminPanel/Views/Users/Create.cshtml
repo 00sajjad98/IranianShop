@@ -13,7 +13,7 @@
             </div>
             <div class="card-body">
                 <div class="px-3">
-                    <form class="form" asp-action="Create" enctype="multipart/form-data">
+                    <form class="form" asp-action="Create" asp-controller="Users" asp-area="AdminPanel" enctype="multipart/form-data">
                         <div class="form-body">
 
                             <div class="form-group">
@@ -69,7 +69,6 @@
                         </div>
 
                         <div class="form-actions center">
-
                             <button type="submit" class="btn btn-success">
                                 <i class="icon-note"></i> ذخیره
                             </button>
@@ -81,5 +80,5 @@
     </div>
 </div>
 @section Scripts{
-    <partial name="_ValidationScriptsPartial" />
-}
+        <partial name="_ValidationScriptsPartial" />
+    }

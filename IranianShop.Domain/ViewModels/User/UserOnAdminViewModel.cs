@@ -8,7 +8,7 @@ namespace IranianShop.Domain.ViewModels.User
         [Display(Name = "نام کاربری")]
         [Required(ErrorMessage = "{0} نمی تواند خالی باشد")]
         [MaxLength(150, ErrorMessage = "شما بیش از حد مجاز کاراکتر وارد کرده اید")]
-        [Remote("VerifyUserName", "VerifiyValidations")]
+        [Remote("VerifyUserName", "VerifiyValidations",null)]
         public string UserName { get; set; }
 
 
@@ -21,7 +21,7 @@ namespace IranianShop.Domain.ViewModels.User
         [Required(ErrorMessage = "{0} نمی تواند خالی باشد")]
         [MaxLength(150, ErrorMessage = "شما بیش از حد مجاز کاراکتر وارد کرده اید")]
         [EmailAddress(ErrorMessage = "ایمیل وارد شده معتبر نمی باشد")]
-        [Remote("VerifyEmail", "VerifiyValidations")]
+        [Remote("VerifyEmail", "VerifiyValidations",null)]
         public string Email { get; set; }
 
 
@@ -34,7 +34,7 @@ namespace IranianShop.Domain.ViewModels.User
         [MaxLength(11, ErrorMessage = "شما بیش از حد مجاز کاراکتر وارد کرده اید")]
         [MinLength(11, ErrorMessage = "شما کمتر از حد مجاز کاراکتر وارد کرده اید")]
         [Phone(ErrorMessage = "شماره تلفن وارد شده معتبر نیست")]
-        [Remote("VerifyPhoneNumber", "VerifiyValidations")]
+        [Remote("VerifyPhoneNumber", "VerifiyValidations",null)]
         public string PhoneNumber { get; set; }
 
 
@@ -50,7 +50,7 @@ namespace IranianShop.Domain.ViewModels.User
         public string Password { get; set; }
 
 
-        [Display(Name = "کلمه عبور")]
+        [Display(Name = "تکرار کلمه عبور")]
         [Required(ErrorMessage = "{0} نمی تواند خالی باشد")]
         [MaxLength(150, ErrorMessage = "شما بیش از حد مجاز کاراکتر وارد کرده اید")]
         [MinLength(5, ErrorMessage = "شما کمتر از حد مجاز کاراکتر وارد کرده اید")]

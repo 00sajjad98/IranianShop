@@ -104,7 +104,7 @@
                                         </td>
                                         <td class="text-truncate">
                                             <span class="avatar avatar-xs">
-                                                <img class="box-shadow-2" src="~/Site/img/car.jpg">
+                                                <img class="box-shadow-2" src="~/Site/SitePhotos/Users/ThumbnailPhoto/@item.Image">
                                             </span>
                                             <span>@item.UserName</span>
                                         </td>
@@ -112,9 +112,9 @@
                                         <td class="text-truncate">@item.PhoneNumber</td>
                                         <td class="text-truncate">@item.DateCreated.ToShamsi()</td>
                                         <td class="text-truncate">
-                                            <a asp-action="Edit" class="btn btn-warning"><i class="icon-note"></i></a>
-                                            <a asp-action="Details" class="btn btn-info"><i class="icon-info"></i></a>
-                                            <a asp-action="Delete" class="btn btn-danger"><i class="icon-trash"></i></a>
+                                            <a asp-action="Edit" class="btn btn-warning" asp-route-userId="@item.Id"><i class="icon-note"></i></a>
+                                            <a asp-action="Details" class="btn btn-info"  asp-route-userId="@item.Id"><i class="icon-info"></i></a>
+                                            <a asp-action="Delete" class="btn btn-danger"  asp-route-userId="@item.Id"><i class="icon-trash"></i></a>
                                         </td>
 
                                     </tr>

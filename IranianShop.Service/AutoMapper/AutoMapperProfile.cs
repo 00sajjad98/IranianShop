@@ -13,6 +13,8 @@ namespace IranianShop.Service.AutoMapper
             CreateMap<RegisterViewModel, User>();
             CreateMap<ContactUsViewModel, ContactUs>();
             CreateMap<UserOnAdminViewModel, User>();
+            CreateMap<User, UserOnAdminViewModel>();
+
         }
     }
 }

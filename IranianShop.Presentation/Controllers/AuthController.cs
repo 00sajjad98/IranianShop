@@ -59,6 +59,7 @@ namespace IranianShop.Presentation.Controllers
                     registerViewModel.Email = registerViewModel.Email.Trim().ToLower();
 
                     User user = await _authService.RegisterUser(registerViewModel);
+                    user.Image = _configuration["DefaultUserPhoto"];
                     await _userService.GenerateWalletForThisUser(user);
                     await _userManager.AddToRoleAsync(user, RoleName.User.ToString());
 
@@ -76,8 +77,8 @@ namespace IranianShop.Presentation.Controllers
 
                         Random randomNumber = new Random();
                         string verificationCode = randomNumber.Next(10000, 99999).ToString();
-
                         User user = await _authService.RegisterUser(registerViewModel, verificationCode);
+                        user.Image = _configuration["DefaultUserPhoto"];
                         await _senderService.SendOTPSms(_configuration["ParsGreenConfig:ParsGreenApiUrl"], _configuration["ParsGreenConfig:ParsGreenAPIKey"], registerViewModel.PhoneNumber, verificationCode);
                         await _userManager.AddToRoleAsync(user, RoleName.User.ToString());
 
