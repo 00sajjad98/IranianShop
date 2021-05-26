@@ -43,7 +43,7 @@ namespace IranianShop.Service.Serivces.ApplicationServices.Implementation
                 TemplateId = 1
             };
 
-            await _sendRequest.CallPostApi<OTPResponse>(apiUrl,request,authorizationApiKey);
+            await _sendRequest.CallPostApi<OTPResponse>(apiUrl, request, authorizationApiKey);
         }
     }
 }

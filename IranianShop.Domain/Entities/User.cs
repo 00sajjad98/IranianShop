@@ -44,7 +44,7 @@ namespace IranianShop.Domain.Entities
         public string WalletId { get; set; }
 
 
-        [Display(Name ="کد فعالسازی")]
+        [Display(Name = "کد فعالسازی")]
         public string VerificatoinCode { get; set; }
 
 

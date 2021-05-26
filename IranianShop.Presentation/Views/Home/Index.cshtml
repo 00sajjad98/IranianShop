@@ -314,30 +314,8 @@
 </section>
 <!-- #endregion today discount -->
 
-@section Slider{
-    <!-- #region Slider -->
-    <section class="slider">
-        <div class="slider-content">
-            <div class="swiper-container slider-container">
-                <div class="swiper-wrapper">
-                    <div class="swiper-slide">
-                        <img src="~/Site/img/dadcbyn-6f108794-9c91-4605-a45c-6862ce157b93.png" />
-                    </div>
-                    <div class="swiper-slide">
-                        <img src="~/Site/img/windows-10-on-blue-hydrangeas-49310-1920x1080.jpg" />
-                    </div>
-                    <div class="swiper-slide">
-                        <img src="~/Site/img/windows-10-over-the-country-road-50661-1920x1080.jpg" />
-                    </div>
-                    <div class="swiper-slide">
-                        <img src="~/Site/img/Windows-10-WINPHONE.IR-15.jpg" />
-                    </div>
-                    <div class="swiper-slide"><img src="~/Site/img/logo.png" /></div>
-                </div>
-            </div>
-        </div>
-    </section>
-    <!-- #endregion Slider -->
+@section Slider{ 
+@await Component.InvokeAsync("Slider")
 }
 
 @section Scripts{

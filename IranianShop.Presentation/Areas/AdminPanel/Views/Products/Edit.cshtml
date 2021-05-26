@@ -26,6 +26,16 @@
                             <input type="hidden" asp-for="Image" />
 
                             <div class="form-group">
+                                <label asp-for="BrandId" class="control-label"></label>
+                                <select asp-for="BrandId" class="form-control" asp-items="ViewBag.BrandId"></select>
+                            </div>
+
+                            <div class="form-group">
+                                <label asp-for="SubgroupId" class="control-label"></label>
+                                <select asp-for="SubgroupId" class="form-control" asp-items="ViewBag.SubgroupId"></select>
+                            </div>
+
+                            <div class="form-group">
                                 <label asp-for="ProductName" class="control-label"></label>
                                 <input asp-for="ProductName" class="form-control" />
                                 <span asp-validation-for="ProductName" class="text-danger"></span>

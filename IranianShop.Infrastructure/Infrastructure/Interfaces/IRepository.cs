@@ -12,7 +12,7 @@ namespace IranianShop.Infrastructure.Infrastructure.Interface
         #region NormalMethods
 
         List<TEntity> GetEntities();
-        List<TEntity> GetEntitiesByCondition(Expression<Func<TEntity, bool>> expression = null, Func<IQueryable<TEntity>, IOrderedQueryable<TEntity>> orderby = null, params Expression<Func<TEntity, object>>[] includes);
+        IEnumerable<TEntity> GetEntitiesByCondition(Expression<Func<TEntity, bool>> expression = null, Func<IQueryable<TEntity>, IOrderedQueryable<TEntity>> orderby = null, params Expression<Func<TEntity, object>>[] includes);
         TEntity GetEntityById(string id);
         TEntity GetEntityByCondition(Expression<Func<TEntity, bool>> expression, params Expression<Func<TEntity, object>>[] includes);
 

@@ -10,7 +10,6 @@ using IranianShop.Service.Serivces.DomainService.Interface;
 using Microsoft.AspNetCore.Builder;
 using Microsoft.AspNetCore.Hosting;
 using Microsoft.AspNetCore.Identity;
-using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
@@ -47,7 +46,7 @@ namespace IranianShop.Presentation
                 option.Lockout.DefaultLockoutTimeSpan = TimeSpan.FromDays(365);
             }).AddEntityFrameworkStores<IranianShopDbContext>().AddDefaultTokenProviders();
 
-            services.AddAuthentication(config=>
+            services.AddAuthentication(config =>
             {
                 config.RequireAuthenticatedSignIn = true;
             });
@@ -56,7 +55,7 @@ namespace IranianShop.Presentation
             {
                 options.Cookie.HttpOnly = false;
                 options.LoginPath = "/Login";
-                options.ExpireTimeSpan=TimeSpan.FromDays(365);
+                options.ExpireTimeSpan = TimeSpan.FromDays(365);
             });
 
             services.AddAutoMapper(options =>

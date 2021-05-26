@@ -13,7 +13,7 @@
                     <div class="card-title-wrap bar-warning">
                         <h4 class="card-title">مدیریت محصولات</h4>
 
-                    </div> 
+                    </div>
                     <p>
                         <a asp-action="Create" class="btn btn-outline-primary">افزودن محصول جدید</a>
                     </p>
@@ -36,7 +36,11 @@
                                     </th>
 
                                     <th>
-                                        @Html.DisplayNameFor(model => model.StarRate)
+                                        @Html.DisplayNameFor(model => model.Brand.BrandName)
+                                    </th>
+
+                                    <th>
+                                        @Html.DisplayNameFor(model => model.Subgroup.SubgroupName)
                                     </th>
 
                                     <th>
@@ -45,10 +49,6 @@
 
                                     <th>
                                         @Html.DisplayNameFor(model => model.Price)
-                                    </th>
-
-                                    <th>
-                                        @Html.DisplayNameFor(model => model.DateCreated)
                                     </th>
 
                                     <th>
@@ -75,7 +75,11 @@
                                         </td>
 
                                         <td>
-                                            @Html.DisplayFor(modelItem => item.StarRate)
+                                            @Html.DisplayFor(modelItem=>item.Brand.BrandName)
+                                        </td>
+
+                                        <td>
+                                            @Html.DisplayFor(modelItem=>item.Subgroup.SubgroupName)
                                         </td>
 
                                         <td>
@@ -85,11 +89,7 @@
                                         <td>
                                             @item.Price.ToString("#,0")
                                         </td>
-
-                                        <td>
-                                            @item.DateCreated.ToShamsi()
-                                        </td>
-
+                 
                                         <td>
                                             @item.DateModified.ToShamsi()
                                         </td>

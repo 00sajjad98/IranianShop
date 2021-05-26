@@ -12,7 +12,7 @@ namespace IranianShop.Domain.ViewModels.ContactUs
         [Display(Name = "ایمیل")]
         [Required(ErrorMessage = "{0} نمی تواند خالی باشد")]
         [MaxLength(400, ErrorMessage = "شما بیش از حد مجاز کاراکتر وارد کرده اید")]
-        [EmailAddress(ErrorMessage ="ایمیل وارد شده معتبر نمی باشد")]
+        [EmailAddress(ErrorMessage = "ایمیل وارد شده معتبر نمی باشد")]
         public string Email { get; set; }
 
         [Display(Name = "عنوان")]

@@ -27,7 +27,7 @@ namespace IranianShop.Infrastructure.Infrastructure.Implementation
             return _dbset.ToList();
         }
 
-        public List<TEntity> GetEntitiesByCondition(Expression<Func<TEntity, bool>> expression = null, Func<IQueryable<TEntity>, IOrderedQueryable<TEntity>> orderby = null, params Expression<Func<TEntity, object>>[] includes)
+        public IEnumerable<TEntity> GetEntitiesByCondition(Expression<Func<TEntity, bool>> expression = null, Func<IQueryable<TEntity>, IOrderedQueryable<TEntity>> orderby = null, params Expression<Func<TEntity, object>>[] includes)
         {
             IQueryable<TEntity> query = _dbset;
 
@@ -49,7 +49,7 @@ namespace IranianShop.Infrastructure.Infrastructure.Implementation
                 query = orderby(query);
             }
 
-            return query.ToList();
+            return query.AsEnumerable();
         }
 
         public TEntity GetEntityById(string id)

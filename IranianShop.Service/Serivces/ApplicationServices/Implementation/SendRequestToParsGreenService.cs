@@ -1,8 +1,6 @@
 ﻿using IranianShop.Service.Serivces.ApplicationServices.Interfaces;
 using Newtonsoft.Json;
 using System;
-using System.Collections.Generic;
-using System.Linq;
 using System.Net.Http;
 using System.Text;
 using System.Threading.Tasks;
@@ -13,7 +11,7 @@ namespace IranianShop.Service.Serivces.ApplicationServices.Implementation
     {
         public async Task<T> CallPostApi<T>(string apiUrl, object value, string authorizationApiKey) where T : new()
         {
-            using (HttpClient client=new HttpClient())
+            using (HttpClient client = new HttpClient())
             {
                 client.BaseAddress = new Uri(apiUrl);
                 client.DefaultRequestHeaders.Accept.Clear();

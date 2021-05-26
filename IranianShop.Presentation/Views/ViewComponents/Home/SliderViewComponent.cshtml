@@ -1,0 +1,18 @@
+﻿@model IEnumerable<Slider>
+   
+ <!-- #region Slider -->
+<section class="slider">
+    <div class="slider-content">
+        <div class="swiper-container slider-container">
+            <div class="swiper-wrapper">
+                @foreach (var item in Model)
+                {
+                    <div class="swiper-slide">
+                        <img src="~/Site/SitePhotos/Sliders/MainPhoto/@item.Image" alt="@item.AltImage"/>
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+</section>
+<!-- #endregion Slider -->

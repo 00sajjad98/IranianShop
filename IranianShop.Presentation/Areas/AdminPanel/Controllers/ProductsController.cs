@@ -5,6 +5,7 @@ using IranianShop.Service.Enums.Images;
 using IranianShop.Service.Serivces.ApplicationServices.Interfaces;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.EntityFrameworkCore;
 using System.Threading.Tasks;
 
@@ -18,21 +19,24 @@ namespace IranianShop.Presentation.Areas.AdminPanel.Controllers
         private readonly IImageService _imageService;
         private readonly IAlertService _alertService;
         private readonly IShortLinkService _shortLinkService;
+        private readonly IRepository<Brand> _brandRepository;
+        private readonly IRepository<Subgroup> _subgroupRepository;
 
-        public ProductsController(IRepository<Product> productRepository, IImageService imageService, IAlertService alertService, IShortLinkService shortLinkService)
+        public ProductsController(IRepository<Product> productRepository, IImageService imageService, IAlertService alertService, IShortLinkService shortLinkService, IRepository<Brand> brandRepository, IRepository<Subgroup> subgropuRepository)
         {
             _productRepository = productRepository;
             _imageService = imageService;
             _alertService = alertService;
             _shortLinkService = shortLinkService;
+            _brandRepository = brandRepository;
+            _subgroupRepository = subgropuRepository;
         }
 
         #region ListProducts
 
         public async Task<IActionResult> Index()
         {
-
-            return View(await _productRepository.GetEntitiesByConditionAsync(p => p.Hidden == false));
+            return View(await _productRepository.GetEntitiesByConditionAsync(p => p.Hidden == false, null, f => f.Subgroup, f => f.Brand));
         }
 
         #endregion
@@ -60,14 +64,16 @@ namespace IranianShop.Presentation.Areas.AdminPanel.Controllers
 
         #region CreateProduct
 
-        public IActionResult Create()
+        public async Task<IActionResult> Create()
         {
+            ViewData["BrandId"] = new SelectList(await _brandRepository.GetEntitiesByConditionAsync(e => e.Hidden == false), "Id", "BrandName");
+            ViewData["SubgroupId"] = new SelectList(await _subgroupRepository.GetEntitiesByConditionAsync(e => e.Hidden == false), "Id", "SubgroupName");
             return View();
         }
 
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Create([Bind("ProductName,ShortDescription,FurtherInformation,StarRate,Image,Count,ShortLink,Price,AltImage,Id,DateCreated,DateModified,Hidden,DateOfHiding")] Product product, IFormFile Image)
+        public async Task<IActionResult> Create([Bind("BrandId,SubgroupId,ProductName,ShortDescription,FurtherInformation,StarRate,Image,Count,ShortLink,Price,AltImage,Id,DateCreated,DateModified,Hidden,DateOfHiding")] Product product, IFormFile Image)
         {
             if (ModelState.IsValid)
             {
@@ -91,9 +97,13 @@ namespace IranianShop.Presentation.Areas.AdminPanel.Controllers
                     }
                 }
                 TempData["alert"] = _alertService.ShowAlert(AlertType.sweetAlert, AlertActionType.error, "پیغام شکست عملیات", "عکس نمی تواند خالی باشد");
+                ViewData["BrandId"] = new SelectList(await _brandRepository.GetEntitiesByConditionAsync(e => e.Hidden == false), "Id", "BrandName", product.BrandId);
+                ViewData["SubgroupId"] = new SelectList(await _subgroupRepository.GetEntitiesByConditionAsync(e => e.Hidden == false), "Id", "SubgroupName", product.SubgroupId);
                 return View(product);
             }
             TempData["alert"] = _alertService.ShowAlert(AlertType.sweetAlert, AlertActionType.error, "پیغام شکست عملیات", "علت شکست خالی بودن برخی از ورودی ها گزارش شده است");
+            ViewData["BrandId"] = new SelectList(await _brandRepository.GetEntitiesByConditionAsync(e => e.Hidden == false), "Id", "BrandName", product.BrandId);
+            ViewData["SubgroupId"] = new SelectList(await _subgroupRepository.GetEntitiesByConditionAsync(e => e.Hidden == false), "Id", "SubgroupName", product.SubgroupId);
             return View(product);
         }
 
@@ -108,19 +118,21 @@ namespace IranianShop.Presentation.Areas.AdminPanel.Controllers
                 return NotFound();
             }
 
-            Product product = await _productRepository.GetEntityByConditionAsync(i => i.Id == id && i.Hidden == false);
+            Product product = await _productRepository.GetEntityByConditionAsync(i => i.Id == id && i.Hidden == false, f => f.Brand, f => f.Subgroup);
 
             if (product is null)
             {
                 return NotFound();
             }
+            ViewData["BrandId"] = new SelectList(await _brandRepository.GetEntitiesByConditionAsync(e => e.Hidden == false), "Id", "BrandName", product.BrandId);
+            ViewData["SubgroupId"] = new SelectList(await _subgroupRepository.GetEntitiesByConditionAsync(e => e.Hidden == false), "Id", "SubgroupName", product.SubgroupId);
 
             return View(product);
         }
 
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Edit(string id, [Bind("ProductName,ShortDescription,FurtherInformation,StarRate,Image,Count,ShortLink,Price,AltImage,Id,DateCreated,DateModified,Hidden,DateOfHiding")] Product product, IFormFile Image)
+        public async Task<IActionResult> Edit(string id, [Bind("BrandId,SubgroupId,ProductName,ShortDescription,FurtherInformation,StarRate,Image,Count,ShortLink,Price,AltImage,Id,DateCreated,DateModified,Hidden,DateOfHiding")] Product product, IFormFile Image)
         {
             if (id != product.Id)
             {
@@ -138,7 +150,6 @@ namespace IranianShop.Presentation.Areas.AdminPanel.Controllers
                         {
                             _imageService.DeletePhoto(PhotoType.MainPhoto, ImageDirectoryName.Products, product.Image);
                             _imageService.DeletePhoto(PhotoType.ThumbnailPhoto, ImageDirectoryName.Products, product.Image);
-
 
                             product.Image = _imageService.GenerateImageNameWithFormat(Image);
                             string mainPhotoPath = _imageService.PhotoPath(PhotoType.MainPhoto, ImageDirectoryName.Products, product.Image);
@@ -169,7 +180,9 @@ namespace IranianShop.Presentation.Areas.AdminPanel.Controllers
             }
 
             TempData["alert"] = _alertService.ShowAlert(AlertType.sweetAlert, AlertActionType.error, "پیغام شکست عملیات", "علت شکست خالی بودن برخی از ورودی ها گزارش شده است");
-            return RedirectToAction(nameof(Index));
+            ViewData["BrandId"] = new SelectList(await _brandRepository.GetEntitiesByConditionAsync(e => e.Hidden == false), "Id", "BrandName", product.BrandId);
+            ViewData["SubgroupId"] = new SelectList(await _subgroupRepository.GetEntitiesByConditionAsync(e => e.Hidden == false), "Id", "SubgroupName", product.SubgroupId);
+            return View(product);
         }
 
         #endregion

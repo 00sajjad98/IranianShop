@@ -25,7 +25,7 @@ namespace IranianShop.Domain.ViewModels.AuthViewModels
         public string Password { get; set; }
 
 
-        [Display(Name ="مرا به خاطر بسپار")]
+        [Display(Name = "مرا به خاطر بسپار")]
         public bool RememberMe { get; set; }
     }
 }

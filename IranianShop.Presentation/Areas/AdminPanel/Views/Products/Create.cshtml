@@ -19,6 +19,17 @@
                         <div class="form-body">
 
                             <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+                            <div class="form-group">
+                                <label asp-for="BrandId" class="control-label"></label>
+                                <select asp-for="BrandId" class="form-control" asp-items="ViewBag.BrandId"></select>
+                            </div>
+
+                            <div class="form-group">
+                                <label asp-for="SubgroupId" class="control-label"></label>
+                                <select asp-for="SubgroupId" class="form-control" asp-items="ViewBag.SubgroupId"></select>
+                            </div>
+
                             <div class="form-group">
                                 <label asp-for="ProductName" class="control-label"></label>
                                 <input asp-for="ProductName" class="form-control" />
@@ -41,7 +52,7 @@
                                 <label asp-for="Image" class="control-label"></label>
                                 <input asp-for="Image" class="form-control" type="file" accept="image/*" />
                                 <span asp-validation-for="Image" class="text-danger"></span>
-                            </div>  
+                            </div>
 
                             <div class="form-group">
                                 <label asp-for="AltImage" class="control-label"></label>
@@ -63,7 +74,7 @@
 
                             <div class="form-group">
                                 <label asp-for="FurtherInformation" class="control-label"></label>
-                                <textarea asp-for="FurtherInformation" class="form-control editor" ></textarea>
+                                <textarea asp-for="FurtherInformation" class="form-control editor"></textarea>
                                 <span asp-validation-for="FurtherInformation" class="text-danger"></span>
                             </div>
 

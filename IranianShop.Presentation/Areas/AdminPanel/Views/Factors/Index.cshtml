@@ -1,0 +1,68 @@
+﻿@model IEnumerable<Order>
+@{
+    ViewData["Title"] = "فاکتور های نهایی شده";
+    int counter = 1;
+}
+
+<section id="hoverable-rows">
+    <div class="row">
+        <div class="col-sm-12">
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-title-wrap bar-warning">
+                        <h4 class="card-title">محصولات فروخته شده</h4>
+                    </div>
+                </div>
+                <div class="card-body">
+                    <div class="card-block">
+                        <table class="table">
+                            <thead>
+                                <tr>
+                                    <th>#</th>
+                                    <th>
+                                        @Html.DisplayNameFor(model => model.User.UserName)
+                                    </th>
+                                    <th>
+                                        @Html.DisplayNameFor(model => model.DiscountCode.DiscountAmount)
+                                    </th>
+                                    <th>
+                                        @Html.DisplayNameFor(model => model.TotalPrice)
+                                    </th>
+                                    <th>
+                                        @Html.DisplayNameFor(model => model.DateModified)
+                                    </th>
+                                    <th></th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @foreach (var item in Model)
+                                {
+
+                                <tr>
+                                    <th scope="row">@(counter++)</th>
+                                    <td>
+                                        @Html.DisplayFor(modelItem => item.User.UserName)
+                                    </td>
+                                    <td>
+                                        @((item.DiscountCodeId is not null)?Html.DisplayFor(modelItem=>item.DiscountCode.DiscountAmount):"کد تخفیفی استفاده نشده است")
+                                    </td>
+                                    <td>
+                                        @((item.TotalPirceAfterDiscount !=0)?item.TotalPirceAfterDiscount.ToString("#,0"):item.TotalPrice.ToString("#,0"))
+                                    </td>
+                                    <td>
+                                        @item.DateModified.ToShamsi()
+                                    </td>
+                                    <td>
+                                        <a asp-action="Details" asp-route-id="@item.Id" class="btn btn-primary"><i class="icon-info"></i></a>
+                                    </td>
+                                </tr>
+
+                                }
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
