@@ -2,6 +2,7 @@
 using IranianShop.Infrastructure.Infrastructure.Interface;
 using IranianShop.Service.Enums.Alert;
 using IranianShop.Service.Serivces.ApplicationServices.Interfaces;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.EntityFrameworkCore;
@@ -10,20 +11,18 @@ using System.Threading.Tasks;
 namespace IranianShop.Presentation.Areas.AdminPanel.Controllers
 {
     [Area("AdminPanel")]
+    [Authorize(Policy = "OwnerRoleAndAdminRole")]
     public class GroupsController : Controller
     {
         private readonly IRepository<Group> _groupRepository;
         private readonly IRepository<Category> _categoryRepository;
         private readonly IAlertService _alertService;
-
-
         public GroupsController(IRepository<Group> groupRepository, IRepository<Category> categoryRepository, IAlertService alertService)
         {
             _groupRepository = groupRepository;
             _categoryRepository = categoryRepository;
             _alertService = alertService;
         }
-
 
         #region ListGroups
 

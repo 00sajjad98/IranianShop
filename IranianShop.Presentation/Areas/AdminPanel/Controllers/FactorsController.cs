@@ -1,5 +1,6 @@
 ﻿using IranianShop.Domain.Entities;
 using IranianShop.Infrastructure.Infrastructure.Interface;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using System.Collections.Generic;
 using System.Linq;
@@ -8,6 +9,8 @@ using System.Threading.Tasks;
 namespace IranianShop.Presentation.Areas.AdminPanel.Controllers
 {
     [Area("AdminPanel")]
+    [Authorize(Policy = "OwnerRoleAndAdminRole")]
+
     public class FactorsController : Controller
     {
         private readonly IRepository<Order> _orderRepository;

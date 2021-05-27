@@ -4,7 +4,8 @@ using Microsoft.AspNetCore.Mvc;
 namespace IranianShop.Presentation.Areas.AdminPanel.Controllers
 {
     [Area("AdminPanel")]
-    [Authorize]
+    [Authorize(Policy = "OwnerRoleAndAdminRole")]
+
     public class HomeController : Controller
     {
         public IActionResult Index()

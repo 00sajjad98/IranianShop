@@ -2,12 +2,15 @@
 using IranianShop.Infrastructure.Infrastructure.Interface;
 using IranianShop.Service.Enums.Alert;
 using IranianShop.Service.Serivces.ApplicationServices.Interfaces;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using System.Threading.Tasks;
 
 namespace IranianShop.Presentation.Areas.AdminPanel.Controllers
 {
     [Area("AdminPanel")]
+    [Authorize(Policy = "OwnerRoleAndAdminRole")]
+
     public class ContactUsController : Controller
     {
         private readonly IRepository<ContactUs> _contactUsRepository;

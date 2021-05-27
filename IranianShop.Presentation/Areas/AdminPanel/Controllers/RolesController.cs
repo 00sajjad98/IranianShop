@@ -1,6 +1,7 @@
 ﻿using IranianShop.Domain.Entities;
 using IranianShop.Service.Enums.Alert;
 using IranianShop.Service.Serivces.ApplicationServices.Interfaces;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
@@ -11,6 +12,8 @@ using System.Threading.Tasks;
 namespace IranianShop.Presentation.Areas.AdminPanel.Controllers
 {
     [Area("AdminPanel")]
+    [Authorize(Policy = "OwnerRoleAndAdminRole")]
+
     public class RolesController : Controller
     {
         private readonly RoleManager<Role> _roleManager;

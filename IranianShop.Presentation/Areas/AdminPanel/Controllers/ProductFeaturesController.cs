@@ -2,6 +2,7 @@
 using IranianShop.Infrastructure.Infrastructure.Interface;
 using IranianShop.Service.Enums.Alert;
 using IranianShop.Service.Serivces.ApplicationServices.Interfaces;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.EntityFrameworkCore;
@@ -10,6 +11,8 @@ using System.Threading.Tasks;
 namespace IranianShop.Presentation.Areas.AdminPanel.Controllers
 {
     [Area("AdminPanel")]
+    [Authorize(Policy = "OwnerRoleAndAdminRole")]
+
     public class ProductFeaturesController : Controller
     {
         private readonly IRepository<ProductFeature> _productFeatureRepository;

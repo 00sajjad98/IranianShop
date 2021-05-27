@@ -3,6 +3,7 @@ using IranianShop.Infrastructure.Infrastructure.Interface;
 using IranianShop.Service.Enums.Alert;
 using IranianShop.Service.Enums.Images;
 using IranianShop.Service.Serivces.ApplicationServices.Interfaces;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
@@ -14,6 +15,7 @@ using System.Threading.Tasks;
 namespace IranianShop.Presentation.Areas.AdminPanel.Controllers
 {
     [Area("AdminPanel")]
+    [Authorize(Policy = "OwnerRoleAndAdminRole")]
     public class ArticlesController : Controller
     {
         private readonly IRepository<Article> _articleRepository;
@@ -33,7 +35,7 @@ namespace IranianShop.Presentation.Areas.AdminPanel.Controllers
 
         public async Task<IActionResult> Index()
         {
-            return View(await _articleRepository.GetEntitiesByConditionAsync(e => e.Hidden == false,null));
+            return View(await _articleRepository.GetEntitiesByConditionAsync(e => e.Hidden == false, null));
         }
 
         #endregion

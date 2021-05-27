@@ -1,6 +1,7 @@
 ﻿using IranianShop.Domain.Entities;
 using IranianShop.Domain.ViewModels.Factor;
 using IranianShop.Infrastructure.Infrastructure.Interface;
+using IranianShop.Service.Serivces.DomainService.Interface;
 using Microsoft.AspNetCore.Mvc;
 using System;
 using System.Collections.Generic;
@@ -11,37 +12,16 @@ namespace IranianShop.Presentation.Areas.AdminPanel.Components
 {
     public class AdminProductSoldViewComponent : ViewComponent
     {
-        private readonly IRepository<Order> _orderRepository;
-        private readonly IRepository<OrderDetail> _orderDetailRepository;
-
-        public AdminProductSoldViewComponent(IRepository<Order> orderRepository, IRepository<OrderDetail> orderDetailRepository)
+        private readonly IOrderService _orderService;
+        public AdminProductSoldViewComponent(IOrderService orderService)
         {
-            _orderRepository = orderRepository;
-            _orderDetailRepository = orderDetailRepository;
+            _orderService = orderService;
         }
 
         public async Task<IViewComponentResult> InvokeAsync()
         {
-            List<LastProductSoldViewModel> models = new List<LastProductSoldViewModel>();
-            List<Order> orders = await _orderRepository.GetEntitiesByFilterAsync(e => e.Hidden == false && e.IsFinal == true, f => f.OrderByDescending(e => e.DateCreated), 10, 0, i => i.User, i => i.DiscountCode);
-            foreach (var order in orders)
-            {
-                List<OrderDetail> orderDetails = await _orderDetailRepository.GetEntitiesByConditionAsync(e => e.Hidden == false && e.OrderId == order.Id, null, e => e.Product);
-                List<string> productImges = new List<string>();
-                foreach (var item in orderDetails)
-                {
-                    productImges.Add(item.Product.Image);
-                }
-
-                models.Add(new LastProductSoldViewModel
-                {
-                    UserName = order.User.UserName,
-                    TotalPrice = (order.TotalPirceAfterDiscount == 0) ? order.TotalPrice : order.TotalPirceAfterDiscount,
-                   ProductsImages=productImges
-                });
-            }
-
-            return View("/Areas/AdminPanel/Views/ViewComponents/AdminProductSoldViewComponent.cshtml", models);
+            List<LastProductSoldViewModel> models = await _orderService.lastProductsSoldAsync(10, 0);
+            return View("/Areas/AdminPanel/Views/ViewComponents/AdminProductSoldViewComponent.cshtml", (models is not null) ? models : new List<LastProductSoldViewModel>());
         }
     }
 }

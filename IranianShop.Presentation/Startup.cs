@@ -3,6 +3,7 @@ using IranianShop.Infrastructure.ApploicationDbContext;
 using IranianShop.Infrastructure.Infrastructure.Implementation;
 using IranianShop.Infrastructure.Infrastructure.Interface;
 using IranianShop.Service.AutoMapper;
+using IranianShop.Service.Enums.Role;
 using IranianShop.Service.Serivces.ApplicationServices.Implementation;
 using IranianShop.Service.Serivces.ApplicationServices.Interfaces;
 using IranianShop.Service.Serivces.DomainService.Implementation;
@@ -30,6 +31,29 @@ namespace IranianShop.Presentation
         public void ConfigureServices(IServiceCollection services)
         {
             services.AddControllersWithViews();
+
+            services.AddAuthentication(config =>
+            {
+                config.RequireAuthenticatedSignIn = true;
+            });
+
+            services.ConfigureApplicationCookie(options =>
+            {
+                options.Cookie.HttpOnly = false;
+                options.LoginPath = "/Login";
+                options.ExpireTimeSpan = TimeSpan.FromDays(365);
+                options.AccessDeniedPath = "/Error/NotFoundError";
+            });
+
+            services.AddAuthorization(option =>
+            {
+                option.AddPolicy("OwnerRole", policy => policy.RequireRole(RoleName.Owner.ToString()));
+                option.AddPolicy("AdminRole", policy => policy.RequireRole(RoleName.Admin.ToString()));
+                option.AddPolicy("UserRole", policy => policy.RequireRole(RoleName.User.ToString()));
+                option.AddPolicy("OwnerRoleAndAdminRole", policy => policy.RequireRole(RoleName.Owner.ToString(),RoleName.Admin.ToString()));
+                option.AddPolicy("OwnerRoleAndUserRole", policy => policy.RequireRole(RoleName.Owner.ToString(),RoleName.User.ToString()));
+            });
+
             #region DependencyInjection
 
             services.AddDbContext<IranianShopDbContext>(options =>
@@ -46,18 +70,6 @@ namespace IranianShop.Presentation
                 option.Lockout.DefaultLockoutTimeSpan = TimeSpan.FromDays(365);
             }).AddEntityFrameworkStores<IranianShopDbContext>().AddDefaultTokenProviders();
 
-            services.AddAuthentication(config =>
-            {
-                config.RequireAuthenticatedSignIn = true;
-            });
-
-            services.ConfigureApplicationCookie(options =>
-            {
-                options.Cookie.HttpOnly = false;
-                options.LoginPath = "/Login";
-                options.ExpireTimeSpan = TimeSpan.FromDays(365);
-            });
-
             services.AddAutoMapper(options =>
             {
                 options.AddProfile<AutoMapperProfile>();
@@ -73,6 +85,7 @@ namespace IranianShop.Presentation
             services.AddScoped<IUserService, UserService>();
             services.AddScoped<IRenderViewService, RenderViewService>();
             services.AddScoped<ISendRequestToParsGreenService, SendRequestToParsGreenService>();
+            services.AddScoped<IOrderService, OrderService>();
 
             #endregion
         }
