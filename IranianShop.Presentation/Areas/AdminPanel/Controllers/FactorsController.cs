@@ -1,7 +1,6 @@
 ﻿using IranianShop.Domain.Entities;
 using IranianShop.Infrastructure.Infrastructure.Interface;
 using Microsoft.AspNetCore.Mvc;
-using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
@@ -38,9 +37,9 @@ namespace IranianShop.Presentation.Areas.AdminPanel.Controllers
 
             List<OrderDetail> orderDetails = await _orderDetailRepository.GetEntitiesByConditionAsync(e => e.Hidden == false && e.OrderId == id, null, e => e.Product, e => e.Order);
 
-            if(orderDetails is null)
+            if (orderDetails is null)
             {
-                return NotFound(); 
+                return NotFound();
             }
 
             return View(orderDetails);

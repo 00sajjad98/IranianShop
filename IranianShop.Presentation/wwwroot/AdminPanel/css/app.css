@@ -58309,3 +58309,21 @@ input[type='checkbox'].switch, input[type='radio'].switch {
         .custom-checkbox:checked::before {
             margin-right: 16px
         }
+
+.section:hover i {
+    transition: all 1s ease;
+    color: cyan !important;
+}
+
+.section:hover > .card {
+    transition: all .5s ease;
+    -webkit-box-shadow: 0 6px 0 0 rgba(0, 0, 0, 0.01), 0 15px 32px 0 rgba(0, 0, 0, 0.06) !important;
+    ;
+    box-shadow: 0 6px 0 0 rgba(0, 0, 0, 0.01), 0 15px 32px 0 rgba(0, 0, 0, 0.06) !important;
+    ;
+}
+
+.section > .card {
+    -webkit-box-shadow: none !important;
+    box-shadow: none !important;
+}

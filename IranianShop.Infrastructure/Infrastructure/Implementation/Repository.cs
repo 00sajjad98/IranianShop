@@ -27,7 +27,7 @@ namespace IranianShop.Infrastructure.Infrastructure.Implementation
             return _dbset.ToList();
         }
 
-        public IEnumerable<TEntity> GetEntitiesByCondition(Expression<Func<TEntity, bool>> expression = null, Func<IQueryable<TEntity>, IOrderedQueryable<TEntity>> orderby = null, params Expression<Func<TEntity, object>>[] includes)
+        public List<TEntity> GetEntitiesByCondition(Expression<Func<TEntity, bool>> expression = null, Func<IQueryable<TEntity>, IOrderedQueryable<TEntity>> orderby = null, params Expression<Func<TEntity, object>>[] includes)
         {
             IQueryable<TEntity> query = _dbset;
 
@@ -49,7 +49,47 @@ namespace IranianShop.Infrastructure.Infrastructure.Implementation
                 query = orderby(query);
             }
 
-            return query.AsEnumerable();
+            return query.ToList();
+        }
+
+        public List<TEntity> GetEntitiesByFilter(Expression<Func<TEntity, bool>> expression = null, Func<IQueryable<TEntity>, IOrderedQueryable<TEntity>> orderby = null, int take = 0, int skip = 0, params Expression<Func<TEntity, object>>[] includes)
+        {
+            IQueryable<TEntity> query = _dbset;
+
+            if (expression is not null)
+            {
+                query = query.Where(expression);
+            }
+
+            if (includes is not null)
+            {
+                foreach (var include in includes)
+                {
+                    query = query.Include(include);
+                }
+            }
+
+            if (orderby is not null)
+            {
+                query = orderby(query);
+            }
+
+            if (take != 0 && skip != 0)
+            {
+                return query.Skip(skip).Take(take).ToList();
+            }
+
+            if (take != 0)
+            {
+                return query.Take(take).ToList();
+            }
+
+            if (skip != 0)
+            {
+                return query.Skip(skip).ToList();
+            }
+
+            return query.ToList();
         }
 
         public TEntity GetEntityById(string id)
@@ -121,7 +161,15 @@ namespace IranianShop.Infrastructure.Infrastructure.Implementation
             return _dbset.Any(expression);
         }
 
+        public int CountEntity()
+        {
+            return _dbset.Count();
+        }
 
+        public int CountEntity(Expression<Func<TEntity, bool>> expression)
+        {
+            return _dbset.Where(expression).Count();
+        }
 
         public bool SaveChange()
         {
@@ -189,6 +237,45 @@ namespace IranianShop.Infrastructure.Infrastructure.Implementation
 
             return await query.SingleOrDefaultAsync();
         }
+        public async Task<List<TEntity>> GetEntitiesByFilterAsync(Expression<Func<TEntity, bool>> expression = null, Func<IQueryable<TEntity>, IOrderedQueryable<TEntity>> orderby = null, int take = 0, int skip = 0, params Expression<Func<TEntity, object>>[] includes)
+        {
+            IQueryable<TEntity> query = _dbset;
+
+            if (expression is not null)
+            {
+                query = query.Where(expression);
+            }
+
+            if (includes is not null)
+            {
+                foreach (var include in includes)
+                {
+                    query = query.Include(include);
+                }
+            }
+
+            if (orderby is not null)
+            {
+                query = orderby(query);
+            }
+
+            if (take != 0 && skip != 0)
+            {
+                return await query.Skip(skip).Take(take).ToListAsync();
+            }
+
+            if (take != 0)
+            {
+                return await query.Take(take).ToListAsync();
+            }
+
+            if (skip != 0)
+            {
+                return await query.Skip(skip).ToListAsync();
+            }
+
+            return await query.ToListAsync();
+        }
 
         public async Task<TEntity> GetEntityByIdAsync(string id)
         {
@@ -223,6 +310,16 @@ namespace IranianShop.Infrastructure.Infrastructure.Implementation
             {
                 return false;
             }
+        }
+
+        public async Task<int> CountEntityAsync()
+        {
+            return await _dbset.CountAsync();
+        }
+
+        public async Task<int> CountEntityAsync(Expression<Func<TEntity, bool>> expression)
+        {
+            return await _dbset.Where(expression).CountAsync();
         }
 
         public async Task<bool> EntityExistsAsync(Expression<Func<TEntity, bool>> expression)
@@ -264,6 +361,9 @@ namespace IranianShop.Infrastructure.Infrastructure.Implementation
         {
             await _dbContext.DisposeAsync();
         }
+
+
+
 
 
         #endregion

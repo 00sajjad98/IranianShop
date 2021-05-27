@@ -1,0 +1,63 @@
+﻿@model List<LastProductSoldViewModel>
+    <div class="col-12">
+        <section id="shopping-cart">
+            <div class="row">
+                <div class="col-sm-12">
+                    <div class="card">
+                        <div class="card-header">
+                            <div class="card-title-wrap bar-warning">
+                                <h4 class="card-title">10 فاکتور اخیر</h4>
+                            </div>
+                        </div>
+                        <div class="card-body">
+                            <div class="card-block">
+                                <div class="table-responsive">
+                                    <table id="recent-orders" class="table table-xl mb-0">
+                                        <thead>
+                                            <tr>
+                                                <th class="border-top-0">نام مشتری</th>
+                                                <th class="border-top-0">محصولات خریداری شده</th>
+                                                <th class="border-top-0">مبلغ پرداخت شده</th>
+
+
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            @foreach (var item in Model)
+                                            {
+
+                                            <tr>
+                                                <td class="text-truncate">
+                                                    @*<span class="avatar avatar-xs">
+                <img class="box-shadow-2" src="img/portrait/small/avatar-s-4.jpg" alt="avatar">
+            </span>*@
+                                                    <span>@item.UserName</span>
+                                                </td>
+
+                                                <td class="text-truncate p-1">
+                                                    <ul class="list-unstyled users-list m-0">
+                                                        @foreach (var image in item.ProductsImages)
+                                                        {
+                                                            <li data-toggle="tooltip" data-popup="tooltip-custom" data-original-title="Kimberly Simmons" class="avatar avatar-sm pull-up">
+                                                                <img class="media-object rounded-circle no-border-top-radius no-border-bottom-radius" src="~/Site/SitePhotos/Products/ThumbnailPhoto/@image" alt="Avatar">
+                                                            </li>
+                                                        }
+                                                    </ul>
+                                                </td>
+                                                <td class="text-truncate">
+                                                    <span>@item.TotalPrice.ToString("#,0")</span>
+                                                </td>
+                                            
+                                            </tr>
+                                            }
+
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+</div>

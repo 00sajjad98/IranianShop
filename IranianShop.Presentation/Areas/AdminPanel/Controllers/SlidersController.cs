@@ -6,6 +6,7 @@ using IranianShop.Service.Serivces.ApplicationServices.Interfaces;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
+using System.Linq;
 using System.Threading.Tasks;
 
 namespace IranianShop.Presentation.Areas.AdminPanel.Controllers
@@ -27,7 +28,7 @@ namespace IranianShop.Presentation.Areas.AdminPanel.Controllers
 
         public async Task<IActionResult> Index()
         {
-            return View(await _sliderRepository.GetEntitiesByConditionAsync(e => e.Hidden == false));
+            return View(await _sliderRepository.GetEntitiesByConditionAsync(e => e.Hidden == false, or => or.OrderByDescending(e => e.DateCreated)));
         }
 
         #endregion

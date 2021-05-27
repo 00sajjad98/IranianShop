@@ -33,7 +33,7 @@ namespace IranianShop.Presentation.Areas.AdminPanel.Controllers
 
         public async Task<IActionResult> Index()
         {
-            return View(await _articleRepository.GetEntitiesByConditionAsync(e => e.Hidden == false));
+            return View(await _articleRepository.GetEntitiesByConditionAsync(e => e.Hidden == false,null));
         }
 
         #endregion
