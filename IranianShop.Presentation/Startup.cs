@@ -8,6 +8,7 @@ using IranianShop.Service.Serivces.ApplicationServices.Implementation;
 using IranianShop.Service.Serivces.ApplicationServices.Interfaces;
 using IranianShop.Service.Serivces.DomainService.Implementation;
 using IranianShop.Service.Serivces.DomainService.Interface;
+using Microsoft.AspNetCore.Authentication.Cookies;
 using Microsoft.AspNetCore.Builder;
 using Microsoft.AspNetCore.Hosting;
 using Microsoft.AspNetCore.Identity;
@@ -16,6 +17,7 @@ using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
 using System;
+using System.Net;
 
 namespace IranianShop.Presentation
 {
@@ -32,26 +34,13 @@ namespace IranianShop.Presentation
         {
             services.AddControllersWithViews();
 
-            services.AddAuthentication(config =>
-            {
-                config.RequireAuthenticatedSignIn = true;
-            });
-
-            services.ConfigureApplicationCookie(options =>
-            {
-                options.Cookie.HttpOnly = false;
-                options.LoginPath = "/Login";
-                options.ExpireTimeSpan = TimeSpan.FromDays(365);
-                options.AccessDeniedPath = "/Error/NotFoundError";
-            });
-
             services.AddAuthorization(option =>
             {
                 option.AddPolicy("OwnerRole", policy => policy.RequireRole(RoleName.Owner.ToString()));
                 option.AddPolicy("AdminRole", policy => policy.RequireRole(RoleName.Admin.ToString()));
                 option.AddPolicy("UserRole", policy => policy.RequireRole(RoleName.User.ToString()));
-                option.AddPolicy("OwnerRoleAndAdminRole", policy => policy.RequireRole(RoleName.Owner.ToString(),RoleName.Admin.ToString()));
-                option.AddPolicy("OwnerRoleAndUserRole", policy => policy.RequireRole(RoleName.Owner.ToString(),RoleName.User.ToString()));
+                option.AddPolicy("OwnerRoleAndAdminRole", policy => policy.RequireRole(RoleName.Owner.ToString(), RoleName.Admin.ToString()));
+                option.AddPolicy("OwnerRoleAndUserRole", policy => policy.RequireRole(RoleName.Owner.ToString(), RoleName.User.ToString()));
             });
 
             #region DependencyInjection
@@ -88,6 +77,16 @@ namespace IranianShop.Presentation
             services.AddScoped<IOrderService, OrderService>();
 
             #endregion
+
+            services.ConfigureApplicationCookie(options =>
+            {
+                options.Cookie.HttpOnly = false;
+                options.LoginPath = "/Login";
+                options.AccessDeniedPath = "/NotFound";
+                options.ExpireTimeSpan = TimeSpan.FromDays(365);
+                options.LogoutPath = "/SignOut";
+
+            });
         }
 
         public void Configure(IApplicationBuilder app, IWebHostEnvironment env)
@@ -100,7 +99,8 @@ namespace IranianShop.Presentation
             {
                 //app.UseHsts();
             }
-            app.UseStatusCodePagesWithReExecute("/Error/NotFoundError");
+
+            app.UseStatusCodePagesWithReExecute("/NotFound");
             //app.UseHttpsRedirection();
             app.UseStaticFiles();
             app.UseRouting();

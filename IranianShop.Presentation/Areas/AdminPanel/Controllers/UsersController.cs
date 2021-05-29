@@ -12,13 +12,14 @@ using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using System;
+using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
 
 namespace IranianShop.Presentation.Areas.AdminPanel.Controllers
 {
     [Area("AdminPanel")]
-    [Authorize(Policy = "OwnerRoleAndAdminRole")]
+    //[Authorize(Policy = "OwnerRoleAndAdminRole")]
 
     public class UsersController : Controller
     {
@@ -28,8 +29,9 @@ namespace IranianShop.Presentation.Areas.AdminPanel.Controllers
         private readonly IUserService _userService;
         private readonly IMapper _mapper;
         private readonly IConfiguration _configuration;
+        private readonly RoleManager<Role> _roleManager;
 
-        public UsersController(UserManager<User> userManager, IImageService imageService, IAlertService alertService, IUserService userService, IMapper mapper, IConfiguration configuration)
+        public UsersController(UserManager<User> userManager, IImageService imageService, IAlertService alertService, IUserService userService, IMapper mapper, IConfiguration configuration, RoleManager<Role> roleManager)
         {
             _userManager = userManager;
             _imageService = imageService;
@@ -37,6 +39,7 @@ namespace IranianShop.Presentation.Areas.AdminPanel.Controllers
             _userService = userService;
             _mapper = mapper;
             _configuration = configuration;
+            _roleManager = roleManager;
         }
 
         #region ListUsers
@@ -133,51 +136,107 @@ namespace IranianShop.Presentation.Areas.AdminPanel.Controllers
         {
             if (ModelState.IsValid)
             {
-                User user = await _userManager.FindByIdAsync(userId);
-
-                if (Image is not null)
+                User user = await _userManager.Users.SingleOrDefaultAsync(u => u.Id == userId);
+                if (user is not null)
                 {
-                    if (_imageService.CheckContentImage(Image))
+
+                    if (Image is not null)
                     {
-                        if (viewModel.Image != _configuration["DefaultUserPhoto"])
+                        if (_imageService.CheckContentImage(Image))
                         {
-                            _imageService.DeletePhoto(PhotoType.MainPhoto, ImageDirectoryName.Users, user.Image);
-                            _imageService.DeletePhoto(PhotoType.ThumbnailPhoto, ImageDirectoryName.Users, user.Image);
+                            if (viewModel.Image != _configuration["DefaultUserPhoto"])
+                            {
+                                _imageService.DeletePhoto(PhotoType.MainPhoto, ImageDirectoryName.Users, user.Image);
+                                _imageService.DeletePhoto(PhotoType.ThumbnailPhoto, ImageDirectoryName.Users, user.Image);
+                            }
+
+                            user.Image = _imageService.GenerateImageNameWithFormat(Image);
+
+                            string mainPhotoPath = _imageService.PhotoPath(PhotoType.MainPhoto, ImageDirectoryName.Users, user.Image);
+                            string thumbnailPhotoPath = _imageService.PhotoPath(PhotoType.MainPhoto, ImageDirectoryName.Users, "");
+
+                            await _imageService.CreateMainImageAsync(mainPhotoPath, Image);
+                            _imageService.CreateThumbnailImage(mainPhotoPath, thumbnailPhotoPath);
                         }
+                        else
+                        {
+                            TempData["alert"] = _alertService.ShowAlert(AlertType.sweetAlert, AlertActionType.error, "پیغام شکست عملیات", "عکس مورد قبول سیستم واقع نشد");
+                            ViewBag.UserId = userId;
+                            return View(viewModel);
+                        }
+                    }
+                    user = _mapper.Map<User>(viewModel);
+                    user.Id = userId;
 
-                        user.Image = _imageService.GenerateImageNameWithFormat(Image);
-
-                        string mainPhotoPath = _imageService.PhotoPath(PhotoType.MainPhoto, ImageDirectoryName.Users, user.Image);
-                        string thumbnailPhotoPath = _imageService.PhotoPath(PhotoType.MainPhoto, ImageDirectoryName.Users, "");
-
-                        await _imageService.CreateMainImageAsync(mainPhotoPath, Image);
-                        _imageService.CreateThumbnailImage(mainPhotoPath, thumbnailPhotoPath);
+                    IdentityResult result = await _userManager.UpdateAsync(user);
+                    if (result.Succeeded)
+                    {
+                        TempData["alert"] = _alertService.ShowAlert(AlertType.sweetAlert, AlertActionType.success, "پیغام موفقیت آمیز", "عملیات ویرایش با موفقیت انجام شد");
+                        return RedirectToAction(nameof(Index));
                     }
                     else
                     {
-                        TempData["alert"] = _alertService.ShowAlert(AlertType.sweetAlert, AlertActionType.error, "پیغام شکست عملیات", "عکس مورد قبول سیستم واقع نشد");
-                        ViewBag.UserId = userId;
+                        TempData["alert"] = _alertService.ShowAlert(AlertType.sweetAlert, AlertActionType.error, "پیغام شکست عملیات", "مشکلی در ارسال اطلاعات به پایگاه داده به وجود آمد");
                         return View(viewModel);
                     }
                 }
-                user = _mapper.Map<User>(viewModel);
-
-                IdentityResult result = await _userManager.UpdateAsync(user);
-                if (result.Succeeded)
-                {
-                    TempData["alert"] = _alertService.ShowAlert(AlertType.sweetAlert, AlertActionType.success, "پیغام موفقیت آمیز", "عملیات ویرایش با موفقیت انجام شد");
-                    return RedirectToAction(nameof(Index));
-                }
-                else
-                {
-                    TempData["alert"] = _alertService.ShowAlert(AlertType.sweetAlert, AlertActionType.error, "پیغام شکست عملیات", "مشکلی در ارسال اطلاعات به پایگاه داده به وجود آمد");
-                    return View(viewModel);
-                }
+                TempData["alert"] = _alertService.ShowAlert(AlertType.sweetAlert, AlertActionType.error, "پیغام شکست عملیات", "کاربری یافت نشد");
+                return View(viewModel);
             }
             ViewBag.UserId = userId;
             return View(viewModel);
-
         }
+        #endregion
+
+        #region AddUserToRole
+
+        public async Task<IActionResult> AddUserToRoles(string id)
+        {
+            // id means userId
+            if (string.IsNullOrEmpty(id))
+            {
+                return NotFound();
+            }
+
+            User user = await _userManager.FindByIdAsync(id);
+
+            if (user is null)
+            {
+                return NotFound();
+            }
+            ViewData["userId"] = user.Id;
+            ViewData["uesrRoles"] = await _userManager.GetRolesAsync(user);
+            List<Role> roles = await _roleManager.Roles.ToListAsync();
+            return PartialView(roles);
+        }
+
+
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> AddUserToRoles(string userId, List<string> roleName)
+        {
+            if (ModelState.IsValid)
+            {
+                User user = await _userManager.FindByIdAsync(userId);
+
+                if (user is not null)
+                {
+                    List<string> userRoles = (List<string>)await _userManager.GetRolesAsync(user);
+                    //  var res = userRoles.Where(e => roleName.Any(f => f != e.ToUpper()));
+                    var s = userRoles.Find(e=>e.StartsWith("U"));
+
+                    //   await _userManager.RemoveFromRolesAsync(user, userRoles.Where(e => roleName.Any(f => f == e.ToUpper())));
+                    //  await _userManager.AddToRolesAsync(user, roleName.Where(e => userRoles.Any(f => f == e)));
+
+                    foreach (var role in roleName)
+                    {
+                    }
+
+                }
+            }
+            return RedirectToAction(nameof(Index));
+        }
+
         #endregion
     }
 }

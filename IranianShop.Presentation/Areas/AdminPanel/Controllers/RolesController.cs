@@ -12,7 +12,7 @@ using System.Threading.Tasks;
 namespace IranianShop.Presentation.Areas.AdminPanel.Controllers
 {
     [Area("AdminPanel")]
-    [Authorize(Policy = "OwnerRoleAndAdminRole")]
+    //[Authorize(Policy = "OwnerRoleAndAdminRole")]
 
     public class RolesController : Controller
     {

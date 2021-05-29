@@ -6,7 +6,9 @@
         <div class="row">
             <div class="col-6 header-content">
                 <div class="logo-site">
-                    <img src="~/Site/img/logo.png" alt="لوگوی فروشگاه ایرانیان" />
+                    <a asp-action="Index" asp-controller="Home">
+                        <img src="~/Site/img/logo.png" alt="لوگوی فروشگاه ایرانیان" />
+                    </a>
                 </div>
             </div>
 
@@ -21,7 +23,7 @@
                         @if (signInManager.IsSignedIn(User))
                         {
                             <form asp-action="SignOut" asp-controller="Auth" method="post">
-                                <input type="submit" value="خروج از حساب کاربری" class="border-0 bg-white"/>
+                                <input type="submit" value="خروج از حساب کاربری" class="border-0 bg-white" />
                             </form>
                         }
                         else

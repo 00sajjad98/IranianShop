@@ -305,7 +305,7 @@ namespace IranianShop.Presentation.Controllers
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> SignOut()
         {
-            if (!_signInManager.IsSignedIn(User))
+            if (_signInManager.IsSignedIn(User))
             {
                 await _signInManager.SignOutAsync();
                 TempData["alert"] = _alertService.ShowAlert(AlertType.toastr, AlertActionType.success, "پیغام موفقیت آمیز", "شما با موفقیت از حساب کاربری خود خارج شدید");

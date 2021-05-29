@@ -38,7 +38,7 @@ namespace IranianShop.Domain.ViewModels.User
         public string PhoneNumber { get; set; }
 
 
-        [Display(Name = "شماره تلفن همراه وارد شده؟")]
+        [Display(Name = "شماره تلفن همراه تایید شده؟")]
         public bool PhoneNumberConfirmed { get; set; }
 
 

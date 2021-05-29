@@ -113,8 +113,9 @@
                                         <td class="text-truncate">@item.DateCreated.ToShamsi()</td>
                                         <td class="text-truncate">
                                             <a asp-action="Edit" class="btn btn-warning" asp-route-userId="@item.Id"><i class="icon-note"></i></a>
-                                            <a asp-action="Details" class="btn btn-info"  asp-route-userId="@item.Id"><i class="icon-info"></i></a>
-                                            <a asp-action="Delete" class="btn btn-danger"  asp-route-userId="@item.Id"><i class="icon-trash"></i></a>
+                                            <a asp-action="Details" class="btn btn-info" asp-route-userId="@item.Id"><i class="icon-info"></i></a>
+                                            <a asp-action="Delete" class="btn btn-danger" asp-route-userId="@item.Id"><i class="icon-trash"></i></a>
+                                            <a onclick="ShowModal('نقش های کاربر','Users','AddUserToRoles','@item.Id')" class="btn btn-secondary"><i class="icon-star"></i></a>
                                         </td>
 
                                     </tr>
@@ -127,3 +128,7 @@
         </div>
     </div>
 </section>
+
+@section Scripts{
+                <partial name="_Modal" />
+            }
