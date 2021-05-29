@@ -1,4 +1,5 @@
 ﻿using IranianShop.Domain.Common;
+using Microsoft.AspNetCore.Mvc;
 using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
@@ -19,6 +20,7 @@ namespace IranianShop.Domain.Entities
         [Display(Name = "نام کد تخفیف")]
         [Required(ErrorMessage = "{0} نمی تواند خالی باشد")]
         [MaxLength(200, ErrorMessage = "شما بیش از حد مجاز کاراکتر وارد کرده اید")]
+        [Remote("VerifyDiscountCodeName", "DiscountCodes", "AdminPanel")]
         public string DiscountCodeName { get; set; }
 
 

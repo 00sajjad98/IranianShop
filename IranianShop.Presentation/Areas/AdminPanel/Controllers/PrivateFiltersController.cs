@@ -49,6 +49,12 @@ namespace IranianShop.Presentation.Areas.AdminPanel.Controllers
         {
             if (ModelState.IsValid)
             {
+                if(await _filterRepository.EntityExistsAsync(e => e.Title.ToLower() == privateFilter.Title.Trim().ToLower() && e.Hidden == false && e.GroupId == privateFilter.GroupId))
+                {
+                    TempData["alert"] = _alertService.ShowAlert(AlertType.sweetAlert, AlertActionType.error, "پیغام شکست عملیات", "این عنوان برای همین گروه موجود است");
+                    return RedirectToAction(nameof(Index));
+                }
+
                 await _filterRepository.InsertEntityAsync(privateFilter);
                 await _filterRepository.SaveChangeAsync();
                 TempData["alert"] = _alertService.ShowAlert(AlertType.sweetAlert, AlertActionType.success, "پیغام موفقیت آمیز", "عملیات افزودن با موفقیت انجام شد");
@@ -152,6 +158,7 @@ namespace IranianShop.Presentation.Areas.AdminPanel.Controllers
         {
             return await _filterRepository.EntityExistsAsync(i => i.Id == id && i.Hidden == false);
         }
+
         #endregion
     }
 }

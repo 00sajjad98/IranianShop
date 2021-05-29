@@ -91,12 +91,20 @@ namespace IranianShop.Presentation.Areas.AdminPanel.Controllers
                         _imageService.CreateThumbnailImage(mainPhotoPath, thumbnailPhotoPath);
 
                         product.ShortLink = ShortLink();
+                        product.ProductName = product.ProductName.Trim();
                         await _productRepository.InsertEntityAsync(product);
                         await _productRepository.SaveChangeAsync();
 
 
                         TempData["alert"] = _alertService.ShowAlert(AlertType.sweetAlert, AlertActionType.success, "پیغام موفقیت آمیز", "عملیات افزودن با موفقیت انجام شد");
                         return RedirectToAction(nameof(Index));
+                    }
+                    else
+                    {
+                        TempData["alert"] = _alertService.ShowAlert(AlertType.sweetAlert, AlertActionType.error, "پیغام شکست عملیات", "عکس توسط سیستم پذیرفته نشد");
+                        ViewData["BrandId"] = new SelectList(await _brandRepository.GetEntitiesByConditionAsync(e => e.Hidden == false), "Id", "BrandName", product.BrandId);
+                        ViewData["SubgroupId"] = new SelectList(await _subgroupRepository.GetEntitiesByConditionAsync(e => e.Hidden == false), "Id", "SubgroupName", product.SubgroupId);
+                        return View(product);
                     }
                 }
                 TempData["alert"] = _alertService.ShowAlert(AlertType.sweetAlert, AlertActionType.error, "پیغام شکست عملیات", "عکس نمی تواند خالی باشد");
@@ -228,6 +236,19 @@ namespace IranianShop.Presentation.Areas.AdminPanel.Controllers
         public async Task<bool> ProductExistsAsync(string id)
         {
             return await _productRepository.EntityExistsAsync(i => i.Id == id && i.Hidden == false);
+        }
+
+        public async Task<IActionResult> VerifyProductName(string productName)
+        {
+            if (!string.IsNullOrEmpty(productName))
+            {
+                if(await _productRepository.EntityExistsAsync(e => e.ProductName.ToLower() == productName.Trim().ToLower()&&e.Hidden==false))
+                {
+                    return Json("این محصول قبلا در سیستم ثبت شده است");
+                }
+                return Json(true);
+            }
+            return Json(false);
         }
 
         #endregion

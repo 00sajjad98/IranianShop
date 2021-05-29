@@ -193,6 +193,20 @@ namespace IranianShop.Presentation.Areas.AdminPanel.Controllers
         {
             return await _categoryRepository.EntityExistsAsync(i => i.Id == id && i.Hidden == false);
         }
+
+        public async Task<IActionResult> VerifyCategoryName(string categoryName)
+        {
+            if (!string.IsNullOrEmpty(categoryName))
+            {
+                if (await _categoryRepository.EntityExistsAsync(e => e.CategoryName.ToLower() == categoryName.Trim().ToLower() && e.Hidden == false))
+                {
+                    return Json("این نام دسته بندی قبلا مورد استفاده قرار گرفته است");
+                }
+                return Json(true);
+            }
+            return Json(false);
+        }
+
         #endregion
     }
 }

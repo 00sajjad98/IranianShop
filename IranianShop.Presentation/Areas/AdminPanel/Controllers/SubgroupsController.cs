@@ -150,6 +150,19 @@ namespace IranianShop.Presentation.Areas.AdminPanel.Controllers
         {
             return await _subgroupRepository.EntityExistsAsync(e => e.Id == id && e.Hidden == false);
         }
+
+        public async Task<IActionResult> VerifySubgroupName(string subgroupName)
+        {
+            if (!string.IsNullOrEmpty(subgroupName))
+            {
+                if (await _subgroupRepository.EntityExistsAsync(e => e.SubgroupName.ToLower() == subgroupName.Trim().ToLower() && e.Hidden == false))
+                {
+                    return Json("این نام زیر گروه قبلا مورد استفاده قرار گرفته است");
+                }
+                return Json(true);
+            }
+            return Json(false);
+        }
         #endregion
     }
 }

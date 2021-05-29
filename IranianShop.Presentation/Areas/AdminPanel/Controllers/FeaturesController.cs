@@ -147,6 +147,19 @@ namespace IranianShop.Presentation.Areas.AdminPanel.Controllers
         {
             return await _featureRepository.EntityExistsAsync(i => i.Id == id && i.Hidden == false);
         }
+
+        public async Task<IActionResult> VerifyFeatureName(string featureName)
+        {
+            if (!string.IsNullOrEmpty(featureName))
+            {
+                if (await _featureRepository.EntityExistsAsync(e => e.FeatureTitle.ToLower() == featureName.Trim().ToLower() && e.Hidden == false))
+                {
+                    return Json("این عنوان ویژگی قبلا مورد استفاده قرار گرفته است");
+                }
+                return Json(true);
+            }
+            return Json(false);
+        }
         #endregion
     }
 }

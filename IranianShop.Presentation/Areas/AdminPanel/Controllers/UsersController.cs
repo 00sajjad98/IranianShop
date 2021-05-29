@@ -19,7 +19,7 @@ using System.Threading.Tasks;
 namespace IranianShop.Presentation.Areas.AdminPanel.Controllers
 {
     [Area("AdminPanel")]
-    //[Authorize(Policy = "OwnerRoleAndAdminRole")]
+    [Authorize(Policy = "OwnerRoleAndAdminRole")]
 
     public class UsersController : Controller
     {
@@ -237,6 +237,22 @@ namespace IranianShop.Presentation.Areas.AdminPanel.Controllers
             return RedirectToAction(nameof(Index));
         }
 
+        #endregion
+
+        #region UserExist
+
+        public async Task<IActionResult> VerifyUserName(string userName)
+        {
+            if (!string.IsNullOrEmpty(userName))
+            {
+                if (await _userManager.Users.SingleOrDefaultAsync(e => e.UserName.ToLower() == userName.Trim().ToLower() && e.Hidden == false) is not null)
+                {
+                    return Json("این نام کاربری قبلا مورد استفاده قرار گرفته است");
+                }
+                return Json(true);
+            }
+            return Json(false);
+        }
         #endregion
     }
 }

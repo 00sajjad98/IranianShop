@@ -12,7 +12,7 @@ using System.Threading.Tasks;
 namespace IranianShop.Presentation.Areas.AdminPanel.Controllers
 {
     [Area("AdminPanel")]
-    //[Authorize(Policy = "OwnerRoleAndAdminRole")]
+    [Authorize(Policy = "OwnerRoleAndAdminRole")]
 
     public class RolesController : Controller
     {
@@ -187,8 +187,18 @@ namespace IranianShop.Presentation.Areas.AdminPanel.Controllers
             }
         }
 
+        public async Task<IActionResult> VerifyRoleName(string roleName)
+        {
+            if (!string.IsNullOrEmpty(roleName))
+            {
+                if (await _roleManager.Roles.SingleOrDefaultAsync(e => e.Name.ToLower() == roleName.Trim().ToLower() && e.Hidden == false) is not null)
+                {
+                    return Json("این نقش کاربر قبلا مورد استفاده قرار گرفته است");
+                }
+                return Json(true);
+            }
+            return Json(false);
+        }
         #endregion
-
-
     }
 }

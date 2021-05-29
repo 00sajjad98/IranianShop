@@ -1,4 +1,5 @@
 ﻿using IranianShop.Domain.Common;
+using Microsoft.AspNetCore.Mvc;
 using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
@@ -17,6 +18,7 @@ namespace IranianShop.Domain.Entities
 
         [Display(Name = "عنوان ویژگی")]
         [Required(ErrorMessage = "{0} نمی تواند خالی باشد")]
+        [Remote("VerifyFeatureName", "Features", "AdminPanel")]
         public string FeatureTitle { get; set; }
 
         #endregion

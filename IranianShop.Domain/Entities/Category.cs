@@ -1,4 +1,5 @@
 ﻿using IranianShop.Domain.Common;
+using Microsoft.AspNetCore.Mvc;
 using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
@@ -18,7 +19,7 @@ namespace IranianShop.Domain.Entities
         [Display(Name = "نام دسته بندی")]
         [Required(ErrorMessage = "{0} نمی تواند خالی باشد")]
         [MaxLength(200, ErrorMessage = "شما بیش از حد مجاز کاراکتر وارد کرده اید")]
-
+        [Remote("VerifyCategoryName", "Categories", "AdminPanel")]
         public string CategoryName { get; set; }
 
 

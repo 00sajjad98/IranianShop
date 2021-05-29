@@ -225,6 +225,19 @@ namespace IranianShop.Presentation.Areas.AdminPanel.Controllers
         {
             return await _articleRepository.EntityExistsAsync(i => i.Id == id && i.Hidden == false);
         }
+
+        public async Task<IActionResult> VerifyArticleName(string articleName)
+        {
+            if (!string.IsNullOrEmpty(articleName))
+            {
+                if (await _articleRepository.EntityExistsAsync(e => e.ArticleName.ToLower() == articleName.Trim().ToLower() && e.Hidden == false))
+                {
+                    return Json("این نام مقاله قبلا مورد استفاده قرار گرفته است");
+                }
+                return Json(true);
+            }
+            return Json(false);
+        }
         #endregion
     }
 }

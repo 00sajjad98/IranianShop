@@ -1,4 +1,5 @@
 ﻿using Microsoft.AspNetCore.Identity;
+using Microsoft.AspNetCore.Mvc;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
@@ -63,6 +64,7 @@ namespace IranianShop.Domain.Entities
 
         [Display(Name = "نام کاربری")]
         [Required(ErrorMessage = "{0} نمی تواند خالی باشد")]
+        [Remote("VerifyUserName", "Users", "AdminPanel")]
         public override string UserName { get => base.UserName; set => base.UserName = value; }
 
 

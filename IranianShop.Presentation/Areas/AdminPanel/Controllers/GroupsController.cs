@@ -145,10 +145,22 @@ namespace IranianShop.Presentation.Areas.AdminPanel.Controllers
         #endregion
 
         #region GropuExists
-
         private async Task<bool> GroupExistsAsync(string id)
         {
             return await _groupRepository.EntityExistsAsync(i => i.Id == id && i.Hidden == false);
+        }
+
+        public async Task<IActionResult> VerifyGroupName(string groupName)
+        {
+            if (!string.IsNullOrEmpty(groupName))
+            {
+                if (await _groupRepository.EntityExistsAsync(e => e.GroupName.ToLower() == groupName.Trim().ToLower() && e.Hidden == false))
+                {
+                    return Json("این نام گروه قبلا مورد استفاده قرار گرفته است");
+                }
+                return Json(true);
+            }
+            return Json(false);
         }
         #endregion
     }
