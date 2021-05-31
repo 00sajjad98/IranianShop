@@ -21,7 +21,6 @@
   </ItemGroup>
 
   <ItemGroup>
-    <Folder Include="Components\Shared\" />
     <Folder Include="Models\" />
     <Folder Include="wwwroot\Site\SitePhotos\Brands\MainPhoto\" />
     <Folder Include="wwwroot\Site\SitePhotos\Brands\ThumbnailPhoto\" />

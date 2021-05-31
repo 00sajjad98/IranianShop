@@ -1,0 +1,25 @@
+﻿@model List<Category>
+
+
+    <ul>
+        <li>
+            <div class="search-box-menu">
+                <form action="#" method="get" name="SearchProduct">
+                    <input type="text" class="search-box-input" placeholder="محصول مورد نظر را جستجو کنید" />
+                    <a onclick="submitForm('SearchProduct')">
+                        <i class="fas fa-search"></i>
+                    </a>
+                </form>
+            </div>
+        </li>
+
+        @foreach (var item in Model)
+        {
+        <li>
+            <a href="#">
+                <span><img src="~/Site/SitePhotos/Categories/ThumbnailPhoto/@item.CategoryImage" width="25" height="25" alt="@item.AltImage"/></span>
+                <span>@item.CategoryName</span>
+            </a>
+        </li>
+        }
+    </ul>
