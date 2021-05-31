@@ -1,0 +1,15 @@
+﻿@model List<NewProduct> 
+
+<section class="NewProductsBaner">
+    <div class="container">
+        <div class="row">
+            @foreach (var item in Model)
+            {
+            <div class="col-12 col-md-6">
+                <a href="#"><img  src="~/Site/SitePhotos/NewProducts/MainPhoto/@item.Image" alt="@item.AltImage" class="banerProduct"/></a>
+            </div>
+            }
+
+        </div>
+    </div>
+</section>

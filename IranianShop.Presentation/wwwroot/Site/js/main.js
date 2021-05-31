@@ -218,38 +218,3 @@ $(function () {
 });
 //#endregion CKEditor
 
-//#region ProductSwiper(Index page)
-
-$(document).ready(function () {
-    var allSwiper = $(".swiper-container");
-
-    for (let index = 1; index < allSwiper.length; index++) {
-        var className = $(".swiper-container")[index].classList[1];
-        var swiper = new Swiper("." + className, {
-            autoplay: {
-                delay: 5000,
-                disableOnInteraction: false,
-            },
-            breakpoints: {
-                300: {
-                    slidesPerView: 1,
-                    spaceBetween: 20,
-                },
-                992: {
-                    slidesPerView: 2,
-                    spaceBetween: 20,
-                },
-                1400: {
-                    slidesPerView: 3,
-                    spaceBetween: 20,
-                },
-            },
-            navigation: {
-                nextEl: "#next-" + className,
-                prevEl: "#prev-" + className,
-            },
-        });
-    }
-});
-
-//#endregion
