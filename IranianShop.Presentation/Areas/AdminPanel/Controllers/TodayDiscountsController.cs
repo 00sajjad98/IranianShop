@@ -8,6 +8,8 @@ using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.EntityFrameworkCore;
 using System;
+using System.Collections.Generic;
+using System.Linq;
 using System.Threading.Tasks;
 
 namespace IranianShop.Presentation.Areas.AdminPanel.Controllers
@@ -44,7 +46,9 @@ namespace IranianShop.Presentation.Areas.AdminPanel.Controllers
 
         public async Task<IActionResult> Create()
         {
-            ViewData["ProductId"] = new SelectList(await _productRepository.GetEntitiesByConditionAsync(e => e.Hidden == false), "Id", "ProductName");
+            List<Product> products = _productRepository.GetEntitiesByCondition(f => f.Hidden == false);
+            List<TodayDiscount> todayDiscounts = _todayDiscountRepository.GetEntitiesByCondition(e => e.Hidden == false, null, f => f.Product);
+            ViewData["ProductId"] = new SelectList( "Id", "ProductName");
             return PartialView();
         }
 

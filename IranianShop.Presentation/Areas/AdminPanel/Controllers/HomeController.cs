@@ -4,7 +4,7 @@ using Microsoft.AspNetCore.Mvc;
 namespace IranianShop.Presentation.Areas.AdminPanel.Controllers
 {
     [Area("AdminPanel")]
-    [Authorize(Roles = "Owner")]
+    //[Authorize(Roles = "Owner")]
 
     public class HomeController : Controller
     {

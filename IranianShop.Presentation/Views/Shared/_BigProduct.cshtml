@@ -1,0 +1,17 @@
+﻿@model Product
+<div class="product-big">
+    <a href="#" class="more-options">
+        <i class="fas fa-ellipsis-v"></i>
+    </a>
+
+    <a href="#" title="@Model.ProductName">
+        <img src="~/Site/SitePhotos/Products/MainPhoto/@Model.Image" class="w-50" alt="@Model.AltImage" />
+        <h3>@Model.ProductName</h3>
+        <div class="product-rating" data-rating="@Model.StarRate"></div>
+
+        <div class="price">
+            <span>@Model.Price.ToString("#,0")</span>
+            <span>تومان</span>
+        </div>
+    </a>
+</div>

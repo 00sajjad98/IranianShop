@@ -1,0 +1,64 @@
+﻿@model List<Product>
+@{
+    int countSwiperSlide = Model.Count() / 2;
+    int counter = 0;
+}
+
+<section class="LastProducts">
+    <div class="container">
+        <div class="row">
+            <div class="col-12">
+                <div class="header-products">
+                    <div class="title-produts">
+                        <p>
+                            <span>محصولات</span>
+                            <span class="text-danger">جدید</span>
+                        </p>
+                    </div>
+
+                    <div class="product-buttons">
+                        <a id="prev-Last-Product">
+                            <i class="fas fa-angle-right"></i>
+                        </a>
+
+                        <a id="next-Last-Product">
+                            <i class="fas fa-angle-left"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+
+            <div class="col-12 col-md-5 col-lg-4 col-xl-3">
+                <partial name="_BigProduct" model="@Model[counter]" />
+                @{
+                    counter += 1;
+                }
+            </div>
+
+
+            <div class="col-12 col-md-7 col-lg-8 col-xl-9">
+                <div class="swiper-container Last-Product">
+                    <div class="swiper-wrapper">
+                        @for (int j = 0; j < countSwiperSlide; j++)
+                        {
+                            <div class="swiper-slide">
+                                @for (int i = 0; i < 2; i++)
+                                {
+                                    <partial name="_SmallProduct" model="@Model[counter]" />
+
+                                    @if (counter + 1 == Model.Count())
+                                    {
+                                        break;
+                                    }
+                                    counter += 1;
+                                }
+                            </div>
+                        }
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>

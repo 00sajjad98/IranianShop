@@ -1,0 +1,26 @@
+﻿@model Product
+
+<div class="product-sm">
+    <a class="custom-tooltip more-options">
+        <i class="fas fa-ellipsis-v"></i>
+        <div class="custom-tooltip-content">
+            hello
+        </div>
+    </a>
+
+    <a href="#" title="@Model.ProductName">
+        <div class="product-sm-image">
+            <img src="~/Site/SitePhotos/Products/MainPhoto/@Model.Image" alt="@Model.AltImage" />
+        </div>
+        <div class="product-sm-info">
+            <p>@Model.ProductName</p>
+            <div class="product-rating" data-rating="@Model.StarRate"></div>
+            <div class="price">
+                <span>@Model.Price.ToString("#,0")</span>
+                <span>تومان</span>
+            </div>
+
+        </div>
+    </a>
+</div>
+

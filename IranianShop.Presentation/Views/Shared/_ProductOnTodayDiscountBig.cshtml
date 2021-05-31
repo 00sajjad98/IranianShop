@@ -1,0 +1,28 @@
+﻿@model TodayDiscount
+
+<div class="product-big">
+    <a href="#" class="more-options">
+        <i class="fas fa-ellipsis-v"></i>
+    </a>
+
+    <a href="#" title="@Model.Product.ProductName">
+        <img src="~/Site/SitePhotos/Products/MainPhoto/@Model.Product.Image" class="w-50" alt="@Model.Product.AltImage" />
+        <h3>@Model.Product.ProductName</h3>
+        <div class="product-rating" data-rating="@Model.Product.StarRate"></div>
+
+        <div class="price">
+            <span>@Model.PriceAfterDiscount.ToString("#,0")</span>
+            <span>تومان</span>
+        </div>
+
+        <div class="discount">
+            <div class="discount-amount text-primary">
+                <span><i class="fas fa-tags"></i></span>
+                <span>@Model.DiscountAmount %</span>
+            </div>
+            <div class="price-before-discount text-danger">
+                <del>@Model.Product.Price.ToString("#,0") تومان</del>
+            </div>
+        </div>
+    </a>
+</div>

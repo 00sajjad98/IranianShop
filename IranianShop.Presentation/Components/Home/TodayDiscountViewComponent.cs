@@ -3,6 +3,7 @@ using IranianShop.Infrastructure.Infrastructure.Interface;
 using Microsoft.AspNetCore.Mvc;
 using System.Collections.Generic;
 using System.Linq;
+using System.Threading.Tasks;
 
 namespace IranianShop.Presentation.Components.Home
 {
@@ -14,12 +15,9 @@ namespace IranianShop.Presentation.Components.Home
             _todayDiscountRepository = todayDiscountRepository;
         }
 
-
-
-        public IViewComponentResult Invoke()
+        public async Task<IViewComponentResult> InvokeAsync()
         {
-            IEnumerable<TodayDiscount> entities = _todayDiscountRepository.GetEntitiesByCondition(e => e.Hidden == false && e.IsActive == true, or => or.OrderByDescending(e => e.DateCreated), f => f.Product);
-            return View("", entities.Take(13).ToList());
+            return View("/Views/ViewComponents/Home/TodayDiscountViewComponent.cshtml", await _todayDiscountRepository.GetEntitiesByFilterAsync(e => e.Hidden == false && e.IsActive == true, or => or.OrderByDescending(e => e.DateCreated), includes: i => i.Product));
         }
     }
 }
