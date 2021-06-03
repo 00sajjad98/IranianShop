@@ -1,0 +1,28 @@
+﻿@model List<Category>
+@{
+    List<Group> groups = (ViewData["groups"] is not null) ? ViewData["groups"] as List<Group> : new List<Group>();
+    int categoryCount = 0;
+}
+
+
+<form asp-action="JustForTest" method="get">
+    @foreach (var item in Model)
+    {
+        categoryCount += 1;
+        <div class="filter-box">
+            <div class="filter-box-title">
+                <a onclick="ShowFilterBoxContent('.category' +@categoryCount)">
+                    <span>@item.CategoryName</span>
+                    <span> <i class="fas fa-angle-down category@(categoryCount)"></i></span>
+                </a>
+            </div>
+
+
+            <div class="filter-box-content  category@(categoryCount)">
+                <div class="filter-box">
+                    <partial name="_FilterByGroup" model="groups.Where(g=>g.CategoryId==item.Id).ToList()" />
+                </div>
+            </div>
+        </div>
+    }
+</form>

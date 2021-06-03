@@ -1,0 +1,25 @@
+﻿@model List<Group>
+
+@{
+    List<Subgroup> subgroups = (ViewData["subgroups"] is not null) ? ViewData["subgroups"] as List<Subgroup> : new List<Subgroup>();
+    Random rmd = new Random();
+}
+
+
+@foreach (var item in Model)
+{
+    int counter = rmd.Next(0, 100000);
+    <div class="filter-box-title">
+        <a onclick="ShowFilterBoxContent('.groupBox@(counter)' )">
+            <span>@item.GroupName</span>
+            <span>
+                <i class="fas fa-angle-down groupBox@(counter)"></i>
+            </span>
+        </a>
+    </div>
+
+    <div class="filter-box-content groupBox@(counter)">
+        <partial name="_FilterBySubgroup" model="subgroups.Where(s=>s.GroupId==item.Id).ToList()" />
+    </div>
+}
+

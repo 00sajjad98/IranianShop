@@ -1,0 +1,19 @@
+﻿@model Article
+
+    <div class="col-12 col-sm-6 col-md-4 col-lg-3">
+            <div class="article-content">
+                <img src="~/Site/SitePhotos/Articles/MainPhoto/@Model.Image" class="article-img" alt="@Model.AltImage">
+                <p class="article-title">@Model.ArticleName</p>
+                <div class="article-info">
+                    <p>
+                        <span><i class="fas fa-eye"></i>  </span>
+                        <span>@Model.CountVisit</span>
+                    </p>
+                    <p>
+                        <span><i class="fas fa-user"></i></span>
+                        <span>@Model.User.UserName</span>
+                    </p>
+                </div>
+                <a href="#" class="btn btn-primary btn-sm w-100">مطالعه می کنم</a>
+            </div>
+    </div>

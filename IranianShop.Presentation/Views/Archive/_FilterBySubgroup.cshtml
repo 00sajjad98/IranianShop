@@ -1,0 +1,10 @@
+﻿@model List<Subgroup>
+
+    @foreach (var item in Model)
+    {
+        <div class="filter-box-content-inputs">
+            <label for="@item.Id">@item.SubgroupName</label>
+            <input type="checkbox" id="@item.Id" value="@item.Id" name="subgroups" class="custom-checkbox" />
+        </div>
+    }
+
