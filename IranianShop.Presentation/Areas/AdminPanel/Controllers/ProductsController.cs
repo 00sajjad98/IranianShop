@@ -242,7 +242,7 @@ namespace IranianShop.Presentation.Areas.AdminPanel.Controllers
         {
             if (!string.IsNullOrEmpty(productName))
             {
-                if(await _productRepository.EntityExistsAsync(e => e.ProductName.ToLower() == productName.Trim().ToLower()&&e.Hidden==false))
+                if (await _productRepository.EntityExistsAsync(e => e.ProductName.ToLower() == productName.Trim().ToLower() && e.Hidden == false))
                 {
                     return Json("این محصول قبلا در سیستم ثبت شده است");
                 }

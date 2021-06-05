@@ -64,7 +64,7 @@ namespace IranianShop.Presentation.Areas.AdminPanel.Controllers
                     }
                 }
 
-               if(await _productFeatureRepository.EntityExistsAsync(e => e.ProductId == productFeature.ProductId && e.FeatureId == productFeature.FeatureId && e.Hidden == false))
+                if (await _productFeatureRepository.EntityExistsAsync(e => e.ProductId == productFeature.ProductId && e.FeatureId == productFeature.FeatureId && e.Hidden == false))
                 {
                     TempData["alert"] = _alertService.ShowAlert(AlertType.sweetAlert, AlertActionType.error, "پیغام شکست عملیات", "این ویژگی قبلا برای این محصول ثبت شده است");
                     return RedirectToAction(nameof(Index));

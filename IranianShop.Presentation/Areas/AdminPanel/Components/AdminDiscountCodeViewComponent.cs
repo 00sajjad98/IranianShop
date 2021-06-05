@@ -1,14 +1,11 @@
 ﻿using IranianShop.Domain.Entities;
 using IranianShop.Infrastructure.Infrastructure.Interface;
 using Microsoft.AspNetCore.Mvc;
-using System;
-using System.Collections.Generic;
-using System.Linq;
 using System.Threading.Tasks;
 
 namespace IranianShop.Presentation.Areas.AdminPanel.Components
 {
-    public class AdminDiscountCodeViewComponent:ViewComponent
+    public class AdminDiscountCodeViewComponent : ViewComponent
     {
         private readonly IRepository<DiscountCode> _discountCodeRepository;
         public AdminDiscountCodeViewComponent(IRepository<DiscountCode> discountCodeRepository)

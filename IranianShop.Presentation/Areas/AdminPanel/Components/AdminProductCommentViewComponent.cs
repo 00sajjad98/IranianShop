@@ -1,9 +1,6 @@
 ﻿using IranianShop.Domain.Entities;
 using IranianShop.Infrastructure.Infrastructure.Interface;
 using Microsoft.AspNetCore.Mvc;
-using System;
-using System.Collections.Generic;
-using System.Linq;
 using System.Threading.Tasks;
 
 namespace IranianShop.Presentation.Areas.AdminPanel.Components
@@ -18,7 +15,7 @@ namespace IranianShop.Presentation.Areas.AdminPanel.Components
 
         public async Task<IViewComponentResult> InvokeAsync()
         {
-            return View("/Areas/AdminPanel/Views/ViewComponents/AdminProductCommentViewComponent.cshtml", await _productCommentRepository.CountEntityAsync(e=>e.Hidden==false));
+            return View("/Areas/AdminPanel/Views/ViewComponents/AdminProductCommentViewComponent.cshtml", await _productCommentRepository.CountEntityAsync(e => e.Hidden == false));
         }
     }
 }

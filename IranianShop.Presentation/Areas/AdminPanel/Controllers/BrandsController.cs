@@ -186,12 +186,12 @@ namespace IranianShop.Presentation.Areas.AdminPanel.Controllers
         {
             return await _brandRepository.EntityExistsAsync(i => i.Id == id && i.Hidden == false);
         }
-     
+
         public async Task<IActionResult> VerifyBrandName(string brandName)
         {
             if (!string.IsNullOrEmpty(brandName))
             {
-                if(await _brandRepository.EntityExistsAsync(e => e.BrandName.ToLower() == brandName.Trim().ToLower() && e.Hidden == false))
+                if (await _brandRepository.EntityExistsAsync(e => e.BrandName.ToLower() == brandName.Trim().ToLower() && e.Hidden == false))
                 {
                     return Json("این نام برند قبلا مورد استفاده قرار گرفته است");
                 }

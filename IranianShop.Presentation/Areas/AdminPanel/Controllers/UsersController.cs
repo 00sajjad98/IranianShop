@@ -223,7 +223,7 @@ namespace IranianShop.Presentation.Areas.AdminPanel.Controllers
                 {
                     List<string> userRoles = (List<string>)await _userManager.GetRolesAsync(user);
                     //  var res = userRoles.Where(e => roleName.Any(f => f != e.ToUpper()));
-                    var s = userRoles.Find(e=>e.StartsWith("U"));
+                    var s = userRoles.Find(e => e.StartsWith("U"));
 
                     //   await _userManager.RemoveFromRolesAsync(user, userRoles.Where(e => roleName.Any(f => f == e.ToUpper())));
                     //  await _userManager.AddToRolesAsync(user, roleName.Where(e => userRoles.Any(f => f == e)));

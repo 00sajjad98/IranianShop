@@ -22,14 +22,14 @@ namespace IranianShop.Service.Serivces.DomainService.Implementation
         {
             List<LastProductSoldViewModel> models = new List<LastProductSoldViewModel>();
 
-            List<Order> orders = await _orderRepository.GetEntitiesByFilterAsync(e => e.Hidden == false && e.IsFinal == true, f => f.OrderByDescending(e => e.DateCreated),take, skip, i => i.User, i => i.DiscountCode);
+            List<Order> orders = await _orderRepository.GetEntitiesByFilterAsync(e => e.Hidden == false && e.IsFinal == true, f => f.OrderByDescending(e => e.DateCreated), take, skip, i => i.User, i => i.DiscountCode);
             if (orders is not null)
             {
                 List<string> productImges = new List<string>();
                 foreach (var order in orders)
                 {
                     List<OrderDetail> orderDetails = await _orderDetailRepository.GetEntitiesByConditionAsync(e => e.Hidden == false && e.OrderId == order.Id, null, e => e.Product);
-                   
+
                     foreach (var item in orderDetails)
                     {
                         productImges.Add(item.Product.Image);

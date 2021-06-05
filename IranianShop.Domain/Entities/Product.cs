@@ -23,7 +23,7 @@ namespace IranianShop.Domain.Entities
         [Display(Name = "نام محصول")]
         [Required(ErrorMessage = "{0} نمی تواند خالی باشد")]
         [MaxLength(300, ErrorMessage = "شما بیش از حد مجاز کاراکتر وارد کرده اید")]
-        [Remote("VerifyProductName","Products", "AdminPanel")]
+        [Remote("VerifyProductName", "Products", "AdminPanel")]
         public string ProductName { get; set; }
 
 

@@ -1,7 +1,7 @@
 ﻿using IranianShop.Domain.Entities;
 using IranianShop.Infrastructure.Infrastructure.Interface;
 using Microsoft.AspNetCore.Mvc;
-using Microsoft.EntityFrameworkCore;
+using Newtonsoft.Json;
 using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
@@ -16,7 +16,7 @@ namespace IranianShop.Presentation.Controllers
         private readonly IRepository<Subgroup> _subgroupRepository;
 
 
-        public ArchiveController(IRepository<Product> productRepository,IRepository<Category> categoryRepository,IRepository<Group> groupRepository,IRepository<Subgroup> subgroupRepository)
+        public ArchiveController(IRepository<Product> productRepository, IRepository<Category> categoryRepository, IRepository<Group> groupRepository, IRepository<Subgroup> subgroupRepository)
         {
             _productRepository = productRepository;
             _categoryRepository = categoryRepository;
@@ -29,10 +29,18 @@ namespace IranianShop.Presentation.Controllers
         [Route("Archive")]
         public async Task<IActionResult> Index()
         {
-            ViewData["categories"] =await _categoryRepository.GetEntitiesByConditionAsync(e => e.Hidden == false, null, null);
+            ViewData["categories"] = await _categoryRepository.GetEntitiesByConditionAsync(e => e.Hidden == false, null, null);
             ViewData["groups"] = await _groupRepository.GetEntitiesByConditionAsync(e => e.Hidden == false, null, f => f.Category);
             ViewData["subgroups"] = await _subgroupRepository.GetEntitiesByConditionAsync(e => e.Hidden == false, null, i => i.Group);
-            return View(model:await _productRepository.GetEntitiesByConditionAsync(e=>e.Hidden==false,or=>or.OrderByDescending(e=>e.DateCreated)));
+
+            return View(model: await _productRepository.GetEntitiesByConditionAsync(e => e.Hidden == false, or => or.OrderByDescending(e => e.DateCreated)));
+        }
+
+
+        public string AutoCompleteTextBox(string term)
+        {
+            IEnumerable<string> products = _productRepository.GetEntitiesByCondition(e => e.ProductName.StartsWith(term) && e.Hidden == false).Select(p => p.ProductName);
+            return JsonConvert.SerializeObject(products);
         }
     }
 }

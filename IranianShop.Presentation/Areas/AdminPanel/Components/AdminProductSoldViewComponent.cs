@@ -1,11 +1,7 @@
-﻿using IranianShop.Domain.Entities;
-using IranianShop.Domain.ViewModels.Factor;
-using IranianShop.Infrastructure.Infrastructure.Interface;
+﻿using IranianShop.Domain.ViewModels.Factor;
 using IranianShop.Service.Serivces.DomainService.Interface;
 using Microsoft.AspNetCore.Mvc;
-using System;
 using System.Collections.Generic;
-using System.Linq;
 using System.Threading.Tasks;
 
 namespace IranianShop.Presentation.Areas.AdminPanel.Components

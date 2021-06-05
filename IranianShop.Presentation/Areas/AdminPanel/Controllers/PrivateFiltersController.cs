@@ -49,7 +49,7 @@ namespace IranianShop.Presentation.Areas.AdminPanel.Controllers
         {
             if (ModelState.IsValid)
             {
-                if(await _filterRepository.EntityExistsAsync(e => e.Title.ToLower() == privateFilter.Title.Trim().ToLower() && e.Hidden == false && e.GroupId == privateFilter.GroupId))
+                if (await _filterRepository.EntityExistsAsync(e => e.Title.ToLower() == privateFilter.Title.Trim().ToLower() && e.Hidden == false && e.GroupId == privateFilter.GroupId))
                 {
                     TempData["alert"] = _alertService.ShowAlert(AlertType.sweetAlert, AlertActionType.error, "پیغام شکست عملیات", "این عنوان برای همین گروه موجود است");
                     return RedirectToAction(nameof(Index));
