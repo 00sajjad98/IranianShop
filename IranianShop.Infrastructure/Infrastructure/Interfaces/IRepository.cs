@@ -10,7 +10,7 @@ namespace IranianShop.Infrastructure.Infrastructure.Interface
     public interface IRepository<TEntity> : IDisposable, IAsyncDisposable where TEntity : BaseEntity
     {
         #region NormalMethods
-
+        IQueryable<TEntity> GetEntitiesQueryable();
         List<TEntity> GetEntities();
         List<TEntity> GetEntitiesByCondition(Expression<Func<TEntity, bool>> expression = null, Func<IQueryable<TEntity>, IOrderedQueryable<TEntity>> orderby = null, params Expression<Func<TEntity, object>>[] includes);
         List<TEntity> GetEntitiesByFilter(Expression<Func<TEntity, bool>> expression = null, Func<IQueryable<TEntity>, IOrderedQueryable<TEntity>> orderby = null, int take = 0, int skip = 0, params Expression<Func<TEntity, object>>[] includes);

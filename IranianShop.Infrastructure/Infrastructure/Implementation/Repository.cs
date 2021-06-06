@@ -21,6 +21,11 @@ namespace IranianShop.Infrastructure.Infrastructure.Implementation
         }
 
         #region NormalMethods
+        public IQueryable<TEntity> GetEntitiesQueryable()
+        {
+            return _dbset.AsQueryable<TEntity>();
+        }
+
 
         public List<TEntity> GetEntities()
         {
@@ -362,8 +367,7 @@ namespace IranianShop.Infrastructure.Infrastructure.Implementation
             await _dbContext.DisposeAsync();
         }
 
-
-
+       
 
 
         #endregion

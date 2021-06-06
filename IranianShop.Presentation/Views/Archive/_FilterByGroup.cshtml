@@ -1,7 +1,8 @@
 ﻿@model List<Group>
 
 @{
-    List<Subgroup> subgroups = (ViewData["subgroups"] is not null) ? ViewData["subgroups"] as List<Subgroup> : new List<Subgroup>();
+    List<Subgroup> subgroups = (ViewData["subgroupNames"] is not null) ? ViewData["subgroupNames"] as List<Subgroup> : new List<Subgroup>();
+    List<string> gropuId = (ViewBag.groups is not null) ? ViewBag.groups : new List<string>();
     Random rmd = new Random();
 }
 
@@ -19,6 +20,10 @@
     </div>
 
     <div class="filter-box-content groupBox@(counter)">
+        <div class="filter-box-content-inputs">
+            <label for="@item.Id">تمامی محصولات موجود در @item.GroupName</label>
+            <input type="checkbox" id="@item.Id" value="@item.Id" onchange="submitForm('ArchiveForm')" name="groups" class="custom-checkbox" @((gropuId.Any(g=>g==item.Id))?"checked":null) />
+        </div>
         <partial name="_FilterBySubgroup" model="subgroups.Where(s=>s.GroupId==item.Id).ToList()" />
     </div>
 }

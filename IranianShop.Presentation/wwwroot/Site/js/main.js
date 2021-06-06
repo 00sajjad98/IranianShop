@@ -54,7 +54,7 @@ function submitForm(FormName) {
 $(function () {
     $(".search-box-input").keyup(function (event) {
         if (event.keyCode === 13) {
-            alert(event);
+            $(".search-box-input").closest("form");
         }
     });
 });

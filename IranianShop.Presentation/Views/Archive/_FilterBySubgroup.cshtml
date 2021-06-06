@@ -1,10 +1,14 @@
 ﻿@model List<Subgroup>
 
-    @foreach (var item in Model)
-    {
-        <div class="filter-box-content-inputs">
-            <label for="@item.Id">@item.SubgroupName</label>
-            <input type="checkbox" id="@item.Id" value="@item.Id" name="subgroups" class="custom-checkbox" />
-        </div>
-    }
+@{
+    List<string> subgroupId = (ViewBag.subgroups is not null) ? ViewBag.subgroups : new List<string>();
+}
+
+@foreach (var item in Model)
+{
+    <div class="filter-box-content-inputs">
+        <label for="@item.Id">@item.SubgroupName</label>
+        <input type="checkbox" id="@item.Id" value="@item.Id" onchange="submitForm('ArchiveForm')" name="subgroups" class="custom-checkbox" @((subgroupId.Any(s=>s==item.Id))?"checked":null) />
+    </div>
+}
 

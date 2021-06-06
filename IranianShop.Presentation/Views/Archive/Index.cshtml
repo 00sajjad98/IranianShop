@@ -1,9 +1,7 @@
 ﻿@model List<Product>
 @{
     ViewData["Title"] = "محصولات فروشگاه";
-
     List<Category> categories = (ViewData["categories"] is not null) ? (List<Category>)ViewData["categories"] : new List<Category>();
-
 }
 
 @section beardcrumb{
@@ -31,16 +29,15 @@
     <div class="container">
         <div class="row">
             <div class="col-12 col-md-4 col-lg-3">
-                <form action="" method="get">
+                <form asp-action="Index" asp-controller="Archive" method="get" name="ArchiveForm">
+
                     <!-- #region SearchBox -->
                     <div class="filter-search-box">
-                        <input type="text" class="search-box-input" id="searchBoxInput"
-                               placeholder="محصول مورد نظر خود را جستجو کنید" />
-                        <a onclick="submitForm('filterProduct')">
-                            <i class="fas fa-search"></i>
-                        </a>
+                        <input type="text" class="search-box-input" id="searchBoxInput" value="@ViewBag.productName" name="productName" placeholder="محصول مورد نظر خود را جستجو کنید" />
+                        <a onclick="submitForm('ArchiveForm')">                            <i class="fas fa-search"></i>                        </a>
                     </div>
                     <!-- #endregion SearchBox -->
+
                     <!-- #region Filter-box -->
                     <div class="filter">
                         <!-- #region FilterByPrice -->
@@ -55,10 +52,10 @@
                             </div>
 
                             <div class="filter-box-content filter-product-price">
-                                <label for="min_price">قیمت از : </label>
-                                <input min="0" id="min_price" type="number" class="form-control" />
-                                <label for="max_price">قیمت تا :</label>
-                                <input min="0" id="max_price" type="number" class="form-control" />
+                                <label for="minprice">قیمت از : </label>
+                                <input id="minprice" type="text" name="minPrice" class="form-control" value="@((int)ViewBag.minPrice)" />
+                                <label for="maxprice">قیمت تا :</label>
+                                <input id="maxprice" type="text" name="maxPrice" class="form-control" value="@((int)ViewBag.maxPrice)" />
                                 <input type="submit" class="btn btn-sm btn-success w-100 my-1" value="اعمال" />
 
                             </div>
@@ -77,11 +74,11 @@
                             <div class="filter-box-content Published-date">
                                 <div class="my-2">
                                     <label for="StartDateFrom">شروع تاریخ از : </label>
-                                    <input type="text" id="StartDateFrom" class="form-control datepiker" />
+                                    <input type="text" id="StartDateFrom" value="@ViewBag.startDateFrom" name="startDateFrom" class="form-control datepiker" />
                                 </div>
                                 <div class="my-2">
                                     <label for="EndDate">پایان تاریخ :</label>
-                                    <input type="text" id="EndDate" class="form-control datepiker" />
+                                    <input type="text" id="EndDate" value="@ViewBag.endDate" name="EndDate" class="form-control datepiker" />
                                 </div>
                                 <input type="submit" class="btn btn-sm btn-success w-100 my-1" value="اعمال" />
                             </div>
@@ -91,6 +88,7 @@
                         <!-- #endregion FilterByCategories -->
                     </div>
                     <!-- #endregion Filter-box -->
+              
                 </form>
             </div>
             <div class="col-12 col-md-8 col-lg-9">
@@ -119,52 +117,5 @@
 
 
 @section Scripts{
-    <link href="~/Site/css/jquery-ui.min.css" rel="stylesheet" />
-        <script src="~/Site/js/jquery-ui.min.js"></script>
-        <style>
-            .ImageClass {
-                width: 50px;
-                height: 50px
-            }
-
-            #ui-id-1 {
-                top: 317px !important;
-                left: 1134.5px !important;
-                display: block;
-                border-radius: 3px !important;
-                box-shadow: rgba(0, 0, 0, 0.075) 0px 0.125rem 0.25rem !important;
-                width: 306px !important;
-                border:none!important;
-            }
-
-        </style>
-        <script>
-            $(function () {
-                function updateTextBox(event, ui) {
-                    $(this).val(ui.item.ProductName);
-                    return false;
-                }
-
-                $("#searchBoxInput").autocomplete({
-                    minLength: 1,
-                    focus: updateTextBox,
-                    select: updateTextBox,
-                    source: function (request, response) {
-                        $.ajax({
-                            url: "/Archive/AutoCompleteTextBox",
-                            method: 'post',
-                            data: { term: request.term },
-                            dataType: 'json',
-                            success: function (data) {
-                                response(data);
-                            }
-                        })
-                    }
-                }).autocomplete('instance')._renderItem = function (ul, item) {
-
-                    return $('<li>').append('<a style="display:block">'+' <img class="ImageClass" src=/Site/SitePhotos/Products/MainPhoto/' + item.Image + ' />' + item.ProductName +'</a>').appendTo(ul);
-                }
-            });
-        </script>
-
+    <partial name="_AutoCompleteTextBox" />
 }

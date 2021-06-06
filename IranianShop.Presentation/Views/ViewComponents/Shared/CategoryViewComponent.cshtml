@@ -4,8 +4,8 @@
     <ul>
         <li>
             <div class="search-box-menu">
-                <form action="#" method="get" name="SearchProduct">
-                    <input type="text" class="search-box-input" placeholder="محصول مورد نظر را جستجو کنید" />
+                <form asp-action="Index" asp-controller="Archive" method="get" name="SearchProduct">
+                    <input type="text" class="search-box-input"  name="productName"  placeholder="محصول مورد نظر را جستجو کنید" />
                     <a onclick="submitForm('SearchProduct')">
                         <i class="fas fa-search"></i>
                     </a>
@@ -17,7 +17,7 @@
         {
         <li>
             <a href="#">
-                <span><img src="~/Site/SitePhotos/Categories/ThumbnailPhoto/@item.CategoryImage" width="25" height="25" alt="@item.AltImage"/></span>
+                <span><img src="~/Site/SitePhotos/Categories/ThumbnailPhoto/@item.CategoryImage" class="categoryIcon" alt="@item.AltImage"/></span>
                 <span>@item.CategoryName</span>
             </a>
         </li>

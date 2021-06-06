@@ -1,0 +1,32 @@
+﻿<link href="~/Site/css/jquery-ui.min.css" rel="stylesheet" />
+<script src="~/Site/js/jquery-ui.min.js"></script>
+<script>
+    $(function () {
+
+        function updateTextBox(event, ui) {
+            $(this).val(ui.item.ProductName);
+            return false;
+        }
+
+        $("#searchBoxInput").autocomplete({
+            minLength: 1,
+            focus: updateTextBox,
+            select: updateTextBox,
+            source: function (request, response) {
+                $.ajax({
+                    url: "/Archive/AutoCompleteTextBox",
+                    method: 'post',
+                    data: { term: request.term },
+                    dataType: 'json',
+                    success: function (data) {
+                        response(data);
+                    }
+                })
+            }
+        }).autocomplete('instance')._renderItem = function (ul, item) {
+
+            return $('<li>').append('<a style="display:block">' + ' <img class="img-on-autocomplete" src=/Site/SitePhotos/Products/MainPhoto/' + item.Image + ' />' + item.ProductName + '</a>').appendTo(ul);
+        }
+    })
+
+</script>
