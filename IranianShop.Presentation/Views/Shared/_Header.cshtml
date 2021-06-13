@@ -22,9 +22,7 @@
                     <div class="login-or-register">
                         @if (signInManager.IsSignedIn(User))
                         {
-                            <form asp-action="SignOut" asp-controller="Auth" method="post">
-                                <input type="submit" value="خروج از حساب کاربری" class="border-0 bg-white" />
-                            </form>
+                            @await Component.InvokeAsync("UserLoggedIn",User)
                         }
                         else
                         {

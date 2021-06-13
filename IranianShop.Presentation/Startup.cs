@@ -97,11 +97,11 @@ namespace IranianShop.Presentation
             }
             else
             {
-                //app.UseHsts();
+                app.UseHsts();
             }
 
             app.UseStatusCodePagesWithReExecute("/NotFound");
-            //app.UseHttpsRedirection();
+            app.UseHttpsRedirection();
             app.UseStaticFiles();
             app.UseRouting();
             app.UseAuthentication();

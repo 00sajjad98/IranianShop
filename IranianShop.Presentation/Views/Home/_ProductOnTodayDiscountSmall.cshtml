@@ -10,7 +10,7 @@
         </div>
     </a>
 
-    <a href="#" title="@Model.Product.ProductName">
+    <a  asp-action="Index" asp-controller="Products" asp-route-id="@Model.ProductId" asp-route-productName="@Model.Product.ProductName.Replace(" ","-")" title="@Model.Product.ProductName">
         <div class="product-sm-image">
             <img src="~/Site/SitePhotos/Products/MainPhoto/@Model.Product.Image" alt="@Model.Product.AltImage" />
         </div>

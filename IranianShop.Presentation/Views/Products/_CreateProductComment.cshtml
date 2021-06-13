@@ -1,0 +1,55 @@
+﻿@model ProductComment
+
+<div class="send-comment">
+    <form asp-action="CreateProductComment" asp-controller="Products" method="post">
+
+        <input type="hidden" value="@Model.ProductId" asp-for="ProductId" />
+        <input type="hidden" asp-for="UserId" value="@User.FindFirst(ClaimTypes.NameIdentifier).Value" />
+        <input type="hidden" name="productName" value="@Model.Product.ProductName" />
+        <div class="row">
+
+            <div class="col-12 my-2">
+                <fieldset>
+                    <legend>نظر ارزشمند شما : </legend>
+                    <textarea id="editor" class="w-100" asp-for="Comment"></textarea>
+                </fieldset>
+            </div>
+
+            <div class="col-12 col-lg-4 my-2">
+                <fieldset class="d-flex align-items-center h-100">
+                    <legend>امتیاز : </legend>
+                    <input type="number" min="0" max="5" value="5" class="form-control" asp-for="Rate" />
+                </fieldset>
+            </div>
+
+            <div class="col-12 col-lg-4 h-100 my-2">
+                <fieldset class="d-flex flex-column ">
+                    <legend>توصیه شما : </legend>
+
+                    <label for="I-recommend-buying-this-product" class="text-success">
+                        <input type="radio" asp-for="UserRecommendation" class="form-check-input ms-2" value="خرید این محصول را توصیه می کنم" checked>
+                        خرید این محصول را توصیه می کنم
+                    </label>
+
+                    <label for="I-doubt-buying-this-product" class="text-info">
+                        <input type="radio" asp-for="UserRecommendation" class="form-check-input ms-2" value="در خرید این محصول شک دارم">
+                        در خرید این محصول شک دارم
+                    </label>
+
+                    <label for="I-do-not-recommend-buying-this-product" class="text-danger">
+                        <input type="radio" asp-for="UserRecommendation" class="form-check-input ms-2" value="خرید این محصول را توصیه نمی کنم">
+                        خرید این محصول را توصیه نمی کنم
+                    </label>
+                </fieldset>
+            </div>
+
+            <div class="col-lg-4 col-12 my-2">
+                <fieldset class="d-flex align-items-center h-100">
+                    <legend> ارسال نظر : </legend>
+                    <input type="submit" value="ثبت نظر" class="btn w-100 btn-sm btn-success">
+                </fieldset>
+            </div>
+
+        </div>
+    </form>
+</div>

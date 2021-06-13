@@ -1,0 +1,85 @@
+﻿@model List<ProductComment>
+
+
+@if (Model is not null && Model.Any())
+{
+
+    @foreach (var comment in Model)
+    {
+
+        <div class="comment-content">
+            <div>
+                <img src="~/Site/SitePhotos/Users/ThumbnailPhoto/@comment.User.Image" alt="userImage">
+                <p>@comment.User.UserName</p>
+                <p>@comment.DateCreated.ToShamsi()</p>
+            </div>
+            <div>
+                <h2 class="text-">@comment.UserRecommendation</h2>
+                <p class="user-name">@comment.User.UserName</p>
+                <p><span>@comment.Rate</span><span><i class="fas fa-star text-warning"></i></span></p>
+                <p>
+                    @Html.Raw(comment.Comment)
+                </p>
+            </div>
+            <div>
+                <a class="custom-tooltip">
+                    <i class="fas fa-ellipsis-v"></i>
+                    <div class="custom-tooltip-content">
+                        <p onclick="document.location.href='https://google.com'">
+                            <span><i class="fas fa-info-circle"></i></span>
+                            <span>گزارش</span>
+                        </p>
+                    </div>
+                </a>
+            </div>
+
+        </div>
+    }
+
+    @*<div class="comment-content">
+        <div>
+            <img src="./img/man-icon.png" alt="">
+            <p>سجاد بلوکی</p>
+            <p>1400/02/03</p>
+        </div>
+        <div>
+            <h2 class="text-success">خرید این محصول را توصیه می کنم</h2>
+            <p><span>4.5</span><span><i class="fas fa-star text-warning"></i></span></p>
+            <p>
+                <span><i class="fas fa-reply text-danger"></i></span><span>
+                    پاسخ داده شد به
+                    :
+                </span><span>سید علیرضا موسوی</span>
+            </p>
+            <p>
+                Lorem ipsum dolor sit amet consectetur adipisicing elit. Dolorem aperiam
+                fuga
+                totam, enim eligendi a? Sequi, debitis! Vero laboriosam nisi nostrum nihil
+                odit eius provident, voluptatibus magni corporis accusantium libero!
+            </p>
+        </div>
+        <div>
+            <a class="custom-tooltip">
+                <i class="fas fa-ellipsis-v"></i>
+                <div class="custom-tooltip-content">
+                    <p onclick="document.location.href='https://google.com'">
+                        <span><i class="fas fa-info-circle"></i></span>
+                        <span>گزارش</span>
+                    </p>
+                </div>
+            </a>
+        </div>
+
+    </div>*@
+}
+
+else
+{
+    <div class="alert alert-info my-2">
+        <h4>تاکنون هیچ نظری ثبت نشده است</h4>
+    </div>
+
+    <div class="alert alert-success my-2">
+        <h4>شما اولین نفر باشید!</h4>
+    </div>
+}

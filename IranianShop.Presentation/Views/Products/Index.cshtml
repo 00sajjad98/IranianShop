@@ -1,0 +1,197 @@
+﻿@model Product
+@{
+    ViewData["Title"] = $"{Model.ProductName}";
+    TodayDiscount todayDiscount = (ViewData["todayDiscount"] is not null) ? (TodayDiscount)ViewData["todayDiscount"] : null;
+    ProductComment comment = new ProductComment()
+    {
+        ProductId = Model.Id,
+        Product=Model
+    };
+}
+
+@section beardcrumb{
+    <!-- #region Custom Beardcrumb -->
+
+    <section class="custom-beardcrumb">
+        <div class="container">
+            <div class="row">
+                <div class="col-12">
+                    <a asp-action="Index" asp-controller="Home" class="custom-beardcrumb-content">صفحه اصلی</a>
+                    <a asp-action="Index" asp-controller="Archive" class="custom-beardcrumb-content">تمامی محصولات</a>
+                    <a asp-action="Index" asp-controller="Archive" asp-route-categories="@Model.Subgroup.Group.CategoryId" class="custom-beardcrumb-content">@Model.Subgroup.Group.Category.CategoryName</a>
+                    <a asp-action="Index" asp-controller="Archive" asp-route-groups="@Model.Subgroup.GroupId" class="custom-beardcrumb-content">@Model.Subgroup.Group.GroupName</a>
+                    <a asp-action="Index" asp-controller="Archive" asp-route-subgroups="@Model.SubgroupId" class="custom-beardcrumb-content">@Model.Subgroup.SubgroupName</a>
+                    <a aria-readonly="true">@Model.ProductName</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- #endregion Custom Beardcrumb -->
+}
+
+
+<!-- #region Single-product -->
+
+<section class="single-product">
+
+    <!-- #region Info-product -->
+    <div class="container">
+        <div class="row">
+            <div class="col-12 col-lg-6">
+                <div class="main-img">
+                    <img src="~/Site/SitePhotos/Products/MainPhoto/@Model.Image" alt="@Model.AltImage" srcset="" />
+                </div>
+
+                @await Component.InvokeAsync("ProductGallery", Model.Id)
+
+            </div>
+            <div class="col-12 col-lg-6">
+                <div class="product-info">
+
+                    <p class="product-name">@Model.ProductName</p>
+
+                    @if (todayDiscount is not null)
+                    {
+                        <p class="product-price">
+                            <span>قیمت :</span>
+                            <del class="text-danger">@Model.Price.ToString("#,0") تومان</del>
+                        </p>
+
+                        <p class="product-price-after-discount">
+                            <span>قیمت پس از تخفیف : </span>
+                            <span class="text-success">@todayDiscount.PriceAfterDiscount.ToString("#,0") تومان</span>
+                        </p>
+                    }
+                    else
+                    {
+                        <p class="productprice">
+                            <span>قیمت :</span>
+                            <span class="text-danger">@Model.Price.ToString("#,0") تومان</span>
+                        </p>
+                    }
+
+                    <p class="product-rate">
+                        <span>امتیاز : </span>
+                        <span>@Model.StarRate <i class="fas fa-star text-warning"></i></span>
+                    </p>
+
+                    <p class="garanti">
+                        <span>نام برند : </span>
+                        <span>@Model.Brand.BrandName</span>
+                    </p>
+
+
+                    @if (Model.Count <= 5)
+                    {
+                        <p class="product-warning">
+                            تنها 5 عدد از این محصول در انبار باقی مانده است
+                        </p>
+                    }
+
+
+                    <div class="addProductToBasket">
+                        <div>
+                            <button class="btn  btn-primary">افزودن به سبد خرید</button>
+                        </div>
+                        <div class="NumberOfProductsToAddToCart">
+                            <button onclick="Calculate('sum')">+</button>
+                            <input type="text" value="0" id="numberOfProducts" min="0" readonly>
+                            <button onclick="Calculate('minus')">-</button>
+                        </div>
+
+                    </div>
+
+                </div>
+            </div>
+        </div>
+        <div class="row">
+
+            <!-- #region Product Specifications && User comments && Share -->
+
+            <div class="col-12">
+
+                <ul class="nav nav-pills" id="pills-tab" role="tablist">
+
+                    <li class="nav-item " role="presentation">
+                        <button class="nav-link active" id="pills-product-specifications-tab" data-bs-toggle="pill"
+                                data-bs-target="#product-specifications" type="button" role="tab"
+                                aria-controls="pills-product-specifications" aria-selected="true">
+                            مشخصات کالا
+                        </button>
+                    </li>
+
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link " id="pills-user-comments-tab" data-bs-toggle="pill"
+                                data-bs-target="#user-comments" type="button" role="tab"
+                                aria-controls="pills-user-comments" aria-selected="false">
+                            نظرات کاربران
+                        </button>
+                    </li>
+
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link" id="pills-share-tab" data-bs-toggle="pill" data-bs-target="#share"
+                                type="button" role="tab" aria-controls="pills-share" aria-selected="false">
+                            به اشتراک
+                            گذاری
+                        </button>
+                    </li>
+
+                </ul>
+
+            </div>
+
+            <div class="col-12">
+
+                <div class="tab-content" id="pills-tabContent">
+
+                    <!-- #region specification -->
+                    <div class="tab-pane fade show active" id="product-specifications" role="tabpanel"
+                         aria-labelledby="pills-product-specifications-tab">
+
+                        @await Component.InvokeAsync("ProductFeature", Model.Id)
+
+
+                    </div>
+                    <!-- #endregion specification -->
+
+                    <!-- #region user-comments -->
+                    <div class="tab-pane fade " id="user-comments" role="tabpanel"
+                         aria-labelledby="pills-user-comments-tab">
+                        @if (User.Identity.IsAuthenticated)
+                        {
+                            <partial name="_CreateProductComment" model="comment" />
+                        }
+                        else
+                        {
+                            <div class="alert alert-primary">
+                                <h4>برای ثبت نظرتان اول وارد سایت شوید</h4>
+                            </div>
+                        }
+                        <div class="comments">
+                            <h3 class="title-comment">نظرات کاربران</h3>
+                            @await Component.InvokeAsync("ProductComment", Model.Id)
+                        </div>
+                    </div>
+                    <!-- #endregion user-comments -->
+
+                    <!-- #region share -->
+                    <div class="tab-pane fade" id="share" role="tabpanel" aria-labelledby="pills-share-tab">
+
+                        <partial name="_ShortLink" model="@Model.ShortLink" />
+
+                    </div>
+                    <!-- #endregion share -->
+
+                </div>
+
+            </div>
+            <!-- #endregion Product Specifications && User comments && Share -->
+
+        </div>
+    </div>
+    <!-- #endregion Info-product -->
+
+</section>
+
+<!-- #endregion Single-product -->

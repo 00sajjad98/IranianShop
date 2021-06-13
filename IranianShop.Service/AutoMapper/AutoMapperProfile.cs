@@ -14,6 +14,7 @@ namespace IranianShop.Service.AutoMapper
             CreateMap<ContactUsViewModel, ContactUs>();
             CreateMap<UserOnAdminViewModel, User>();
             CreateMap<User, UserOnAdminViewModel>();
+            CreateMap<User, UserLoggedInViewModel>();
 
         }
     }

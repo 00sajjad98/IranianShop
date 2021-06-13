@@ -1,4 +1,5 @@
 ﻿using IranianShop.Domain.Entities;
+using IranianShop.Domain.ViewModels.Product;
 using IranianShop.Infrastructure.Infrastructure.Interface;
 using IranianShop.Service.Enums.Alert;
 using IranianShop.Service.Serivces.ApplicationServices.Interfaces;
@@ -6,6 +7,8 @@ using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.EntityFrameworkCore;
+using System.Collections.Generic;
+using System.Linq;
 using System.Threading.Tasks;
 
 namespace IranianShop.Presentation.Areas.AdminPanel.Controllers
@@ -42,7 +45,7 @@ namespace IranianShop.Presentation.Areas.AdminPanel.Controllers
 
         public async Task<IActionResult> Create()
         {
-            ViewData["FeatureId"] = new SelectList(await _featureRepository.GetEntitiesByConditionAsync(e => e.Hidden == false), "Id", "FeatureTitle");
+            //ViewData["FeatureId"] = new SelectList(await _featureRepository.GetEntitiesByConditionAsync(e => e.Hidden == false), "Id", "FeatureTitle");
             ViewData["ProductId"] = new SelectList(await _productRepository.GetEntitiesByConditionAsync(e => e.Hidden == false), "Id", "ProductName");
             return PartialView();
         }
@@ -183,5 +186,35 @@ namespace IranianShop.Presentation.Areas.AdminPanel.Controllers
             return await _productFeatureRepository.EntityExistsAsync(i => i.Id == id && i.Hidden == false);
         }
         #endregion
+
+        public async Task<List<ProductFeatureOnAdminViewModel>> GetProductFeatures(string productId)
+        {
+            List<ProductFeatureOnAdminViewModel> models = new List<ProductFeatureOnAdminViewModel>();
+            Product product = await _productRepository.GetEntityByConditionAsync(e => e.Hidden == false && e.Id == productId, o => o.Subgroup);
+            List<FeatureGroup> featureGroups = await _featureGroupRepository.GetEntitiesByConditionAsync(f => f.Hidden == false);
+            List<Feature> Features = await _featureRepository.GetEntitiesByConditionAsync(e => e.Hidden == false);
+            List<Feature> publicFeatures = Features.Where(e => !featureGroups.Any(f => f.FeatureId == e.Id) || featureGroups.Any(e => e.GroupId == product.Subgroup.GroupId)).Select(e => e).ToList();
+
+            foreach (var item in publicFeatures)
+            {
+                models.Add(new ProductFeatureOnAdminViewModel
+                {
+                    FeatureId = item.Id,
+                    FeatureTitle = item.FeatureTitle
+                });
+            }
+
+            List<ProductFeature> productFeatures = await _productFeatureRepository.GetEntitiesByConditionAsync(f => f.Hidden == false && f.ProductId == productId, null, i => i.Product, i => i.Feature);
+            foreach (var item in productFeatures)
+            {
+                models.Add(new ProductFeatureOnAdminViewModel
+                {
+                    FeatureId = item.FeatureId,
+                    FeatureTitle = item.Feature.FeatureTitle
+                });
+            }
+
+            return models.Distinct().ToList();
+        }
     }
 }

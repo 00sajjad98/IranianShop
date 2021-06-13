@@ -1,0 +1,26 @@
+﻿@model List<ProductFeature>
+
+@if (Model is not null && Model.Any())
+{
+    <div class="product-specification">
+        <div class="product-specification-content">
+            <table class="table border-dark text-center">
+                <tbody>
+                    @foreach (var item in Model)
+                    {
+                        <tr>
+                            <td>@item.Feature.FeatureTitle</td>
+                            <td>@item.Value</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+}
+else
+{
+    <div class="alert alert-info">
+        <h4>هنوز هیچ ویژگی ثبت نشده است</h4>
+    </div>
+}

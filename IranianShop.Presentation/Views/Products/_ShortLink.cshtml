@@ -1,0 +1,18 @@
+﻿@model string
+@inject IConfiguration Configuration
+
+<div class="share">
+
+    <div class="share-link">
+        <p>لینک کوتاه : </p>
+        <div class="custom-tooltip">
+            <a id="shortLink">
+                @Configuration["applicationUrl"]p/@Model
+            </a>
+            <div class="custom-tooltip-content">
+                <a onclick="CopyToClipboard('#shortLink')">کپی آدرس</a>
+            </div>
+        </div>
+
+    </div>
+</div>

@@ -16,7 +16,7 @@
         @foreach (var item in Model)
         {
         <li>
-            <a href="#">
+            <a asp-action="Index" asp-controller="Archive" asp-route-categories="@item.Id">
                 <span><img src="~/Site/SitePhotos/Categories/ThumbnailPhoto/@item.CategoryImage" class="categoryIcon" alt="@item.AltImage"/></span>
                 <span>@item.CategoryName</span>
             </a>

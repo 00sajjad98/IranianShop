@@ -1,7 +1,8 @@
 ﻿@model List<Product>
 @{
     ViewData["Title"] = "محصولات فروشگاه";
-    List<Category> categories = (ViewData["categories"] is not null) ? (List<Category>)ViewData["categories"] : new List<Category>();
+    List<Category> categories = (ViewData["categoryNames"] is not null) ? (List<Category>)ViewData["categoryNames"] : new List<Category>();
+
 }
 
 @section beardcrumb{
@@ -12,10 +13,7 @@
             <div class="row">
                 <div class="col-12">
                     <a asp-action="Index" asp-controller="Home" class="custom-beardcrumb-content">صفحه اصلی</a>
-                    <a asp-action="Index" asp-controller="Home" class="custom-beardcrumb-content">صفحه اصلی</a>
-                    <a asp-action="Index" asp-controller="Home" class="custom-beardcrumb-content">صفحه اصلی</a>
-                    <a asp-action="Index" asp-controller="Home" class="custom-beardcrumb-content">صفحه اصلی</a>
-                    <a aria-readonly="true">ثبت نام در سایت</a>
+                    <a aria-readonly="true">تمامی محصولات فروشگاه</a>
                 </div>
             </div>
         </div>
@@ -34,10 +32,9 @@
                     <!-- #region SearchBox -->
                     <div class="filter-search-box">
                         <input type="text" class="search-box-input" id="searchBoxInput" value="@ViewBag.productName" name="productName" placeholder="محصول مورد نظر خود را جستجو کنید" />
-                        <a onclick="submitForm('ArchiveForm')">                            <i class="fas fa-search"></i>                        </a>
+                        <a onclick="submitForm('ArchiveForm')"><i class="fas fa-search"></i></a>
                     </div>
                     <!-- #endregion SearchBox -->
-
                     <!-- #region Filter-box -->
                     <div class="filter">
                         <!-- #region FilterByPrice -->
@@ -88,24 +85,28 @@
                         <!-- #endregion FilterByCategories -->
                     </div>
                     <!-- #endregion Filter-box -->
-              
+
                 </form>
             </div>
             <div class="col-12 col-md-8 col-lg-9">
                 <!-- #region products -->
                 <div class="row">
-                    @if (Model is not null)
+                    @if (Model is not null && Model.Any())
                     {
-                        @foreach (var item in Model)
-                        {
-                            <div class="col-12 col-lg-6 col-xxl-4">
-                                <partial name="_SmallProduct" model="item" />
-                            </div>
-                        }
+                    
+                            @foreach (var item in Model)
+                            {
+                                <div class="col-12 col-lg-6 col-xxl-4">
+                                    <partial name="_SmallProduct" model="item" />
+                                </div>
+
+                            }
                     }
                     else
                     {
-                        <p class="product-notfound alert alert-danger">متاسفانه کالایی یافت نشد</p>
+                        <div class="col-12">
+                            <img src="~/Site/img/ProductNotFound.png" class="productNotfound" />
+                        </div>
                     }
 
                 </div>
@@ -118,4 +119,5 @@
 
 @section Scripts{
     <partial name="_AutoCompleteTextBox" />
+
 }

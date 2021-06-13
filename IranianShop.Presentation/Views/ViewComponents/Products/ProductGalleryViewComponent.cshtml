@@ -1,0 +1,17 @@
+﻿@model List<ProductGallery>
+
+@if (Model is not null && Model.Any())
+{
+    <div class="slide-product-Images">
+        <div class="swiper-container SlideImage">
+            <div class="swiper-wrapper">
+                @foreach (var item in Model)
+                {
+                    <div class="swiper-slide">
+                        <img src="~/Site/SitePhotos/ProductGalleries/MainPhoto/@item.Image" alt="@item.AltImage" />
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+}

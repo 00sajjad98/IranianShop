@@ -4,7 +4,7 @@
         <i class="fas fa-ellipsis-v"></i>
     </a>
 
-    <a href="#" title="@Model.ProductName">
+    <a  asp-action="Index" asp-controller="Products" asp-route-id="@Model.Id" asp-route-productName="@Model.ProductName.Replace(" ","-")" title="@Model.ProductName">
         <img src="~/Site/SitePhotos/Products/MainPhoto/@Model.Image" class="w-50" alt="@Model.AltImage" />
         <h3>@Model.ProductName</h3>
         <div class="product-rating" data-rating="@Model.StarRate"></div>

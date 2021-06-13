@@ -21,7 +21,7 @@
 
     <div class="filter-box-content groupBox@(counter)">
         <div class="filter-box-content-inputs">
-            <label for="@item.Id">تمامی محصولات موجود در @item.GroupName</label>
+            <label for="@item.Id">تمامی @item.GroupName ها</label>
             <input type="checkbox" id="@item.Id" value="@item.Id" onchange="submitForm('ArchiveForm')" name="groups" class="custom-checkbox" @((gropuId.Any(g=>g==item.Id))?"checked":null) />
         </div>
         <partial name="_FilterBySubgroup" model="subgroups.Where(s=>s.GroupId==item.Id).ToList()" />

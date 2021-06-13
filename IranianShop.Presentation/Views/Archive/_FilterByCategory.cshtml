@@ -1,26 +1,48 @@
 ﻿@model List<Category>
 @{
     List<Group> groups = (ViewData["groupNames"] is not null) ? ViewData["groupNames"] as List<Group> : new List<Group>();
-    int categoryCount = 0;
+    List<string> categoryId = (ViewBag.categories is not null) ? ViewBag.categories : new List<string>();
+    Random rmd = new Random();
+
 }
 
 
-    @foreach (var item in Model)
-    {
-        categoryCount += 1;
-        <div class="filter-box">
-            <div class="filter-box-title">
-                <a onclick="ShowFilterBoxContent('.category' +@categoryCount)">
-                    <span>@item.CategoryName</span>
-                    <span> <i class="fas fa-angle-down category@(categoryCount)"></i></span>
-                </a>
-            </div>
+@foreach (var item in Model)
+{
+    int counter = rmd.Next(1, 100000);
+    <div class="filter-box">
+        <div class="filter-box-title">
+            <a onclick="ShowFilterBoxContent('.category@(counter)' )">
+                <span>@item.CategoryName</span>
+                <span> <i class="fas fa-angle-down category@(counter)"></i></span>
+            </a>
+        </div>
 
 
-            <div class="filter-box-content  category@(categoryCount)">
-                <div class="filter-box">
-                    <partial name="_FilterByGroup" model="groups.Where(g => g.CategoryId == item.Id).ToList()" />
+        <div class="filter-box-content  category@(counter)">
+            <div class="filter-box">
+                @{
+                    counter = rmd.Next(1, 100000);
+                }
+
+                <div class="filter-box-title">
+                    <a onclick="ShowFilterBoxContent('.categoryBox@(counter)' )">
+                        <span>تمامی اقلام  @item.CategoryName</span>
+                        <span>
+                            <i class="fas fa-angle-down categoryBox@(counter)"></i>
+                        </span>
+                    </a>
                 </div>
+
+                <div class="filter-box-content categoryBox@(counter)">
+                    <div class="filter-box-content-inputs">
+                        <label for="@item.Id">تمامی @item.CategoryName ها</label>
+                        <input type="checkbox" id="@item.Id" value="@item.Id" onchange="submitForm('ArchiveForm')" name="categories" class="custom-checkbox" @((categoryId.Any(e=>e==item.Id))?"checked":null) />
+                    </div>
+                </div>
+
+                <partial name="_FilterByGroup" model="groups.Where(g => g.CategoryId == item.Id).ToList()" />
             </div>
         </div>
-    }
+    </div>
+}
