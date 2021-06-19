@@ -16,7 +16,7 @@ namespace IranianShop.Infrastructure.Migrations
 #pragma warning disable 612, 618
             modelBuilder
                 .HasAnnotation("Relational:MaxIdentifierLength", 128)
-                .HasAnnotation("ProductVersion", "5.0.6")
+                .HasAnnotation("ProductVersion", "5.0.7")
                 .HasAnnotation("SqlServer:ValueGenerationStrategy", SqlServerValueGenerationStrategy.IdentityColumn);
 
             modelBuilder.Entity("IranianShop.Domain.Entities.AboutUs", b =>
@@ -441,6 +441,9 @@ namespace IranianShop.Infrastructure.Migrations
 
                     b.Property<double>("TotalPrice")
                         .HasColumnType("float");
+
+                    b.Property<bool>("UseDiscountCode")
+                        .HasColumnType("bit");
 
                     b.Property<string>("UserId")
                         .HasColumnType("nvarchar(450)");
@@ -994,6 +997,38 @@ namespace IranianShop.Infrastructure.Migrations
                     b.ToTable("AspNetUsers");
                 });
 
+            modelBuilder.Entity("IranianShop.Domain.Entities.UserDiscountCode", b =>
+                {
+                    b.Property<string>("Id")
+                        .HasColumnType("nvarchar(450)");
+
+                    b.Property<DateTime>("DateCreated")
+                        .HasColumnType("datetime2");
+
+                    b.Property<DateTime>("DateModified")
+                        .HasColumnType("datetime2");
+
+                    b.Property<DateTime?>("DateOfHiding")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("DiscountCodeId")
+                        .HasColumnType("nvarchar(450)");
+
+                    b.Property<bool>("Hidden")
+                        .HasColumnType("bit");
+
+                    b.Property<string>("UserId")
+                        .HasColumnType("nvarchar(450)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("DiscountCodeId");
+
+                    b.HasIndex("UserId");
+
+                    b.ToTable("UsersDiscountCodes");
+                });
+
             modelBuilder.Entity("IranianShop.Domain.Entities.Wallet", b =>
                 {
                     b.Property<string>("Id")
@@ -1389,6 +1424,21 @@ namespace IranianShop.Infrastructure.Migrations
                     b.Navigation("Product");
                 });
 
+            modelBuilder.Entity("IranianShop.Domain.Entities.UserDiscountCode", b =>
+                {
+                    b.HasOne("IranianShop.Domain.Entities.DiscountCode", "DiscountCode")
+                        .WithMany("UserDiscountCodes")
+                        .HasForeignKey("DiscountCodeId");
+
+                    b.HasOne("IranianShop.Domain.Entities.User", "User")
+                        .WithMany("UserDiscountCodes")
+                        .HasForeignKey("UserId");
+
+                    b.Navigation("DiscountCode");
+
+                    b.Navigation("User");
+                });
+
             modelBuilder.Entity("IranianShop.Domain.Entities.Wallet", b =>
                 {
                     b.HasOne("IranianShop.Domain.Entities.User", "User")
@@ -1475,6 +1525,8 @@ namespace IranianShop.Infrastructure.Migrations
             modelBuilder.Entity("IranianShop.Domain.Entities.DiscountCode", b =>
                 {
                     b.Navigation("Orders");
+
+                    b.Navigation("UserDiscountCodes");
                 });
 
             modelBuilder.Entity("IranianShop.Domain.Entities.Feature", b =>
@@ -1538,6 +1590,8 @@ namespace IranianShop.Infrastructure.Migrations
                     b.Navigation("ProductCommentReports");
 
                     b.Navigation("ProductComments");
+
+                    b.Navigation("UserDiscountCodes");
 
                     b.Navigation("Wallet");
                 });

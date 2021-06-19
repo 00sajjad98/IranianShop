@@ -2,6 +2,7 @@
 <!-- #region Header -->
 
 <section class="header">
+    <partial name="_ToggleSearchBox" />
     <div class="container">
         <div class="row">
             <div class="col-6 header-content">
@@ -15,14 +16,14 @@
             <div class="col-6 header-content">
                 <div class="content">
                     <div class="search-box">
-                        <a href="#">
+                        <a onclick="ToggleSearchBox()">
                             <i class="fas fa-search"></i>
                         </a>
                     </div>
                     <div class="login-or-register">
                         @if (signInManager.IsSignedIn(User))
                         {
-                            @await Component.InvokeAsync("UserLoggedIn",User)
+                            @await Component.InvokeAsync("UserLoggedIn", User)
                         }
                         else
                         {

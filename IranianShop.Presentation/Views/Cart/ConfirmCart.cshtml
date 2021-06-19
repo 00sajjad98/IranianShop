@@ -1,0 +1,81 @@
+﻿@model Order
+@{
+    ViewData["Title"] = "تایید سبد خرید";
+}
+
+<!-- #region Custom Beardcrumb -->
+
+<section class="custom-beardcrumb">
+    <div class="container">
+        <div class="row">
+            <div class="col-12">
+                <a asp-action="Index" asp-controller="Home" class="custom-beardcrumb-content">صفحه اصلی</a>
+                <a aria-readonly="true">تایید سبد خرید</a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- #endregion Custom Beardcrumb -->
+<!-- #region Confirm -->
+<section class="confirm-to-payment">
+    <div class="container">
+        <div class="row">
+            <div class="col-12">
+                <div class="confirm-to-payment-content">
+                    <div class="content">
+                        <h4 class="text-center">@Model.User.UserName عزیز</h4>
+                        <p class="text-center">شما فاکتور خود را نهایی کرده اید</p>
+                        <p>
+                            <span>مبلغ قابل پرداخت صورت حساب شما </span>
+                            <span class="text-success">@((Model.TotalPirceAfterDiscount!=0)?Model.TotalPirceAfterDiscount.ToString("#,0"):Model.TotalPrice.ToString("#,0"))</span>
+                            <span>تومان می باشد</span>
+                        </p>
+                        @if (Model.UseDiscountCode == false || Model.TotalPirceAfterDiscount == 0)
+                        {
+
+                            <p>
+                                اگر کد تخفیف دارید می توانید از آن در باکس زیر استفاده کنید
+                            </p>
+
+                            <div class="discount-code">
+                                <input type="text" class="form-control" name="DiscountCodeInput" placeholder="کد تخفیف خود را اینجا وارد کنید">
+                                <a onclick="EnableDiscountCode('@Model.Id')" class="btn btn-primary">اعمال</a>
+                            </div>
+                        }
+
+                        else if (Model.UseDiscountCode == false && Model.TotalPirceAfterDiscount != 0)
+                        {
+                            <p class="alert  alert-info">محصولاتی که در تخفیف های امروز قرار دارند شامل کد تخفیف نمی شوند</p>
+                        }
+
+                        <p class="mt-2">لطفا یکی از روش های پرداخت زیر را انتخاب کنید</p>
+
+                        <div>
+                            <form action="#" name="payment">
+                                <input type="hidden" value="@Model.Id" />
+                                <div class="d-flex justify-content-around mb-3">
+                                    <div>
+                                        <input type="radio" class="form-check-input" name="payment" id="">
+                                        کیف پول
+                                    </div>
+                                    <div>
+                                        <input type="radio" class="form-check-input" name="payment" checked id="">
+                                        پرداخت انلاین
+                                    </div>
+                                </div>
+                            </form>
+                        </div>
+
+                        <button type="submit" form="payment" class="btn btn-success btn-sm w-100">
+                            جهت پرداخت کلیک
+                            کنید
+                        </button>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+<!-- #endregion Confirm -->

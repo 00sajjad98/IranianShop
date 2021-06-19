@@ -1,0 +1,74 @@
+﻿@model List<Article> 
+@{
+    ViewData["Title"] = "مقالات";
+}
+
+
+<section class="Archive">
+    <div class="container">
+        <div class="row">
+            <div class="col-12 col-md-4 col-lg-3">
+                <form asp-action="Index" asp-controller="Archive" method="get" name="ArchiveForm">
+                    <!-- #region SearchBox -->
+                    <div class="filter-search-box">
+                        <input type="text" class="search-box-input searchBoxInput" value="@ViewBag.productName" name="productName" placeholder="محصول مورد نظر خود را جستجو کنید" />
+                        <a onclick="submitForm('ArchiveForm')"><i class="fas fa-search"></i></a>
+                    </div>
+                    <!-- #endregion SearchBox -->
+                    <!-- #region Filter-box -->
+                    <div class="filter">
+                        <div class="filter-box">
+                            <div class="filter-box-title">
+                                <a onclick="ShowFilterBoxContent('.Published-date')">
+                                    <span>تاریخ منتشر شده</span>
+                                    <span>
+                                        <i class="fas fa-angle-down Published-date"></i>
+                                    </span>
+                                </a>
+                            </div>
+
+                            <div class="filter-box-content Published-date">
+                                <div class="my-2">
+                                    <label for="StartDateFrom">شروع تاریخ از : </label>
+                                    <input type="text" id="StartDateFrom" value="@ViewBag.startDateFrom" name="startDateFrom" class="form-control datepiker" />
+                                </div>
+                                <div class="my-2">
+                                    <label for="EndDate">پایان تاریخ :</label>
+                                    <input type="text" id="EndDate" value="@ViewBag.endDate" name="EndDate" class="form-control datepiker" />
+                                </div>
+                                <input type="submit" class="btn btn-sm btn-success w-100 my-1" value="اعمال" />
+                            </div>
+                        </div>
+                    </div>
+                    <!-- #endregion Filter-box -->
+
+                </form>
+            </div>
+            <div class="col-12 col-md-8 col-lg-9">
+                <!-- #region products -->
+                <div class="row">
+                    @if (Model is not null && Model.Any())
+                    {
+
+                        @foreach (var item in Model)
+                        {
+                            <div class="col-12 col-lg-6 col-xxl-4">
+                                <partial name="_SmallProduct" model="item" />
+                            </div>
+
+                        }
+                    }
+                    else
+                    {
+                        <div class="col-12">
+                            <img src="~/Site/img/ProductNotFound.png" class="productNotfound" />
+                        </div>
+                    }
+
+                </div>
+                <!-- #endregion products -->
+            </div>
+        </div>
+    </div>
+</section>
+

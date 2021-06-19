@@ -5,8 +5,14 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>@ViewData["Title"]</title>
     <partial name="_Links" />
+    <style>
+        .custom-body.active {
+            height: 100%;
+            overflow: hidden;
+        }
+    </style>
 </head>
-<body>
+<body class="custom-body">
     <partial name="_Header" />
     <partial name="_Sidebar" />
     @RenderSection("Slider", required: false)
@@ -15,6 +21,6 @@
     @RenderBody()
     <partial name="_Footer" />
 </body>
-<partial name="_Scripts" />
-@RenderSection("Scripts", required: false)
+    <partial name="_Scripts" />
+    @RenderSection("Scripts", required: false)
 </html>

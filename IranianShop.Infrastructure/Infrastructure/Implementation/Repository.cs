@@ -140,7 +140,7 @@ namespace IranianShop.Infrastructure.Infrastructure.Implementation
 
         public void DeleteEntityByCondition(Expression<Func<TEntity, bool>> expression)
         {
-            IQueryable<TEntity> result = _dbset.Where(expression);
+            List<TEntity> result = _dbset.Where(expression).ToList();
             foreach (var item in result)
             {
                 item.Hidden = true;

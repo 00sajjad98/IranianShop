@@ -1,0 +1,92 @@
+﻿@model List<OrderDetail>
+@{
+    ViewData["Title"] = "سبد خرید شما";
+    int counter = 1;
+}
+
+<!-- #region Custom Beardcrumb -->
+
+<section class="custom-beardcrumb">
+    <div class="container">
+        <div class="row">
+            <div class="col-12">
+                <a asp-action="Index" asp-controller="Home" class="custom-beardcrumb-content">صفحه اصلی</a>
+                <a aria-readonly="true">سبد خرید شما</a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- #endregion Custom Beardcrumb -->
+<!-- #region your basket -->
+<section class="basket">
+    <div class="container">
+        <div class="row">
+            <div class="col-12">
+                @if (Model is not null && Model.Any())
+                {
+                    <div class="basket-content">
+                        <div class="alert alert-info">
+                            <div class="amount-payable">
+                                <span>مبلغ کل فاکتور شما به تومان : </span>
+                                <span class="text-danger"></span>
+                            </div>
+                        </div>
+                        <table class="custom-table table">
+                            <thead class="text-center">
+                                <tr>
+                                    <th>#</th>
+                                    <th>تصویر محصول</th>
+                                    <th>نام محصول</th>
+                                    <th>تعداد</th>
+                                    <th>قیمت(تومان)</th>
+                                    <th>قیمت کل(تومان)</th>
+                                    <th>حذف از سبد</th>
+                                </tr>
+                            </thead>
+                            <tbody class="text-center">
+                                @foreach (var item in Model)
+                                {
+                                    <tr id="@item.Id">
+
+                                        <td data-label="#">
+                                            @(counter++)
+                                        </td>
+
+                                        <td data-label="تصویر محصول"><img src="~/Site/SitePhotos/Products/MainPhoto/@item.Product.Image" alt="@item.Product.AltImage" class="shadow-sm"></td>
+
+                                        <td data-label="نام محصول">@item.Product.ProductName</td>
+
+                                        <td data-label="تعداد"><input  class="productcount" readonly value="@item.Count" ></td>
+
+                                        <td data-label="قیمت" class="price">@item.Price</td>
+
+                                        <td data-label="قیمت کل" class="totalprice">@(item.Count*item.Price)</td>
+
+                                        <td data-label="حذف از سبد"><a asp-action="DeleteProductFromCart" asp-controller="Cart" asp-route-orderDetailId="@item.Id" asp-route-userId="@item.Order.UserId" asp-route-orderId="@item.OrderId" class="btn btn-danger  text-white btn-sm"><i class="fa fa-trash" aria-hidden="true"></i></a></td>
+                                    </tr>
+
+                                }
+                            </tbody>
+                        </table>
+
+                        <div class="d-flex justify-content-end">
+                            <a asp-action="ConfirmCart" asp-controller="Cart" asp-route-orderId="@ViewData["orderId"]" class="btn btn-primary">جهت تایید کلیک کنید</a>
+                        </div>
+                    </div>
+                }
+                else
+                {
+                    <div class="alert alert-info mt-2">
+                        <p class="p-0 m-0 text-center">سبد خرید شما خالی است!</p>
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+</section>
+<!-- #endregion your basket -->
+
+@section Scripts{
+    <partial name="_PrivateScriptFile" />
+}

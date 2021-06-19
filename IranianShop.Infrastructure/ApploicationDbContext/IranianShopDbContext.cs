@@ -36,6 +36,7 @@ namespace IranianShop.Infrastructure.ApploicationDbContext
         public virtual DbSet<Feature> Features { get; set; }
         public virtual DbSet<ProductFeature> ProductFeatures { get; set; }
         public virtual DbSet<FeatureGroup> FeatureGroups { get; set; }
+        public virtual DbSet<UserDiscountCode> UsersDiscountCodes { get; set; }
 
 
         #endregion

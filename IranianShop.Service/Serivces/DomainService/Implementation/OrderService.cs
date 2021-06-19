@@ -18,6 +18,18 @@ namespace IranianShop.Service.Serivces.DomainService.Implementation
             _orderDetailRepository = orderDetailRepository;
         }
 
+        public double CalculateTotalPrice(List<OrderDetail> orderDetails)
+        {
+            double totalPrice = 0;
+
+            foreach (var item in orderDetails)
+            {
+                totalPrice += (item.Price * item.Count);
+            }
+
+            return totalPrice;
+        }
+
         public async Task<List<LastProductSoldViewModel>> lastProductsSoldAsync(int take, int skip)
         {
             List<LastProductSoldViewModel> models = new List<LastProductSoldViewModel>();

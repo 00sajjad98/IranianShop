@@ -219,3 +219,13 @@ $(function () {
 });
 //#endregion CKEditor
 
+//#region ShowSearchBox
+
+function ToggleSearchBox() {
+    $(".toggle-search-box").slideToggle(1500);
+    AddActiveClass(".custom-body");
+}
+
+//#endregion ShowSearchBox
+
+

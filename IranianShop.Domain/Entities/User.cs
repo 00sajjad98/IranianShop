@@ -17,6 +17,7 @@ namespace IranianShop.Domain.Entities
             Orders = new HashSet<Order>();
             ProductCommentReports = new HashSet<ProductCommentReport>();
             LikeComments = new HashSet<LikeComment>();
+            UserDiscountCodes = new HashSet<UserDiscountCode>();
         }
 
         #region Properties
@@ -94,14 +95,14 @@ namespace IranianShop.Domain.Entities
         [InverseProperty(nameof(ProductCommentReport.User))]
         public virtual ICollection<ProductCommentReport> ProductCommentReports { get; set; }
 
-
         [InverseProperty(nameof(LikeComment.User))]
         public virtual ICollection<LikeComment> LikeComments { get; set; }
 
-
-
         [InverseProperty(nameof(Entities.Wallet.User))]
         public virtual Wallet Wallet { get; set; }
+
+        [InverseProperty(nameof(UserDiscountCode.User))]
+        public virtual ICollection<UserDiscountCode> UserDiscountCodes { get; set; }
 
         #endregion
 

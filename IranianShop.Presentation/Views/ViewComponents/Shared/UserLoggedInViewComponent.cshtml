@@ -1,32 +1,37 @@
 ﻿@model UserLoggedInViewModel
 
 
-    <div class="user-loggedIn">
+<div class="user-loggedIn">
 
-        <a class="user-profile" onclick="AddActiveClass('.custom-dropdown')">
+    <a class="user-profile" onclick="AddActiveClass('.custom-dropdown')">
 
-            <img src="~/Site/SitePhotos/Users/ThumbnailPhoto/@Model.Image" alt="UserImage">
+        <img src="~/Site/SitePhotos/Users/ThumbnailPhoto/@Model.Image" alt="UserImage">
 
-            <span>@Model.UserName</span>
+        <span>@Model.UserName</span>
 
-            <span class="d-flex"><i class="fas fa-angle-down"></i></span>
+        <span class="d-flex"><i class="fas fa-angle-down"></i></span>
 
+    </a>
+
+    <div class="custom-dropdown">
+
+        <a href="#">
+            <span><i class="fas fa-user"></i></span>
+            <span>پنل کاربری</span>
         </a>
 
-        <div class="custom-dropdown">
+        <a asp-action="Index" asp-controller="Cart" asp-route-userId="@Model.Id">
+            <span><i class="fas fa-shopping-basket"></i></span>
+            <span>سبد خرید</span>
+        </a>
 
-            <a href="#">
-                <span><i class="fas fa-user"></i></span>
-                <span>پنل کاربری</span>
+        <form asp-action="SignOut" asp-controller="Auth" method="post" name="SignOutUser">
+            <a onclick="submitForm('SignOutUser')" style="cursor:pointer">
+                <span><i class="fas fa-sign-out-alt"></i></span>
+                <span>خروج </span>
             </a>
-
-            <form asp-action="SignOut" asp-controller="Auth" method="post" name="SignOutUser">
-                <a onclick="submitForm('SignOutUser')" style="cursor:pointer">
-                    <span><i class="fas fa-sign-out-alt"></i></span>
-                    <span>خروج </span>
-                </a>
-            </form>
-
-        </div>
+        </form>
 
     </div>
+
+</div>

@@ -12,6 +12,7 @@ namespace IranianShop.Domain.Entities
         public DiscountCode()
         {
             Orders = new HashSet<Order>();
+            UserDiscountCodes = new HashSet<UserDiscountCode>();
         }
 
         #region Properties
@@ -37,6 +38,9 @@ namespace IranianShop.Domain.Entities
 
         [InverseProperty(nameof(Order.DiscountCode))]
         public virtual ICollection<Order> Orders { get; set; }
+
+        [InverseProperty(nameof(UserDiscountCode.DiscountCode))]
+        public virtual ICollection<UserDiscountCode> UserDiscountCodes { get; set; }
 
         #endregion
     }

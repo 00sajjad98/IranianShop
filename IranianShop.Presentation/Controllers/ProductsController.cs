@@ -2,7 +2,11 @@
 using IranianShop.Infrastructure.Infrastructure.Interface;
 using IranianShop.Service.Enums.Alert;
 using IranianShop.Service.Serivces.ApplicationServices.Interfaces;
+using IranianShop.Service.Serivces.DomainService.Interface;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
+using System.Collections.Generic;
+using System.Security.Claims;
 using System.Threading.Tasks;
 
 namespace IranianShop.Presentation.Controllers
@@ -12,13 +16,19 @@ namespace IranianShop.Presentation.Controllers
         private readonly IRepository<Product> _productRepository;
         private readonly IRepository<TodayDiscount> _todayDiscountRepository;
         private readonly IRepository<ProductComment> _productCommentRepository;
+        private readonly IRepository<Order> _orderRepository;
         private readonly IAlertService _alertService;
-        public ProductsController(IRepository<Product> productRepository, IRepository<TodayDiscount> todayDiscountRepository, IAlertService alertService, IRepository<ProductComment> productCommentRepository)
+        private readonly IRepository<OrderDetail> _orderDetailRepository;
+        private readonly IOrderService _orderService;
+        public ProductsController(IRepository<Product> productRepository, IRepository<TodayDiscount> todayDiscountRepository, IAlertService alertService, IRepository<ProductComment> productCommentRepository, IRepository<Order> orderRepository, IRepository<OrderDetail> orderDetailRepository, IOrderService orderService)
         {
             _productRepository = productRepository;
             _todayDiscountRepository = todayDiscountRepository;
             _alertService = alertService;
             _productCommentRepository = productCommentRepository;
+            _orderRepository = orderRepository;
+            _orderDetailRepository = orderDetailRepository;
+            _orderService = orderService;
         }
 
 
@@ -83,5 +93,56 @@ namespace IranianShop.Presentation.Controllers
                 return Redirect($"/Product/{productComment.ProductId}/{productName.Replace(" ", "-")}#pills-tab");
             }
         }
+
+        [Authorize]
+        public async Task<IActionResult> AddProductToCart(string productId, int productCount)
+        {
+            if (string.IsNullOrEmpty(productId))
+            {
+                return NotFound();
+            }
+
+            Product product = await _productRepository.GetEntityByConditionAsync(e => e.Hidden == false && e.Id == productId);
+            if (product is null)
+            {
+                return NotFound();
+            }
+
+            Order order = await _orderRepository.GetEntityByConditionAsync(e => e.Hidden == false && e.IsFinal == false && e.UserId == User.FindFirstValue(ClaimTypes.NameIdentifier), i => i.User);
+            if (order is not null)
+            {
+                OrderDetail orderDetail = new OrderDetail
+                {
+                    Count = productCount,
+                    ProductId = productId,
+                    OrderId = order.Id,
+                    Price = product.Price
+                };
+                await _orderDetailRepository.InsertEntityAsync(orderDetail);
+                await _orderDetailRepository.SaveChangeAsync();
+            }
+            else
+            {
+                order = new Order
+                {
+                    UserId = User.FindFirstValue(ClaimTypes.NameIdentifier),
+                };
+
+                OrderDetail orderDetail = new OrderDetail
+                {
+                    Count = productCount,
+                    ProductId = productId,
+                    OrderId = order.Id,
+                    Price = product.Price
+                };
+                await _orderRepository.InsertEntityAsync(order);
+                await _orderDetailRepository.InsertEntityAsync(orderDetail);
+                await _orderRepository.SaveChangeAsync();
+            }
+            List<OrderDetail> orderDetails = await _orderDetailRepository.GetEntitiesByConditionAsync(e => e.Hidden == false && e.OrderId == order.Id);
+            order.TotalPrice = _orderService.CalculateTotalPrice(orderDetails);
+            return Redirect("/Cart/Index?userId=" + User.FindFirstValue(ClaimTypes.NameIdentifier));
+        }
+
     }
 }

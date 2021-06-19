@@ -29,6 +29,9 @@ namespace IranianShop.Domain.Entities
         [Display(Name = "جمع کل پس از تخفیف")]
         public double TotalPirceAfterDiscount { get; set; }
 
+        [Display(Name = "از کد تخفیف استفاده شده؟")]
+        public bool UseDiscountCode { get; set; }
+
 
         [Display(Name = "نهایی شده")]
         public bool IsFinal { get; set; }

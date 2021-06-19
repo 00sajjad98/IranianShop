@@ -1,0 +1,18 @@
+﻿<div class="toggle-search-box">
+    <div class="toggle-search-box-content">
+
+        <a onclick="ToggleSearchBox()" class="text-danger">
+            <i class="fa fa-times" aria-hidden="true"></i>
+        </a>
+        <div>
+            <form asp-action="Index" asp-controller="Archive" method="get" name="SearchProducts">
+                <input type="text" class="search-box searchBoxInput" name="productName" placeholder="محصول مورد نظر را جستجو کنید" />
+                <a onclick="submitForm('SearchProducts')">
+                    <i class="fas fa-search"></i>
+                </a>
+            </form>
+        </div>
+
+    </div>
+</div>
+

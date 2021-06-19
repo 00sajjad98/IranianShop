@@ -1,0 +1,69 @@
+﻿@model Article
+@{
+    ViewData["Title"] = $"{Model.ArticleName}";
+}
+
+<!-- #region Custom Beardcrumb -->
+
+<section class="custom-beardcrumb">
+    <div class="container">
+        <div class="row">
+            <div class="col-12">
+                <a href="#" class="custom-beardcrumb-content">صفحه اصلی</a>
+                <a href="#" class="custom-beardcrumb-content">مقالات</a>
+                <a aria-readonly="true">@Model.ArticleName</a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- #endregion Custom Beardcrumb -->
+<!-- #region article -->
+<section class="article">
+    <div class="container">
+        <div class="row">
+            <div class="col-12 col-md-3">
+                <div class="article-info">
+                    <header>
+                        <span>اطلاعات بیشتر</span>
+                    </header>
+
+                    <p>
+                        <span>نام نویسنده : </span>
+                        <span>
+                            @Model.User.UserName
+                        </span>
+                    </p>
+                    <p>
+                        <span>تاریخ انتشار : </span>
+                        <span>@Model.User.DateCreated.ToShamsi()</span>
+                    </p>
+                    <p>
+                        <span>تعداد بازدید کنندگان : </span>
+                        <span>@Model.CountVisit</span>
+                    </p>
+
+                </div>
+            </div>
+            <div class="col-12 col-md-9">
+                <div class="article-content">
+                    <div class="article-img">
+                        <img src="~/Site/SitePhotos/Articles/MainPhoto/@Model.Image" alt="@Model.AltImage">
+                    </div>
+                    <div class="article-name">
+                        <h1>
+                            @Model.ArticleName
+                        </h1>
+                    </div>
+                    <div class="article-short-description">
+                        <h6>@Model.ShortDescription</h6>
+                    </div>
+                    <div class="article-text">
+                        @Html.Raw(Model.Content)
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+<!-- #endregion article -->

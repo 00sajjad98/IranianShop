@@ -1,6 +1,7 @@
 ﻿using IranianShop.Domain.Entities;
 using IranianShop.Infrastructure.Infrastructure.Interface;
 using IranianShop.Service.Serivces.DomainService.Interface;
+using Microsoft.EntityFrameworkCore;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -18,58 +19,49 @@ namespace IranianShop.Service.Serivces.DomainService.Implementation
 
         public async Task<List<Product>> GetProductsByFiltersAsync(string productName = null, int minPrice = 0, int maxPrice = 0, string startDateFrom = null, string endDate = null, List<string> categories = null, List<string> groups = null, List<string> subgroups = null)
         {
-            List<Product> query = _productRepository.GetEntitiesByCondition(e => e.Hidden == false, null, e => e.Subgroup, e => e.Subgroup.Group);
-            List<Product> result = new List<Product>();
+            IQueryable<Product> query = _productRepository.GetEntitiesQueryable();
+
+            if (!string.IsNullOrEmpty(productName))
+            {
+                query = query.Where(e => EF.Functions.Like(productName, "%" + productName + "%")); 
+            }
 
             if (minPrice > 0)
             {
-                result.AddRange(query.Where(e => e.Price >= minPrice).ToList());
+                query = query.Where(e => e.Price >= minPrice);
             }
 
             if (maxPrice > 0)
             {
-                result.AddRange(query.Where(e => e.Price <= maxPrice).ToList());
+                query = query.Where(e => e.Price <= maxPrice);
             }
 
             if (!string.IsNullOrEmpty(startDateFrom))
             {
-                result.AddRange(query.Where(e => e.DateCreated >= Convert.ToDateTime(startDateFrom)).ToList());
+                query = query.Where(e => e.DateCreated >= Convert.ToDateTime(startDateFrom));
             }
 
             if (!string.IsNullOrEmpty(endDate))
             {
-                result.AddRange(query.Where(e => e.DateCreated <= Convert.ToDateTime(endDate)).ToList());
+                query = query.Where(e => e.DateCreated <= Convert.ToDateTime(endDate));
             }
 
             if (categories is not null && categories.Any())
             {
-                result.AddRange(query.Where(e => categories.Any(f => f == e.Subgroup.Group.CategoryId)).Select(p => p).ToList());
+                query = query.Include(e => e.Subgroup).Include(e => e.Subgroup.Group).Where(e => categories.Any(f => f == e.Subgroup.Group.CategoryId)).Select(r => r);
             }
 
             if (groups is not null && groups.Any())
             {
-                result.AddRange(query.Where(p => groups.Any(g => g == p.Subgroup.GroupId)).Select(p => p).ToList());
+                query = query.Include(e => e.Subgroup).Where(e => groups.Any(f => f == e.Subgroup.GroupId)).Select(r => r);
             }
 
             if (subgroups is not null && subgroups.Any())
             {
-                result.AddRange(query.Where(p => subgroups.Any(s => s == p.SubgroupId)).Select(p => p).ToList());
+                query = query.Where(e => subgroups.Any(f => f == e.SubgroupId)).Select(r => r);
             }
 
-            if (!string.IsNullOrEmpty(productName))
-            {
-                result.AddRange(query.Where(e => e.ProductName.Contains(productName)).ToList());
-                return result.Distinct().OrderByDescending(e => e.DateCreated).ToList();
-            }
-
-            if (productName == null && minPrice == 0 && maxPrice == 0 && startDateFrom == null && endDate == null && categories.Any() == false && groups.Any() == false && subgroups.Any() == false)
-            {
-                result.AddRange(query.ToList());
-            }
-
-
-
-            return result.Distinct().OrderByDescending(e => e.DateCreated).ToList();
+            return await query.Distinct().OrderByDescending(e => e.DateCreated).ToListAsync();
         }
     }
 }

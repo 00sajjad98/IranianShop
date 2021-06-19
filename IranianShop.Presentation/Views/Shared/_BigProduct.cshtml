@@ -2,6 +2,19 @@
 <div class="product-big">
     <a href="#" class="more-options">
         <i class="fas fa-ellipsis-v"></i>
+        <div class="custom-dropdown">
+
+            <a href="#">
+                <span><i class="fas fa-user"></i></span>
+                <span>پنل کاربری</span>
+            </a>
+
+            <a href="#">
+                <span><i class="fas fa-sign-out-alt"></i></span>
+                <span>خروج </span>
+            </a>
+
+        </div>
     </a>
 
     <a  asp-action="Index" asp-controller="Products" asp-route-id="@Model.Id" asp-route-productName="@Model.ProductName.Replace(" ","-")" title="@Model.ProductName">

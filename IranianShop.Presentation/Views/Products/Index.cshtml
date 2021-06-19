@@ -5,7 +5,7 @@
     ProductComment comment = new ProductComment()
     {
         ProductId = Model.Id,
-        Product=Model
+        Product = Model
     };
 }
 
@@ -85,21 +85,22 @@
                     @if (Model.Count <= 5)
                     {
                         <p class="product-warning">
-                            تنها 5 عدد از این محصول در انبار باقی مانده است
+                            تنها @Model.Count عدد از این محصول در انبار باقی مانده است
                         </p>
                     }
 
 
                     <div class="addProductToBasket">
-                        <div>
-                            <button class="btn  btn-primary">افزودن به سبد خرید</button>
-                        </div>
-                        <div class="NumberOfProductsToAddToCart">
-                            <button onclick="Calculate('sum')">+</button>
-                            <input type="text" value="0" id="numberOfProducts" min="0" readonly>
-                            <button onclick="Calculate('minus')">-</button>
-                        </div>
-
+                        <form asp-action="AddProductToCart" asp-controller="Products">
+                            <div>
+                                <button type="submit" class="btn  btn-primary">افزودن به سبد خرید</button>
+                            </div>
+                            <div class="NumberOfProductsToAddToCart">
+                                <button type="button" onclick="Calculate('sum')">+</button>
+                                <input type="text" value="0" id="numberOfProducts" name="productCount" min="0" readonly>
+                                <button type="button" onclick="Calculate('minus')">-</button>
+                            </div>
+                        </form>
                     </div>
 
                 </div>
@@ -154,7 +155,6 @@
 
                     </div>
                     <!-- #endregion specification -->
-
                     <!-- #region user-comments -->
                     <div class="tab-pane fade " id="user-comments" role="tabpanel"
                          aria-labelledby="pills-user-comments-tab">
@@ -174,7 +174,6 @@
                         </div>
                     </div>
                     <!-- #endregion user-comments -->
-
                     <!-- #region share -->
                     <div class="tab-pane fade" id="share" role="tabpanel" aria-labelledby="pills-share-tab">
 
