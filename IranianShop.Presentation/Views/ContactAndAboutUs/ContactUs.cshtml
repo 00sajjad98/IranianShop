@@ -51,38 +51,41 @@
                         </p>
                     </div>
                     <div class="contact-form">
-                        <form asp-action="ContactUs" asp-controller="ContactAndAboutUs" method="post">
+                        <form asp-action="ContactUs" asp-controller="ContactAndAboutUs" method="post" name="contactusForm">
+                            <input type="hidden" asp-for="GoogleReCAPTCHAToken" class="googleReCaptcha" />
+
                             <div class="row">
                                 <div class="col-12 col-lg-6">
                                     <fieldset>
                                         <legend><label asp-for="FullName"></label></legend>
-                                        <span class="font-small" asp-validation-for="FullName"></span>
+                                        <span class="font-small text-danger" asp-validation-for="FullName"></span>
                                         <input class="form-control" asp-for="FullName">
                                     </fieldset>
                                 </div>
                                 <div class="col-12 col-lg-6">
                                     <fieldset>
                                         <legend><label asp-for="Email"></label></legend>
-                                        <span asp-validation-for="Email" class="font-small"></span>
+                                        <span asp-validation-for="Email" class="font-small text-danger"></span>
                                         <input asp-for="Email" class="form-control">
                                     </fieldset>
                                 </div>
                                 <div class="col-12">
                                     <fieldset>
                                         <legend><label asp-for="Title"></label></legend>
-                                        <span asp-validation-for="Title" class="font-small"></span>
+                                        <span asp-validation-for="Title" class="font-small text-danger"></span>
                                         <input asp-for="Title" class="form-control">
                                     </fieldset>
                                 </div>
                                 <div class="col-12">
                                     <fieldset>
                                         <legend><label asp-for="Comment"></label></legend>
-                                        <span asp-validation-for="Comment" class="font-small"></span>
+                                        <span asp-validation-for="Comment" class="font-small text-danger"></span>
                                         <textarea asp-for="Comment" class="form-control editor"></textarea>
+                                       
                                     </fieldset>
                                 </div>
                                 <div class="col-12 d-flex justify-content-end">
-                                    <input type="submit" value="ارسال نظر" class="btn btn-primary mt-1">
+                                    <input type="button" value="ارسال نظر" onclick="myfunction()" class="btn btn-primary mt-1">
                                 </div>
                             </div>
 
@@ -96,5 +99,6 @@
 <!-- #endregion ContactUs -->
 
 @section Scripts{
-<partial name="_CKEditor" />
+    <partial name="_CKEditor" />
+    <partial name="_GoogleReCAPTCHAJavaScriptConfig" />
 }

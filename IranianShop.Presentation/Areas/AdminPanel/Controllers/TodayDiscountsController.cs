@@ -9,6 +9,7 @@ using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.EntityFrameworkCore;
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using System.Threading.Tasks;
 
 namespace IranianShop.Presentation.Areas.AdminPanel.Controllers
@@ -45,9 +46,19 @@ namespace IranianShop.Presentation.Areas.AdminPanel.Controllers
 
         public async Task<IActionResult> Create()
         {
-            List<Product> products = _productRepository.GetEntitiesByCondition(f => f.Hidden == false);
-            List<TodayDiscount> todayDiscounts = _todayDiscountRepository.GetEntitiesByCondition(e => e.Hidden == false, null, f => f.Product);
-            ViewData["ProductId"] = new SelectList("Id", "ProductName");
+            List<TodayDiscount> todayDiscounts = _todayDiscountRepository.GetEntitiesByCondition(null, null, f => f.Product);
+            List<Product> products = await _productRepository.GetEntitiesByConditionAsync(e => e.Hidden == false);
+            List<Product> models = new List<Product>();
+            models.AddRange(products);
+            foreach (var item in products)
+            {
+                if (todayDiscounts.Any(e => e.ProductId == item.Id && e.Hidden == false))
+                {
+                    var s = models.Single(e => e.Id == item.Id);
+                    models.Remove(s);
+                }
+            }
+            ViewData["ProductId"] = new SelectList(models, "Id", "ProductName");
             return PartialView();
         }
 
@@ -104,7 +115,7 @@ namespace IranianShop.Presentation.Areas.AdminPanel.Controllers
                 {
                     if (PrevDiscountAmount != todayDiscount.DiscountAmount)
                     {
-                        todayDiscount.PriceAfterDiscount = _todayDiscountService.CalculatePriceAfterDiscount(todayDiscount.DiscountAmount, Convert.ToDouble(Price));
+                        todayDiscount.PriceAfterDiscount = _todayDiscountService.CalculatePriceAfterDiscount(todayDiscount.DiscountAmount, Convert.ToInt32(Price));
                     }
 
                     _todayDiscountRepository.UpdateEntity(todayDiscount);

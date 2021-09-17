@@ -31,7 +31,7 @@
                             <span class="text-success">@((Model.TotalPirceAfterDiscount!=0)?Model.TotalPirceAfterDiscount.ToString("#,0"):Model.TotalPrice.ToString("#,0"))</span>
                             <span>تومان می باشد</span>
                         </p>
-                        @if (Model.UseDiscountCode == false || Model.TotalPirceAfterDiscount == 0)
+                        @if (Model.TotalPirceAfterDiscount == 0)
                         {
 
                             <p>
@@ -39,35 +39,33 @@
                             </p>
 
                             <div class="discount-code">
-                                <input type="text" class="form-control" name="DiscountCodeInput" placeholder="کد تخفیف خود را اینجا وارد کنید">
-                                <a onclick="EnableDiscountCode('@Model.Id')" class="btn btn-primary">اعمال</a>
+                                <form asp-action="EnableDiscountCode" method="post">
+                                    <input type="hidden" name="OrderId" value="@Model.Id" />
+                                    <input type="text" class="form-control" name="DiscountCodeName" placeholder="کد تخفیف خود را اینجا وارد کنید">
+                                    <button type="submit" class="btn btn-primary">اعمال</button>
+                                </form>
                             </div>
-                        }
-
-                        else if (Model.UseDiscountCode == false && Model.TotalPirceAfterDiscount != 0)
-                        {
-                            <p class="alert  alert-info">محصولاتی که در تخفیف های امروز قرار دارند شامل کد تخفیف نمی شوند</p>
                         }
 
                         <p class="mt-2">لطفا یکی از روش های پرداخت زیر را انتخاب کنید</p>
 
                         <div>
-                            <form action="#" name="payment">
-                                <input type="hidden" value="@Model.Id" />
+                            <form asp-action="WayOfPayment" name="payment">
+                                <input type="hidden" value="@Model.Id" name="OrderId" />
                                 <div class="d-flex justify-content-around mb-3">
                                     <div>
-                                        <input type="radio" class="form-check-input" name="payment" id="">
+                                        <input type="radio" class="form-check-input" name="Payment" value="wallet">
                                         کیف پول
                                     </div>
                                     <div>
-                                        <input type="radio" class="form-check-input" name="payment" checked id="">
+                                        <input type="radio" class="form-check-input" name="Payment" checked value="onlinePayment">
                                         پرداخت انلاین
                                     </div>
                                 </div>
                             </form>
                         </div>
 
-                        <button type="submit" form="payment" class="btn btn-success btn-sm w-100">
+                        <button onclick="submitForm('payment')" class="btn btn-success btn-sm w-100">
                             جهت پرداخت کلیک
                             کنید
                         </button>

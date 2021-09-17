@@ -7,5 +7,6 @@ namespace IranianShop.Domain.ViewModels.Factor
         public string UserName { get; set; }
         public List<string> ProductsImages { get; set; }
         public double TotalPrice { get; set; }
+        public string UserImage { get; set; }
     }
 }

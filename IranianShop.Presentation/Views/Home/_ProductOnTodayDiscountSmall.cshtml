@@ -1,16 +1,9 @@
 ﻿@model TodayDiscount
 
 <div class="product-sm">
-    <a class="custom-tooltip more-options">
-        <i class="fas fa-ellipsis-v"></i>
-        <div class="custom-tooltip-content">
-            <p>
-                hello
-            </p>
-        </div>
-    </a>
+    <partial name="_MoreOptionProduct" />
 
-    <a  asp-action="Index" asp-controller="Products" asp-route-id="@Model.ProductId" asp-route-productName="@Model.Product.ProductName.Replace(" ","-")" title="@Model.Product.ProductName">
+    <a asp-action="Index" asp-controller="Products" asp-route-id="@Model.ProductId" asp-route-productName="@Model.Product.ProductName.Replace(" ","-")" title="@Model.Product.ProductName">
         <div class="product-sm-image">
             <img src="~/Site/SitePhotos/Products/MainPhoto/@Model.Product.Image" alt="@Model.Product.AltImage" />
         </div>

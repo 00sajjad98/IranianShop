@@ -18,15 +18,13 @@ namespace IranianShop.Service.Serivces.DomainService.Implementation
             _orderDetailRepository = orderDetailRepository;
         }
 
-        public double CalculateTotalPrice(List<OrderDetail> orderDetails)
+        public int CalculateTotalPrice(List<OrderDetail> orderDetails)
         {
-            double totalPrice = 0;
-
+            int totalPrice = 0;
             foreach (var item in orderDetails)
             {
-                totalPrice += (item.Price * item.Count);
+                totalPrice += (item.TotalPriceAfterDiscount != 0) ? item.TotalPriceAfterDiscount : item.TotalPrice;
             }
-
             return totalPrice;
         }
 
@@ -37,10 +35,10 @@ namespace IranianShop.Service.Serivces.DomainService.Implementation
             List<Order> orders = await _orderRepository.GetEntitiesByFilterAsync(e => e.Hidden == false && e.IsFinal == true, f => f.OrderByDescending(e => e.DateCreated), take, skip, i => i.User, i => i.DiscountCode);
             if (orders is not null)
             {
-                List<string> productImges = new List<string>();
                 foreach (var order in orders)
                 {
                     List<OrderDetail> orderDetails = await _orderDetailRepository.GetEntitiesByConditionAsync(e => e.Hidden == false && e.OrderId == order.Id, null, e => e.Product);
+                    List<string> productImges = new List<string>();
 
                     foreach (var item in orderDetails)
                     {
@@ -51,7 +49,8 @@ namespace IranianShop.Service.Serivces.DomainService.Implementation
                     {
                         UserName = order.User.UserName,
                         TotalPrice = (order.TotalPirceAfterDiscount == 0) ? order.TotalPrice : order.TotalPirceAfterDiscount,
-                        ProductsImages = productImges
+                        ProductsImages = productImges,
+                        UserImage = order.User.Image
                     });
                 }
                 return models;

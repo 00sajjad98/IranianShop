@@ -8,7 +8,7 @@
             return false;
         }
 
-        $(".searchBoxInput").autocomplete({
+        $("#searchBoxInputOnHeader").autocomplete({
             minLength: 1,
             focus: updateTextBox,
             select: updateTextBox,
@@ -24,9 +24,29 @@
                 })
             }
         }).autocomplete('instance')._renderItem = function (ul, item) {
-
-            return $('<li>').append('<a style="display:block">' + ' <img class="img-on-autocomplete" src=/Site/SitePhotos/Products/MainPhoto/' + item.Image + ' />' + item.ProductName + '</a>').appendTo(ul);
+            return $('<li>').append('<a style="display:block;font-size:10pt">' + ' <img class="img-on-autocomplete" src=/Site/SitePhotos/Products/MainPhoto/' + item.Image + ' />' + item.ProductName + '</a>').appendTo(ul);
         }
+
+        $("#searchBoxInput").autocomplete({
+            minLength: 1,
+            focus: updateTextBox,
+            select: updateTextBox,
+            source: function (request, response) {
+                $.ajax({
+                    url: "/Archive/AutoCompleteTextBox",
+                    method: 'post',
+                    data: { term: request.term },
+                    dataType: 'json',
+                    success: function (data) {
+                        response(data);
+                    }
+                })
+            }
+        }).autocomplete('instance')._renderItem = function (ul, item) {
+            return $('<li>').append('<a style="display:block;font-size:10pt">' + ' <img class="img-on-autocomplete" src=/Site/SitePhotos/Products/MainPhoto/' + item.Image + ' />' + item.ProductName + '</a>').appendTo(ul);
+        }
+
+     
     })
 
 </script>

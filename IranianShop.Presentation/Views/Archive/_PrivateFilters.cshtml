@@ -1,0 +1,43 @@
+﻿@model List<PrivateFilter>
+
+<div class="filter-box">
+    <div class="filter-box-title">
+        <a onclick="ShowFilterBoxContent('.privateFilter' )">
+            <span>سایر فیلتر ها </span>
+            <span> <i class="fas fa-angle-down privateFilter"></i></span>
+        </a>
+    </div>
+    <div class="filter-box-content privateFilter">
+        @foreach (var item in Model)
+        {
+
+            <div class="filter-box">
+
+                <div class="filter-box-title">
+                    <a onclick="ShowFilterBoxContent('.privateFilter@(item.Id)' )">
+                        <span class="fw-bolder">@item.Title</span>
+                        <span>
+                            <i class="fas fa-angle-down privateFilter@(item.Id)"></i>
+                        </span>
+                    </a>
+                </div>
+
+                <div class="filter-box-content privateFilter@(item.Id)">
+                    <div class="d-flex flex-column">
+
+                        @foreach (var value in item.Value.Split(","))
+                        {
+                            <div class="d-flex justify-content-between">
+
+                                <label for="@item.Id">@value</label>
+                                <input type="checkbox" id="@item.Id" value="@value" onchange="submitForm('ArchiveForm')" name="privateFilters" class="custom-checkbox" />
+                            </div>
+                                }
+
+                        </div>
+                </div>
+
+            </div>
+        }
+    </div>
+</div>

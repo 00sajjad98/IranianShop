@@ -6,12 +6,13 @@
         <input type="hidden" value="@Model.ProductId" asp-for="ProductId" />
         <input type="hidden" asp-for="UserId" value="@User.FindFirst(ClaimTypes.NameIdentifier).Value" />
         <input type="hidden" name="productName" value="@Model.Product.ProductName" />
+
         <div class="row">
 
             <div class="col-12 my-2">
                 <fieldset>
                     <legend>نظر ارزشمند شما : </legend>
-                    <textarea id="editor" class="w-100" asp-for="Comment"></textarea>
+                    <textarea  class="w-100 editor" asp-for="Comment"></textarea>
                 </fieldset>
             </div>
 
@@ -53,3 +54,4 @@
         </div>
     </form>
 </div>
+

@@ -57,7 +57,7 @@ namespace IranianShop.Domain.Entities
 
 
         [Display(Name = "قیمت")]
-        public double Price { get; set; }
+        public int Price { get; set; }
 
 
         [Display(Name = "درباره عکس")]

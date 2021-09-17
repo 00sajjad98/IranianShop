@@ -24,5 +24,8 @@ namespace IranianShop.Domain.ViewModels.ContactUs
         [Required(ErrorMessage = "{0} نمی تواند خالی باشد")]
         [MaxLength(1000, ErrorMessage = "شما بیش از حد مجاز کاراکتر وارد کرده اید")]
         public string Comment { get; set; }
+
+        public string GoogleReCAPTCHAToken { get; set; }
+
     }
 }

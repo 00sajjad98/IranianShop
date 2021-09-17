@@ -17,20 +17,18 @@ namespace IranianShop.Domain.Entities
         [Display(Name = "کاربر")]
         public string UserId { get; set; }
 
+
         [Display(Name = "کد تخفیف")]
         public string DiscountCodeId { get; set; }
 
 
         [Display(Name = "جمع کل")]
         [Required(ErrorMessage = "{0} نمی تواند خالی باشد")]
-        public double TotalPrice { get; set; }
+        public int TotalPrice { get; set; }
 
 
         [Display(Name = "جمع کل پس از تخفیف")]
-        public double TotalPirceAfterDiscount { get; set; }
-
-        [Display(Name = "از کد تخفیف استفاده شده؟")]
-        public bool UseDiscountCode { get; set; }
+        public int TotalPirceAfterDiscount { get; set; }
 
 
         [Display(Name = "نهایی شده")]

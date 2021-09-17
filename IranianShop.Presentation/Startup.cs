@@ -1,4 +1,5 @@
 using IranianShop.Domain.Entities;
+using IranianShop.Domain.GoogleReCAPTCHA;
 using IranianShop.Infrastructure.ApploicationDbContext;
 using IranianShop.Infrastructure.Infrastructure.Implementation;
 using IranianShop.Infrastructure.Infrastructure.Interface;
@@ -16,6 +17,7 @@ using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
 using System;
+using WebMarkupMin.AspNetCore5;
 
 namespace IranianShop.Presentation
 {
@@ -45,7 +47,7 @@ namespace IranianShop.Presentation
 
             services.AddDbContext<IranianShopDbContext>(options =>
             {
-                options.UseSqlServer(Configuration["ConnectionStrings:DefaultConnection"]);
+                options.UseSqlServer(Configuration.GetConnectionString("DefaultConnection"));
             });
 
             services.AddIdentity<User, Role>(option =>
@@ -54,7 +56,6 @@ namespace IranianShop.Presentation
                 option.Password.RequireLowercase = false;
                 option.Password.RequireUppercase = false;
                 option.Password.RequireNonAlphanumeric = false;
-                option.Lockout.DefaultLockoutTimeSpan = TimeSpan.FromDays(365);
             }).AddEntityFrameworkStores<IranianShopDbContext>().AddDefaultTokenProviders();
 
             services.AddAutoMapper(options =>
@@ -74,7 +75,14 @@ namespace IranianShop.Presentation
             services.AddScoped<ISendRequestToParsGreenService, SendRequestToParsGreenService>();
             services.AddScoped<IOrderService, OrderService>();
             services.AddScoped<IProductService, ProductService>();
-
+            services.AddScoped<IArticleService, ArticleService>();
+            services.AddScoped<IGoogleReCAPTCHAService, GoogleReCAPTCHAService>();
+            services.Configure<ReCAPTCHASetting>(Configuration.GetSection("GoogleReCAPTCHA"));
+            services.AddWebMarkupMin(option =>
+            {
+                option.AllowCompressionInDevelopmentEnvironment = true;
+                option.AllowMinificationInDevelopmentEnvironment = true;
+            }).AddHtmlMinification().AddHttpCompression().AddXhtmlMinification().AddXmlMinification();
 
             #endregion
 
@@ -85,7 +93,6 @@ namespace IranianShop.Presentation
                 options.AccessDeniedPath = "/NotFound";
                 options.ExpireTimeSpan = TimeSpan.FromDays(365);
                 options.LogoutPath = "/SignOut";
-
             });
         }
 
@@ -106,7 +113,7 @@ namespace IranianShop.Presentation
             app.UseRouting();
             app.UseAuthentication();
             app.UseAuthorization();
-
+            app.UseWebMarkupMin();
             app.UseEndpoints(endpoints =>
             {
                 endpoints.MapControllerRoute(

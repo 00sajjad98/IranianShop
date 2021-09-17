@@ -39,6 +39,7 @@ namespace IranianShop.Service.Serivces.ApplicationServices.Implementation
         public async Task<User> RegisterUser(RegisterViewModel registerViewModel)
         {
             User user = _mapper.Map<User>(registerViewModel);
+            user.UserName = user.UserName.Trim().ToLower();
             user.DateCreated = DateTime.Now;
             user.DateModified = DateTime.Now;
             user.Hidden = false;
@@ -49,6 +50,7 @@ namespace IranianShop.Service.Serivces.ApplicationServices.Implementation
         public async Task<User> RegisterUser(RegisterViewModel registerViewModel, string verificationCode)
         {
             User user = _mapper.Map<User>(registerViewModel);
+            user.UserName = user.UserName.Trim().ToLower();
             user.VerificatoinCode = verificationCode;
             user.DateCreated = DateTime.Now;
             user.DateModified = DateTime.Now;

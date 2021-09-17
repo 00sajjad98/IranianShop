@@ -2,7 +2,8 @@
 @{
     ViewData["Title"] = "محصولات فروشگاه";
     List<Category> categories = (ViewData["categoryNames"] is not null) ? (List<Category>)ViewData["categoryNames"] : new List<Category>();
-
+    List<PrivateFilter> privateFilters = (TempData["privateFilters"] is not null) ? TempData["privateFilters"] as List<PrivateFilter> : null;
+    int pagginationCount = (int)ViewBag.pagginationCount;
 }
 
 @section beardcrumb{
@@ -28,10 +29,11 @@
         <div class="row">
             <div class="col-12 col-md-4 col-lg-3">
                 <form asp-action="Index" asp-controller="Archive" method="get" name="ArchiveForm">
+                    <input type="hidden" name="pageId" value="1" />
 
                     <!-- #region SearchBox -->
                     <div class="filter-search-box">
-                        <input type="text" class="search-box-input searchBoxInput"  value="@ViewBag.productName" name="productName" placeholder="محصول مورد نظر خود را جستجو کنید" />
+                        <input type="text" class="search-box-input searchBoxInput" id="searchBoxInput" value="@ViewBag.productName" name="productName" placeholder="محصول مورد نظر خود را جستجو کنید" />
                         <a onclick="submitForm('ArchiveForm')"><i class="fas fa-search"></i></a>
                     </div>
                     <!-- #endregion SearchBox -->
@@ -83,6 +85,12 @@
                         <!-- #region FilterByCategories -->
                         <partial name="_FilterByCategory" model="@categories" />
                         <!-- #endregion FilterByCategories -->
+                        <!--#region privateFilter-->
+                        @if (privateFilters is not null && privateFilters.Any())
+                        {
+                            <partial name="_PrivateFilters" model="privateFilters" />
+                        }
+                        <!--#endregion privateFilter-->
                     </div>
                     <!-- #endregion Filter-box -->
 
@@ -90,26 +98,44 @@
             </div>
             <div class="col-12 col-md-8 col-lg-9">
                 <!-- #region products -->
-                <div class="row">
-                    @if (Model is not null && Model.Any())
-                    {
-                    
-                            @foreach (var item in Model)
-                            {
-                                <div class="col-12 col-lg-6 col-xxl-4">
-                                    <partial name="_SmallProduct" model="item" />
-                                </div>
+                @if (Model is not null && Model.Any())
+                {
+                    <div class="row">
+                        @foreach (var item in Model)
+                        {
+                            <div class="col-12 col-lg-6 col-xxl-4 my-1 my-md-0">
+                                <partial name="_SmallProduct" model="item" />
+                            </div>
 
-                            }
-                    }
-                    else
-                    {
+                        }
+
+
+                    </div>
+                    <div class="row">
                         <div class="col-12">
-                            <img src="~/Site/img/ProductNotFound.png" class="productNotfound" />
-                        </div>
-                    }
+                            <div class="paggination">
 
-                </div>
+                                @for (int i = 1; i <= pagginationCount; i++)
+                                {
+                                    <a onclick="ChangePageId('@i','ArchiveForm')">@i</a>
+                                }
+
+
+                            </div>
+                        </div>
+                    </div>
+                }
+                else
+                {
+                    <div class="row">
+                        <div class="col-12">
+                            <div class="d-flex justify-content-center">
+                                <img src="~/Site/img/ProductNotFound.png" class="productNotfound" />
+                            </div>
+                        </div>
+                    </div>
+                }
+
                 <!-- #endregion products -->
             </div>
         </div>

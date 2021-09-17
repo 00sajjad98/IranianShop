@@ -1,5 +1,6 @@
 ﻿using AutoMapper;
 using IranianShop.Domain.Entities;
+using IranianShop.Domain.GoogleReCAPTCHA;
 using IranianShop.Domain.ViewModels.ContactUs;
 using IranianShop.Infrastructure.Infrastructure.Interface;
 using IranianShop.Service.Enums.Alert;
@@ -16,13 +17,16 @@ namespace IranianShop.Presentation.Controllers
         private readonly IMapper _mapper;
         private readonly ISenderService _senderService;
         private readonly IRenderViewService _renderViewService;
-        public ContactAndAboutUsController(IRepository<ContactUs> contactUsRepository, IAlertService alertService, IMapper mapper, ISenderService senderService, IRenderViewService renderViewService)
+        private readonly IGoogleReCAPTCHAService _googleReCAPTCHAService;
+
+        public ContactAndAboutUsController(IRepository<ContactUs> contactUsRepository, IAlertService alertService, IMapper mapper, ISenderService senderService, IRenderViewService renderViewService, IGoogleReCAPTCHAService googleReCAPTCHAService)
         {
             _contactUsRepository = contactUsRepository;
             _alertService = alertService;
             _mapper = mapper;
             _senderService = senderService;
             _renderViewService = renderViewService;
+            _googleReCAPTCHAService = googleReCAPTCHAService;
         }
 
         #region ContactUs
@@ -40,6 +44,14 @@ namespace IranianShop.Presentation.Controllers
         {
             if (ModelState.IsValid)
             {
+                GoogleReCAPTCHAResponse googleResponse = await _googleReCAPTCHAService.ReCAPTCHAVerification(viewModel.GoogleReCAPTCHAToken);
+
+                if (!googleResponse.Success && googleResponse.Score <= 0.5)
+                {
+                    TempData["alert"] = _alertService.ShowAlert(AlertType.toastr, AlertActionType.error, "پیغام شکست عملیات", "متاسفانه شما توسط گوگل تایید نشده اید");
+                    return View(viewModel);
+                }
+
                 ContactUs contactus = _mapper.Map<ContactUs>(viewModel);
                 await _contactUsRepository.InsertEntityAsync(contactus);
                 await _contactUsRepository.SaveChangeAsync();

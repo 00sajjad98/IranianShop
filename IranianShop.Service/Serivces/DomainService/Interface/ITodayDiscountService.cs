@@ -1,7 +1,10 @@
-﻿namespace IranianShop.Service.Serivces.DomainService.Interface
+﻿using System.Collections.Generic;
+
+namespace IranianShop.Service.Serivces.DomainService.Interface
 {
     public interface ITodayDiscountService
     {
-        double CalculatePriceAfterDiscount(byte percentageDiscount, double productPrice);
+        int CalculatePriceAfterDiscount(byte percentageDiscount, int productPrice);
+        bool TheseProductsAreInTheTodayDiscount(List<string> productId);
     }
 }

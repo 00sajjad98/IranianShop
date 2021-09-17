@@ -1,9 +1,10 @@
-﻿using Microsoft.AspNetCore.Mvc;
+﻿using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Mvc;
 
 namespace IranianShop.Presentation.Areas.AdminPanel.Controllers
 {
     [Area("AdminPanel")]
-    //[Authorize(Roles = "Owner")]
+    [Authorize(Policy = "OwnerRoleAndAdminRole")]
 
     public class HomeController : Controller
     {

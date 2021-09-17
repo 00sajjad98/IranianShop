@@ -40,7 +40,7 @@
         <div class="row">
             <div class="col-12 col-lg-6">
                 <div class="main-img">
-                    <img src="~/Site/SitePhotos/Products/MainPhoto/@Model.Image" alt="@Model.AltImage" srcset="" />
+                    <img src="~/Site/SitePhotos/Products/MainPhoto/@Model.Image" class="OriginalImage" alt="@Model.AltImage" srcset="" />
                 </div>
 
                 @await Component.InvokeAsync("ProductGallery", Model.Id)
@@ -91,13 +91,13 @@
 
 
                     <div class="addProductToBasket">
-                        <form asp-action="AddProductToCart" asp-controller="Products">
+                        <form asp-action="AddProductToCart" asp-controller="Products" asp-route-productId="@Model.Id">
                             <div>
                                 <button type="submit" class="btn  btn-primary">افزودن به سبد خرید</button>
                             </div>
                             <div class="NumberOfProductsToAddToCart">
                                 <button type="button" onclick="Calculate('sum')">+</button>
-                                <input type="text" value="0" id="numberOfProducts" name="productCount" min="0" readonly>
+                                <input type="text" value="1" id="numberOfProducts" name="productCount" min="1" readonly>
                                 <button type="button" onclick="Calculate('minus')">-</button>
                             </div>
                         </form>
@@ -165,7 +165,7 @@
                         else
                         {
                             <div class="alert alert-primary">
-                                <h4>برای ثبت نظرتان اول وارد سایت شوید</h4>
+                                <h4>برای ثبت نظرتان اول <a asp-action="Login" asp-controller="Auth">وارد سایت</a> شوید</h4>
                             </div>
                         }
                         <div class="comments">
@@ -194,3 +194,9 @@
 </section>
 
 <!-- #endregion Single-product -->
+
+
+@section Scripts{
+    <partial name="_PrivateScripts" />
+<partial name="_CKEditor" />
+}

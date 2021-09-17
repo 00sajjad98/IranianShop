@@ -27,5 +27,7 @@ namespace IranianShop.Domain.ViewModels.AuthViewModels
 
         [Display(Name = "مرا به خاطر بسپار")]
         public bool RememberMe { get; set; }
+
+        public string GoogleReCAPTCHAToken { get; set; }
     }
 }

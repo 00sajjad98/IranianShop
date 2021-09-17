@@ -17,10 +17,6 @@ namespace IranianShop.Domain.Entities
         public string UserId { get; set; }
 
 
-        [Display(Name = "علت گزارش دادن")]
-        [Required(ErrorMessage = "{0} نمی تواند خالی باشد")]
-        public string ReasonForReporting { get; set; }
-
         #endregion
 
         #region NavigationProeprties

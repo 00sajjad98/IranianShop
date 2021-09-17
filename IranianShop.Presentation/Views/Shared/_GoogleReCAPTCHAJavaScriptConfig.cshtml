@@ -1,0 +1,14 @@
+﻿@inject IOptions<ReCAPTCHASetting> option
+
+
+<script src="https://www.google.com/recaptcha/api.js?render=@option.Value.ReCAPTCHA_Site_Key"></script>
+<script>
+ 
+        grecaptcha.ready(function () {
+            grecaptcha.execute('@option.Value.ReCAPTCHA_Site_Key', { action: 'submit' }).then(function (token) {
+                debugger;
+                $(".googleReCaptcha").val(token);
+            });
+        });
+    
+</script>

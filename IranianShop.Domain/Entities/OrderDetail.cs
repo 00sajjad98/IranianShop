@@ -24,8 +24,19 @@ namespace IranianShop.Domain.Entities
 
         [Display(Name = "قیمت")]
         [Required(ErrorMessage = "{0} نمی تواند خالی باشد")]
-        public double Price { get; set; }
+        public int Price { get; set; }
 
+        [Display(Name = "قیمت کل")]
+        public int TotalPrice { get; set; }
+
+        [Display(Name = "مقدار تخفیف")]
+        public int DiscountAmount { get; set; }
+
+        [Display(Name = "قیمت محصول پس از تخفیف")]
+        public int PriceAfterDiscount { get; set; }
+
+        [Display(Name = "قیمت کل پس از تخفیف")]
+        public int TotalPriceAfterDiscount { get; set; }
         #endregion
 
         #region NavigationProperties

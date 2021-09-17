@@ -29,9 +29,6 @@
                                         @Html.DisplayNameFor(model => model.ProductComment.Comment)
                                     </th>
                                     <th>
-                                        @Html.DisplayNameFor(model => model.ReasonForReporting)
-                                    </th>
-                                    <th>
                                         @Html.DisplayNameFor(model => model.DateCreated)
                                     </th>
                                     <th></th>
@@ -47,9 +44,6 @@
                                         </td>
                                         <td>
                                             @Html.Raw(item.ProductComment.Comment)
-                                        </td>
-                                        <td>
-                                            @item.ReasonForReporting.Substring(0,50)
                                         </td>
                                         <td>
                                             @item.DateCreated.ToShamsi()

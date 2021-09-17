@@ -41,6 +41,8 @@ namespace IranianShop.Domain.Entities
         [MaxLength(100)]
         public string UserRecommendation { get; set; }
 
+     
+
 
         [Display(Name = "پاسخ داده شد به")]
         public string ReplyTo { get; set; }

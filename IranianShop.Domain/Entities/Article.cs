@@ -1,5 +1,6 @@
 ﻿using IranianShop.Domain.Common;
 using Microsoft.AspNetCore.Mvc;
+using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
 
@@ -7,6 +8,10 @@ namespace IranianShop.Domain.Entities
 {
     public class Article : BaseEntity
     {
+        public Article()
+        {
+            VisitArticles = new HashSet<VisitArticle>();
+        }
 
         #region Properties
 
@@ -53,6 +58,10 @@ namespace IranianShop.Domain.Entities
         [ForeignKey(nameof(UserId))]
         [InverseProperty(nameof(Entities.User.Articles))]
         public virtual User User { get; set; }
+
+
+        [InverseProperty(nameof(VisitArticle.Article))]
+        public virtual ICollection<VisitArticle> VisitArticles { get; set; }
 
         #endregion
     }

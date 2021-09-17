@@ -1,13 +1,5 @@
 ﻿<script>
     //#region basket
-    $(function () {
-        var prices = $(".totalprice");
-        var total = 0;
-        for (let index = 0; index < prices.length; index++) {
-            total = total + parseFloat(prices[index].textContent);
-        }
-        $(".amount-payable span:nth-child(2)").text(total);
-    });
 
     function EnableDiscountCode(orderId) {
 

@@ -1,0 +1,8 @@
+﻿<script>
+    function ChangeOriginalProductImage(originalImageClassName, element) {
+        let originalImage = $("." + originalImageClassName).attr("src");
+        let NonOrigianlImage = $(element).attr("src");
+        $("." + originalImageClassName).attr("src", NonOrigianlImage);
+        $(element).attr("src", originalImage);
+    }
+</script>

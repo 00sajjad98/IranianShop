@@ -6,7 +6,10 @@
 
     @foreach (var comment in Model)
     {
-
+        if (comment.Reply != null)
+        {
+            break;
+        }
         <div class="comment-content">
             <div>
                 <img src="~/Site/SitePhotos/Users/ThumbnailPhoto/@comment.User.Image" alt="userImage">
@@ -21,56 +24,57 @@
                     @Html.Raw(comment.Comment)
                 </p>
             </div>
-            <div>
-                <a class="custom-tooltip">
-                    <i class="fas fa-ellipsis-v"></i>
-                    <div class="custom-tooltip-content">
-                        <p onclick="document.location.href='https://google.com'">
-                            <span><i class="fas fa-info-circle"></i></span>
-                            <span>گزارش</span>
+            @if (User.Identity.IsAuthenticated)
+            {
+                <div>
+                    <div class="custom-tooltip">
+                        <partial name="_MoreOptionComment" model="@comment.Id" />
+                    </div>
+                </div>
+            }
+        </div>
+        @if (comment.InverseReply != null && comment.InverseReply.Any())
+        {
+            foreach (var subcomment in comment.InverseReply)
+            {
+                <div class="comment-content">
+                    <div>
+                        <img src="~/Site/SitePhotos/Users/ThumbnailPhoto/@comment.User.Image" alt="">
+                        <p>@subcomment.User.UserName</p>
+                        <p>@subcomment.DateCreated.ToShamsi()</p>
+                    </div>
+                    <div>
+                        <p>
+                            <span><i class="fas fa-reply text-danger"></i></span><span>
+                                پاسخ داده شد به
+                                :
+                            </span><span>@subcomment.Reply.User.UserName</span>
+                        </p>
+                        <p>
+                            @Html.Raw(subcomment.Comment)
                         </p>
                     </div>
-                </a>
-            </div>
+                    @if (User.Identity.IsAuthenticated)
+                    {
+                        <div>
+                            <a class="custom-tooltip">
+                                <i class="fas fa-ellipsis-v"></i>
+                                <div class="custom-tooltip-content">
+                                    <p onclick="document.location.href='https://google.com'">
+                                        <span><i class="fas fa-info-circle"></i></span>
+                                        <span>گزارش</span>
+                                    </p>
+                                </div>
+                            </a>
+                        </div>}
+                </div>
 
-        </div>
+            }
+
+        }
+
     }
 
-    @*<div class="comment-content">
-        <div>
-            <img src="./img/man-icon.png" alt="">
-            <p>سجاد بلوکی</p>
-            <p>1400/02/03</p>
-        </div>
-        <div>
-            <h2 class="text-success">خرید این محصول را توصیه می کنم</h2>
-            <p><span>4.5</span><span><i class="fas fa-star text-warning"></i></span></p>
-            <p>
-                <span><i class="fas fa-reply text-danger"></i></span><span>
-                    پاسخ داده شد به
-                    :
-                </span><span>سید علیرضا موسوی</span>
-            </p>
-            <p>
-                Lorem ipsum dolor sit amet consectetur adipisicing elit. Dolorem aperiam
-                fuga
-                totam, enim eligendi a? Sequi, debitis! Vero laboriosam nisi nostrum nihil
-                odit eius provident, voluptatibus magni corporis accusantium libero!
-            </p>
-        </div>
-        <div>
-            <a class="custom-tooltip">
-                <i class="fas fa-ellipsis-v"></i>
-                <div class="custom-tooltip-content">
-                    <p onclick="document.location.href='https://google.com'">
-                        <span><i class="fas fa-info-circle"></i></span>
-                        <span>گزارش</span>
-                    </p>
-                </div>
-            </a>
-        </div>
-
-    </div>*@
 }
 
 else

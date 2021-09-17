@@ -1,4 +1,4 @@
-﻿@model UserOnAdminViewModel
+﻿@model CreateUserOnAdminViewModel
 @{
     ViewData["Title"] = "افزودن کاربر جدید";
 }
@@ -13,65 +13,62 @@
             </div>
             <div class="card-body">
                 <div class="px-3">
-                    <form class="form" asp-action="Create" asp-controller="Users" asp-area="AdminPanel" enctype="multipart/form-data">
+                    <form class="form" asp-action="Create" enctype="multipart/form-data">
                         <div class="form-body">
 
-                            <div class="form-group">
-                                <label asp-for="UserName" class="control-label"></label>
-                                <input asp-for="UserName" class="form-control" />
-                                <span asp-validation-for="UserName" class="text-danger"></span>
-                            </div>
+                            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
 
 
                             <div class="form-group">
-                                <label asp-for="Image" class="control-label"></label>
-                                <input asp-for="Image" class="form-control" accept="image/*" type="file" />
-                                <span asp-validation-for="Image" class="text-danger"></span>
+                                <label asp-for="@Model.UserName" class="control-label"></label>
+                                <input asp-for="@Model.UserName" class="form-control" />
+                                <span asp-validation-for="@Model.UserName" class="text-danger"></span>
                             </div>
 
                             <div class="form-group">
-                                <label asp-for="Email" class="control-label"></label>
-                                <input asp-for="Email" class="form-control" />
-                                <span asp-validation-for="Email" class="text-danger"></span>
-                            </div>
-
-                            <div class="form-group form-check">
-                                <label class="form-check-label">
-                                    @Html.DisplayNameFor(model => model.EmailConfirmed)         <input class="form-check-input custom-checkbox" asp-for="EmailConfirmed" />
-                                </label>
+                                <label asp-for="@Model.Email" class="control-label"></label>
+                                <input asp-for="@Model.Email" class="form-control" />
                             </div>
 
                             <div class="form-group">
-                                <label asp-for="PhoneNumber" class="control-label"></label>
-                                <input asp-for="PhoneNumber" class="form-control" />
-                                <span asp-validation-for="PhoneNumber" class="text-danger"></span>
-                            </div>
-
-                            <div class="form-group form-check">
-                                <label class="form-check-label">
-                                    @Html.DisplayNameFor(model => model.PhoneNumberConfirmed)         <input class="form-check-input custom-checkbox" asp-for="PhoneNumberConfirmed" />
-                                </label>
+                                <label asp-for="@Model.PhoneNumber" class="control-label"></label>
+                                <input asp-for="@Model.PhoneNumber" class="form-control" />
                             </div>
 
                             <div class="form-group">
-                                <label asp-for="Password" class="control-label"></label>
-                                <input asp-for="Password" class="form-control" />
-                                <span asp-validation-for="Password" class="text-danger"></span>
+                                <label asp-for="@Model.Image" class="control-label"></label>
+                                <input asp-for="@Model.Image" class="form-control" type="file" />
+                                <span asp-validation-for="@Model.Image" class="text-danger"></span>
+                            </div>
+
+                            <div class="form-group d-flex justify-content-between" >
+                                <div>
+                                    <label asp-for="@Model.PhoneNumberConfirmed" class="control-label"></label>
+                                    <input asp-for="@Model.PhoneNumberConfirmed" class=" custom-checkbox" />
+                                </div>
+                                <div>
+                                    <label asp-for="@Model.EmailConfirmed" class="control-label"></label>
+                                    <input asp-for="@Model.EmailConfirmed" class=" custom-checkbox" />
+                                </div>
                             </div>
 
                             <div class="form-group">
-                                <label asp-for="ConfirmPassword" class="control-label"></label>
-                                <input asp-for="ConfirmPassword" class="form-control" />
-                                <span asp-validation-for="ConfirmPassword" class="text-danger"></span>
+                                <label asp-for="@Model.Password" class="control-label"></label>
+                                <input asp-for="@Model.Password" class="form-control" />
+                                <span asp-validation-for="@Model.Password" class="text-danger"></span>
                             </div>
 
+                            <div class="form-group">
+                                <label asp-for="@Model.ConfirmPassword" class="control-label"></label>
+                                <input asp-for="@Model.ConfirmPassword" class="form-control" />
+                                <span asp-validation-for="@Model.ConfirmPassword" class="text-danger"></span>
+                            </div>
 
-                        </div>
-
-                        <div class="form-actions center">
-                            <button type="submit" class="btn btn-success">
-                                <i class="icon-note"></i> ذخیره
-                            </button>
+                            <div class="form-actions center">
+                                <button type="submit" class="btn btn-success">
+                                    <i class="icon-note"></i> ذخیره
+                                </button>
+                            </div>
                         </div>
                     </form>
                 </div>
@@ -79,6 +76,5 @@
         </div>
     </div>
 </div>
-@section Scripts{
-        <partial name="_ValidationScriptsPartial" />
-    }
+
+

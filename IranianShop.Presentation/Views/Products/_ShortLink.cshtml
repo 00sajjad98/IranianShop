@@ -7,7 +7,8 @@
         <p>لینک کوتاه : </p>
         <div class="custom-tooltip">
             <a id="shortLink">
-                @Configuration["applicationUrl"]p/@Model
+                <span>@Configuration["applicationUrl"]p/@Model</span>
+                <span class="mr-1"><i class="fa fa-clone" aria-hidden="true"></i></span>
             </a>
             <div class="custom-tooltip-content">
                 <a onclick="CopyToClipboard('#shortLink')">کپی آدرس</a>

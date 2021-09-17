@@ -1,0 +1,11 @@
+﻿@model string
+
+
+<div class="custom-tooltip more-options">
+    <i class="fas fa-ellipsis-v"></i>
+    <div class="custom-tooltip-content">
+        <a asp-action="ReportComment" asp-controller="Products" asp-route-userId="@User.FindFirstValue(ClaimTypes.NameIdentifier)" asp-route-commentId="@Model">گزارش </a>
+        <a asp-action="LikeOrDisLikeComment" asp-controller="Products" asp-route-userId="@User.FindFirstValue(ClaimTypes.NameIdentifier)" asp-route-commentId="@Model" asp-route-like="True">تایید نظر</a>
+        <a asp-action="LikeOrDisLikeComment" asp-controller="Products" asp-route-userId="@User.FindFirstValue(ClaimTypes.NameIdentifier)" asp-route-commentId="@Model" asp-route-like="False">عدم تایید نظر</a>
+    </div>
+</div>

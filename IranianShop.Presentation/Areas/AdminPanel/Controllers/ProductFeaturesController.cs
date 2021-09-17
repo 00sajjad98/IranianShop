@@ -187,13 +187,15 @@ namespace IranianShop.Presentation.Areas.AdminPanel.Controllers
         }
         #endregion
 
+        #region GetProductFeatures
         public async Task<List<ProductFeatureOnAdminViewModel>> GetProductFeatures(string productId)
         {
             List<ProductFeatureOnAdminViewModel> models = new List<ProductFeatureOnAdminViewModel>();
             Product product = await _productRepository.GetEntityByConditionAsync(e => e.Hidden == false && e.Id == productId, o => o.Subgroup);
-            List<FeatureGroup> featureGroups = await _featureGroupRepository.GetEntitiesByConditionAsync(f => f.Hidden == false);
             List<Feature> Features = await _featureRepository.GetEntitiesByConditionAsync(e => e.Hidden == false);
-            List<Feature> publicFeatures = Features.Where(e => !featureGroups.Any(f => f.FeatureId == e.Id) || featureGroups.Any(e => e.GroupId == product.Subgroup.GroupId)).Select(e => e).ToList();
+            List<FeatureGroup> featureGroups = await _featureGroupRepository.GetEntitiesByConditionAsync(f => f.Hidden == false, null, i => i.Feature);
+            List<Feature> publicFeatures = Features.Where(e => !featureGroups.Any(f => f.FeatureId == e.Id)).Select(e => e).ToList();
+            featureGroups = featureGroups.Where(e => e.GroupId == product.Subgroup.GroupId).ToList();
 
             foreach (var item in publicFeatures)
             {
@@ -204,8 +206,7 @@ namespace IranianShop.Presentation.Areas.AdminPanel.Controllers
                 });
             }
 
-            List<ProductFeature> productFeatures = await _productFeatureRepository.GetEntitiesByConditionAsync(f => f.Hidden == false && f.ProductId == productId, null, i => i.Product, i => i.Feature);
-            foreach (var item in productFeatures)
+            foreach (var item in featureGroups)
             {
                 models.Add(new ProductFeatureOnAdminViewModel
                 {
@@ -214,7 +215,9 @@ namespace IranianShop.Presentation.Areas.AdminPanel.Controllers
                 });
             }
 
+
             return models.Distinct().ToList();
         }
+        #endregion
     }
 }

@@ -111,6 +111,18 @@ $(function () {
 
 //#endregion Price-Range
 
+//#region ChangePageId
+
+
+function ChangePageId(pageId, formName) {
+    debugger;
+    $("input[name='pageId']").val(pageId);
+    submitForm(formName);
+}
+
+//#endregion ChangePageId
+
+
 //#region Login && Register inputs
 
 function focusFunc(element) {
@@ -212,18 +224,39 @@ function Calculate(typeOperation) {
 //#endregion HowMuchProductsToAddToCart
 
 //#region CKEditor
-$(function () {
-    ClassicEditor.create(document.querySelector("#editor")).catch((error) => {
-        console.error(error);
-    });
-});
+//DecoupledEditor
+//    .create(document.querySelector('#editor'), {
+//        // toolbar: [ 'heading', '|', 'bold', 'italic', 'link' ]
+//    })
+//    .then(editor => {
+//        const toolbarContainer = document.querySelector('main .toolbar-container');
+
+//        toolbarContainer.prepend(editor.ui.view.toolbar.element);
+
+//        window.editor = editor;
+//    })
+//    .catch(err => {
+//        console.error(err.stack);
+//    });
 //#endregion CKEditor
 
 //#region ShowSearchBox
 
 function ToggleSearchBox() {
-    $(".toggle-search-box").slideToggle(1500);
+    $(".toggle-search-box").toggle();
     AddActiveClass(".custom-body");
+}
+
+function contentSearchBox() {
+    var content = $("#searchBoxOnHeader > .search-box").val();
+    console.log("content : " + content);
+    if (content == "") {
+        $("#searchBoxOnHeader").css("border-radius", "10px");
+    }
+    else {
+        $("#searchBoxOnHeader").css("border-radius", "10px 10px 0 0");
+    }
+
 }
 
 //#endregion ShowSearchBox

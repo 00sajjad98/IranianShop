@@ -29,7 +29,7 @@
                         <div class="alert alert-info">
                             <div class="amount-payable">
                                 <span>مبلغ کل فاکتور شما به تومان : </span>
-                                <span class="text-danger"></span>
+                                <span class="text-danger">@ViewData["TotalPrice"]</span>
                             </div>
                         </div>
                         <table class="custom-table table">
@@ -57,11 +57,11 @@
 
                                         <td data-label="نام محصول">@item.Product.ProductName</td>
 
-                                        <td data-label="تعداد"><input  class="productcount" readonly value="@item.Count" ></td>
+                                        <td data-label="تعداد"><input class="productcount" readonly value="@item.Count"></td>
 
-                                        <td data-label="قیمت" class="price">@item.Price</td>
+                                        <td data-label="قیمت" class="price">@((item.PriceAfterDiscount != 0)?item.PriceAfterDiscount:item.Price)</td>
 
-                                        <td data-label="قیمت کل" class="totalprice">@(item.Count*item.Price)</td>
+                                        <td data-label="قیمت کل" class="totalprice">@((item.TotalPriceAfterDiscount != 0)?item.TotalPriceAfterDiscount:item.TotalPrice )</td>
 
                                         <td data-label="حذف از سبد"><a asp-action="DeleteProductFromCart" asp-controller="Cart" asp-route-orderDetailId="@item.Id" asp-route-userId="@item.Order.UserId" asp-route-orderId="@item.OrderId" class="btn btn-danger  text-white btn-sm"><i class="fa fa-trash" aria-hidden="true"></i></a></td>
                                     </tr>

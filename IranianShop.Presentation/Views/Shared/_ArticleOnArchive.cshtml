@@ -1,0 +1,21 @@
+﻿@model Article
+
+<div class="col-12 col-lg-6 col-xl-4">
+    <div class="articles">
+        <div class="article-content mt-lg-0 mt-2 mb-2">
+            <img src="~/Site/SitePhotos/Articles/MainPhoto/@Model.Image" class="article-img" alt="@Model.AltImage">
+            <p class="article-title">@Model.ArticleName</p>
+            <div class="article-info">
+                <p>
+                    <span><i class="fas fa-eye"></i>  </span>
+                    <span>@Model.CountVisit</span>
+                </p>
+                <p>
+                    <span><i class="fas fa-user"></i></span>
+                    <span>sajjad</span>
+                </p>
+            </div>
+            <a asp-action="Index" asp-controller="Article" asp-route-articleId="@Model.Id" asp-route-articleName="@Model.ArticleName.Replace(" ", "-")" class="btn btn-primary btn-sm w-100">مطالعه می کنم</a>
+        </div>
+    </div>
+</div>

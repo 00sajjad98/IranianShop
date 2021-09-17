@@ -436,14 +436,11 @@ namespace IranianShop.Infrastructure.Migrations
                     b.Property<bool>("IsFinal")
                         .HasColumnType("bit");
 
-                    b.Property<double>("TotalPirceAfterDiscount")
-                        .HasColumnType("float");
+                    b.Property<int>("TotalPirceAfterDiscount")
+                        .HasColumnType("int");
 
-                    b.Property<double>("TotalPrice")
-                        .HasColumnType("float");
-
-                    b.Property<bool>("UseDiscountCode")
-                        .HasColumnType("bit");
+                    b.Property<int>("TotalPrice")
+                        .HasColumnType("int");
 
                     b.Property<string>("UserId")
                         .HasColumnType("nvarchar(450)");
@@ -474,18 +471,30 @@ namespace IranianShop.Infrastructure.Migrations
                     b.Property<DateTime?>("DateOfHiding")
                         .HasColumnType("datetime2");
 
+                    b.Property<int>("DiscountAmount")
+                        .HasColumnType("int");
+
                     b.Property<bool>("Hidden")
                         .HasColumnType("bit");
 
                     b.Property<string>("OrderId")
                         .HasColumnType("nvarchar(450)");
 
-                    b.Property<double>("Price")
-                        .HasColumnType("float");
+                    b.Property<int>("Price")
+                        .HasColumnType("int");
+
+                    b.Property<int>("PriceAfterDiscount")
+                        .HasColumnType("int");
 
                     b.Property<string>("ProductId")
                         .IsRequired()
                         .HasColumnType("nvarchar(450)");
+
+                    b.Property<int>("TotalPrice")
+                        .HasColumnType("int");
+
+                    b.Property<int>("TotalPriceAfterDiscount")
+                        .HasColumnType("int");
 
                     b.HasKey("Id");
 
@@ -569,8 +578,8 @@ namespace IranianShop.Infrastructure.Migrations
                         .HasMaxLength(150)
                         .HasColumnType("nvarchar(150)");
 
-                    b.Property<double>("Price")
-                        .HasColumnType("float");
+                    b.Property<int>("Price")
+                        .HasColumnType("int");
 
                     b.Property<string>("ProductName")
                         .IsRequired()
@@ -672,10 +681,6 @@ namespace IranianShop.Infrastructure.Migrations
 
                     b.Property<bool>("Hidden")
                         .HasColumnType("bit");
-
-                    b.Property<string>("ReasonForReporting")
-                        .IsRequired()
-                        .HasColumnType("nvarchar(max)");
 
                     b.Property<string>("UserId")
                         .IsRequired()
@@ -895,8 +900,8 @@ namespace IranianShop.Infrastructure.Migrations
                     b.Property<bool>("IsActive")
                         .HasColumnType("bit");
 
-                    b.Property<double>("PriceAfterDiscount")
-                        .HasColumnType("float");
+                    b.Property<int>("PriceAfterDiscount")
+                        .HasColumnType("int");
 
                     b.Property<string>("ProductId")
                         .IsRequired()
@@ -1027,6 +1032,39 @@ namespace IranianShop.Infrastructure.Migrations
                     b.HasIndex("UserId");
 
                     b.ToTable("UsersDiscountCodes");
+                });
+
+            modelBuilder.Entity("IranianShop.Domain.Entities.VisitArticle", b =>
+                {
+                    b.Property<string>("Id")
+                        .HasColumnType("nvarchar(450)");
+
+                    b.Property<string>("ArticleId")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(450)");
+
+                    b.Property<DateTime>("DateCreated")
+                        .HasColumnType("datetime2");
+
+                    b.Property<DateTime>("DateModified")
+                        .HasColumnType("datetime2");
+
+                    b.Property<DateTime?>("DateOfHiding")
+                        .HasColumnType("datetime2");
+
+                    b.Property<bool>("Hidden")
+                        .HasColumnType("bit");
+
+                    b.Property<string>("UserIP")
+                        .IsRequired()
+                        .HasMaxLength(50)
+                        .HasColumnType("nvarchar(50)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("ArticleId");
+
+                    b.ToTable("VisitArticles");
                 });
 
             modelBuilder.Entity("IranianShop.Domain.Entities.Wallet", b =>
@@ -1439,6 +1477,17 @@ namespace IranianShop.Infrastructure.Migrations
                     b.Navigation("User");
                 });
 
+            modelBuilder.Entity("IranianShop.Domain.Entities.VisitArticle", b =>
+                {
+                    b.HasOne("IranianShop.Domain.Entities.Article", "Article")
+                        .WithMany("VisitArticles")
+                        .HasForeignKey("ArticleId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Article");
+                });
+
             modelBuilder.Entity("IranianShop.Domain.Entities.Wallet", b =>
                 {
                     b.HasOne("IranianShop.Domain.Entities.User", "User")
@@ -1510,6 +1559,11 @@ namespace IranianShop.Infrastructure.Migrations
                         .HasForeignKey("UserId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
+                });
+
+            modelBuilder.Entity("IranianShop.Domain.Entities.Article", b =>
+                {
+                    b.Navigation("VisitArticles");
                 });
 
             modelBuilder.Entity("IranianShop.Domain.Entities.Brand", b =>

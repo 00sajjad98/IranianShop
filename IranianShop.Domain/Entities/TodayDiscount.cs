@@ -18,7 +18,7 @@ namespace IranianShop.Domain.Entities
 
 
         [Display(Name = "قیمت محصول پس از تخفیف")]
-        public double PriceAfterDiscount { get; set; }
+        public int PriceAfterDiscount { get; set; }
 
         [Display(Name = "فعال است")]
         public bool IsActive { get; set; }

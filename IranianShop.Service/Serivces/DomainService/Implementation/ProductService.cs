@@ -21,9 +21,11 @@ namespace IranianShop.Service.Serivces.DomainService.Implementation
         {
             IQueryable<Product> query = _productRepository.GetEntitiesQueryable();
 
+            query = query.Where(e => e.Hidden == false);
+
             if (!string.IsNullOrEmpty(productName))
             {
-                query = query.Where(e => EF.Functions.Like(productName, "%" + productName + "%")); 
+                query = query.Where(e => EF.Functions.Like(e.ProductName, "%" + productName + "%"));
             }
 
             if (minPrice > 0)

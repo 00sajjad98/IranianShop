@@ -1,7 +1,6 @@
-﻿@model IEnumerable<User>
-@inject UserManager<User> userManager
+﻿@model IEnumerable<ShowUserOnAdminViewModel>
 @{
-    ViewData["Title"] = "تمامی کاربران";
+    ViewData["Title"] = "مدیریت کاربران";
     int counter = 1;
 }
 
@@ -11,7 +10,7 @@
             <div class="card">
                 <div class="card-header">
                     <div class="card-title-wrap bar-warning">
-                        <h4 class="card-title">مدیریت کاربران</h4>
+                        <h4 class="card-title">تمامی کاربران سایت</h4>
                     </div>
                     <p>
                         <a asp-action="Create" class="btn btn-outline-primary">افزودن کاربر جدید</a>
@@ -19,13 +18,17 @@
                 </div>
                 <div class="card-body">
                     <div class="card-block">
-                        <table class="table ">
+                        <table class="table">
                             <thead>
                                 <tr>
-                                    <th>#</th>
                                     <th>
-                                        نقش کاربر
+                                        #
                                     </th>
+
+                                    <th>
+                                        @Html.DisplayNameFor(model => model.Roles)
+                                    </th>
+
                                     <th>
                                         @Html.DisplayNameFor(model => model.UserName)
                                     </th>
@@ -49,73 +52,63 @@
                                 {
                                     <tr>
                                         <th scope="row">@(counter++)</th>
-                                        <td class="text-truncate">
-                                            @{
-                                                IList<string> roleNames = await userManager.GetRolesAsync(item);
-                                                if (roleNames is not null)
+
+                                        <td>
+                                            @foreach (var role in item.Roles)
+                                            {
+                                                switch (role)
                                                 {
+                                                    case "Owner":
+                                                        <span class="d-flex align-items-center">
+                                                            <i class="fa fa-dot-circle-o success font-medium-1 mr-1"></i>
+                                                            صاحب سایت
+                                                        </span>
+                                                        break;
 
-                                                    foreach (var rolename in roleNames)
-                                                    {
-                                                        switch (rolename)
-                                                        {
-                                                            case "Admin":
-                                                                {
-                                                                    <i class="fa fa-dot-circle-o primary font-medium-1 mr-1"></i>
-                                                                    <span>ادمین</span>
-                                                                    <br />
-                                                                    break;
-                                                                }
+                                                    case "Admin":
+                                                        <span class="d-flex align-items-center">
+                                                            <i class="fa fa-dot-circle-o warning font-medium-1 mr-1"></i>
+                                                            ادمین
+                                                        </span>
+                                                        break;
 
-                                                            case "User":
-                                                                {
-                                                                    <i class="fa fa-dot-circle-o warning font-medium-1 mr-1"></i>
-                                                                    <span>کاربر معمولی</span>
-                                                                    <br />
-                                                                    break;
-                                                                }
+                                                    case "User":
+                                                        <span class="d-flex align-items-center">
+                                                            <i class="fa fa-dot-circle-o primary font-medium-1 mr-1"></i>
+                                                            کاربر
+                                                        </span>
+                                                        break;
 
-                                                            case "Owner":
-                                                                {
-                                                                    <i class="fa fa-dot-circle-o success font-medium-1 mr-1">مدیرکل</i>
-                                                                    <br />
-                                                                    break;
-                                                                }
-
-                                                            @*case "Bloger":
-                                                                {
-                                                                    <i class="fa fa-dot-circle-o danger font-medium-1 mr-1">نویسنده مقالات</i>
-                                                                    <br />
-                                                                    break;
-                                                                }*@
-
-                                                            default:
-                                                                {
-                                                                    <i class="fa fa-dot-circle-o info font-medium-1 mr-1">@rolename.ToString()</i>
-                                                                    <br />
-                                                                    break;
-                                                                }
-                                                        }
-                                                    }
-
+                                                    default:
+                                                        <span class="d-flex align-items-center">
+                                                            <i class="fa fa-dot-circle-o success font-medium-1 mr-1"></i>
+                                                            نقش ناشناخته
+                                                        </span>
+                                                        break;
                                                 }
                                             }
+                                        </td>
 
+                                        <td>
+                                            @Html.DisplayFor(modelItem => item.UserName)
                                         </td>
-                                        <td class="text-truncate">
-                                            <span class="avatar avatar-xs">
-                                                <img class="box-shadow-2" src="~/Site/SitePhotos/Users/ThumbnailPhoto/@item.Image">
-                                            </span>
-                                            <span>@item.UserName</span>
+
+                                        <td>
+                                            @Html.DisplayFor(modelItem => item.Email)
                                         </td>
-                                        <td class="text-truncate">@item.Email</td>
-                                        <td class="text-truncate">@item.PhoneNumber</td>
-                                        <td class="text-truncate">@item.DateCreated.ToShamsi()</td>
-                                        <td class="text-truncate">
-                                            <a asp-action="Edit" class="btn btn-warning" asp-route-userId="@item.Id"><i class="icon-note"></i></a>
-                                            <a asp-action="Details" class="btn btn-info" asp-route-userId="@item.Id"><i class="icon-info"></i></a>
-                                            <a asp-action="Delete" class="btn btn-danger" asp-route-userId="@item.Id"><i class="icon-trash"></i></a>
-                                            <a onclick="ShowModal('نقش های کاربر','Users','AddUserToRoles','@item.Id')" class="btn btn-secondary"><i class="icon-star"></i></a>
+
+                                        <td>
+                                            @Html.DisplayFor(modelItem => item.PhoneNumber)
+                                        </td>
+
+                                        <td>
+                                            @item.DateCreated.ToShamsi()
+                                        </td>
+
+                                        <td>
+                                            <a asp-action="Edit" asp-route-userId="@item.Id" class="btn btn-outline-warning"><i class="icon-pencil"></i></a>
+                                            <a onclick="ShowModal('حذف کاربر','Users','Delete','@item.Id')" class="btn btn-outline-danger"><i class="icon-trash"></i></a>
+                                            <a onclick="ShowModal('اضافه کردن نقش به کاربر', 'Users', 'AddRole', '@item.Id')" class="btn btn-outline-primary"><i class="icon-star"></i></a>
                                         </td>
 
                                     </tr>
@@ -130,5 +123,5 @@
 </section>
 
 @section Scripts{
-                <partial name="_Modal" />
-            }
+    <partial name="_Modal" />
+}

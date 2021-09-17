@@ -1,7 +1,6 @@
 ﻿@{
     @inject UserManager<User> userManager
     User user = await userManager.Users.Include(e => e.Wallet).SingleOrDefaultAsync(u=>u.UserName==User.Identity.Name);
-    int a = 0;
 }
 
 
@@ -31,10 +30,9 @@
                         </a>
                         <div aria-labelledby="dropdownBasic3" class="dropdown-menu dropdown-menu-left">
                             <div class="arrow_box_right">
-                                <a href="user-profile-page.html" class="dropdown-item py-1"><i class="ft-edit ml-2"></i><span>پروفایل من</span></a><a href="chat.html" class="dropdown-item py-1"><i class="ft-message-circle ml-2"></i><span>چت من</span></a><a href="javascript:;" class="dropdown-item py-1"><i class="ft-settings ml-2"></i><span>تنظیمات</span></a>
-                                <div class="dropdown-divider"></div>
+                                <a asp-action="Index" asp-controller="Home" asp-area="" class="dropdown-item py-1 d-flex align-items-center"><i class="ft-airplay ml-2"></i><span>صفحه اصلی سایت</span></a>
                                 <form asp-action="SignOut" asp-controller="Auth" method="post">
-                                    <button class="dropdown-item" type="submit">
+                                    <button class="dropdown-item d-flex align-items-center" type="submit">
                                         <i class="ft-power ml-2"></i>
                                         خروج از حساب کاربری
                                     </button>

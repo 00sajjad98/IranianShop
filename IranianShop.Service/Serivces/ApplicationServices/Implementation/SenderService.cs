@@ -14,6 +14,18 @@ namespace IranianShop.Service.Serivces.ApplicationServices.Implementation
             _sendRequest = sendRequest;
         }
 
+        public async Task SendDesiredSms(string apiUrl, string authorizationKey, string[] mobilephone, string messageBody)
+        {
+            DesiredSmsRequest smsRequest = new DesiredSmsRequest
+            {
+                SmsBody = messageBody,
+                Mobiles = mobilephone,
+                SmsNumber = "10001000300024"
+            };
+
+            await _sendRequest.CallPostApi<DesiredSmsResponse>(apiUrl, smsRequest, authorizationKey);
+        }
+
         public void SendEmail(string To, string Subject, string Body)
         {
             using (MailMessage mail = new MailMessage())

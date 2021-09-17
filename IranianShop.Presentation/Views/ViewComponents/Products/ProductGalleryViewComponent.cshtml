@@ -8,7 +8,7 @@
                 @foreach (var item in Model)
                 {
                     <div class="swiper-slide">
-                        <img src="~/Site/SitePhotos/ProductGalleries/MainPhoto/@item.Image" alt="@item.AltImage" />
+                        <img src="~/Site/SitePhotos/ProductGalleries/MainPhoto/@item.Image" alt="@item.AltImage" onclick="ChangeOriginalProductImage('OriginalImage',this)" />
                     </div>
                 }
             </div>

@@ -50,7 +50,7 @@ namespace IranianShop.Presentation.Areas.AdminPanel.Controllers
 
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Create([Bind("CommentId,UserId,ReasonForReporting,Id,DateCreated,DateModified,Hidden,DateOfHiding")] ProductCommentReport productCommentReport)
+        public async Task<IActionResult> Create([Bind("CommentId,UserId,Id,DateCreated,DateModified,Hidden,DateOfHiding")] ProductCommentReport productCommentReport)
         {
             if (ModelState.IsValid)
             {
@@ -86,7 +86,7 @@ namespace IranianShop.Presentation.Areas.AdminPanel.Controllers
 
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Edit(string id, [Bind("CommentId,UserId,ReasonForReporting,Id,DateCreated,DateModified,Hidden,DateOfHiding")] ProductCommentReport productCommentReport)
+        public async Task<IActionResult> Edit(string id, [Bind("CommentId,UserId,Id,DateCreated,DateModified,Hidden,DateOfHiding")] ProductCommentReport productCommentReport)
         {
             if (id != productCommentReport.Id)
             {

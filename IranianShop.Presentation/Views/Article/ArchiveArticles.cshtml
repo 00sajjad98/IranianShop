@@ -1,20 +1,31 @@
-﻿@model List<Article> 
+﻿@model List<Article>
 @{
     ViewData["Title"] = "مقالات";
 }
+
+
+<!-- #region Custom Beardcrumb -->
+
+<section class="custom-beardcrumb">
+    <div class="container">
+        <div class="row">
+            <div class="col-12">
+                <a asp-action="Index" asp-controller="Home" class="custom-beardcrumb-content">صفحه اصلی</a>
+                <a aria-readonly="true">مقالات</a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- #endregion Custom Beardcrumb -->
 
 
 <section class="Archive">
     <div class="container">
         <div class="row">
             <div class="col-12 col-md-4 col-lg-3">
-                <form asp-action="Index" asp-controller="Archive" method="get" name="ArchiveForm">
-                    <!-- #region SearchBox -->
-                    <div class="filter-search-box">
-                        <input type="text" class="search-box-input searchBoxInput" value="@ViewBag.productName" name="productName" placeholder="محصول مورد نظر خود را جستجو کنید" />
-                        <a onclick="submitForm('ArchiveForm')"><i class="fas fa-search"></i></a>
-                    </div>
-                    <!-- #endregion SearchBox -->
+                <form asp-action="ArchiveArticles" asp-controller="Article" method="get" name="ArchiveForm">
+
                     <!-- #region Filter-box -->
                     <div class="filter">
                         <div class="filter-box">
@@ -30,11 +41,11 @@
                             <div class="filter-box-content Published-date">
                                 <div class="my-2">
                                     <label for="StartDateFrom">شروع تاریخ از : </label>
-                                    <input type="text" id="StartDateFrom" value="@ViewBag.startDateFrom" name="startDateFrom" class="form-control datepiker" />
+                                    <input type="text" id="startDate" value="@ViewData["startDate"]" name="startDate" class="form-control datepiker" />
                                 </div>
                                 <div class="my-2">
                                     <label for="EndDate">پایان تاریخ :</label>
-                                    <input type="text" id="EndDate" value="@ViewBag.endDate" name="EndDate" class="form-control datepiker" />
+                                    <input type="text" id="EndDate" value="@ViewData["endDate"]" name="endDate" class="form-control datepiker" />
                                 </div>
                                 <input type="submit" class="btn btn-sm btn-success w-100 my-1" value="اعمال" />
                             </div>
@@ -52,16 +63,15 @@
 
                         @foreach (var item in Model)
                         {
-                            <div class="col-12 col-lg-6 col-xxl-4">
-                                <partial name="_SmallProduct" model="item" />
-                            </div>
-
+                            <partial name="_ArticleOnArchive" model="@item" />
                         }
                     }
                     else
                     {
                         <div class="col-12">
-                            <img src="~/Site/img/ProductNotFound.png" class="productNotfound" />
+                            <div class="alert alert-info my-1 my-md-0 text-center">
+                                متاسفانه مقاله ای با این مشخصات یافت نشد
+                            </div>
                         </div>
                     }
 

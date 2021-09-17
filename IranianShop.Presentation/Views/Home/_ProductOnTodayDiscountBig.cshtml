@@ -1,11 +1,9 @@
 ﻿@model TodayDiscount
 
 <div class="product-big">
-    <a href="#" class="more-options">
-        <i class="fas fa-ellipsis-v"></i>
-    </a>
+    <partial name="_MoreOptionProduct" />
 
-    <a  asp-action="Index" asp-controller="Products" asp-route-id="@Model.ProductId" asp-route-productName="@Model.Product.ProductName.Replace(" ","-")" title="@Model.Product.ProductName">
+    <a asp-action="Index" asp-controller="Products" asp-route-id="@Model.ProductId" asp-route-productName="@Model.Product.ProductName.Replace(" ","-")" title="@Model.Product.ProductName">
         <img src="~/Site/SitePhotos/Products/MainPhoto/@Model.Product.Image" class="w-50" alt="@Model.Product.AltImage" />
         <h3>@Model.Product.ProductName</h3>
         <div class="product-rating" data-rating="@Model.Product.StarRate"></div>

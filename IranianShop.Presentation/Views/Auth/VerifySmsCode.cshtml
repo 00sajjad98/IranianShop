@@ -1,0 +1,49 @@
+﻿@{
+    ViewData["Title"] = "تایید شماره تلفن همراه";
+}
+
+@section beardcrumb{
+    <!-- #region Custom Beardcrumb -->
+
+    <section class="custom-beardcrumb">
+        <div class="container">
+            <div class="row">
+                <div class="col-12">
+                    <a asp-action="Index" asp-controller="Home" class="custom-beardcrumb-content">صفحه اصلی</a>
+                    <a aria-readonly="true">تایید شماره تلفن</a>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- #endregion Custom Beardcrumb -->
+}
+
+<!-- #region VerifySmsCode -->
+<section class="authentication">
+    <div class="container">
+        <div class="row">
+            <div class="col-12">
+                <div class="authentication-position">
+                    <div class="authentication-content">
+
+                        <div class="page-name">
+                            <h5>تایید شماره تلفن</h5>
+                        </div>
+                        <p style="text-align:center">لطفا کد تایید ارسال شده به موبایل خود را اینجا وارد کنید</p>
+
+                        <form asp-action="VerifySmsCode" asp-route-userId="@ViewBag.userId" method="post">
+                            <fieldset>
+                                <legend>کد تایید : </legend>
+                                <input type="text" name="ActiveCode" class="form-control" maxlength="5" />
+                            </fieldset>
+                            <div class="submit-button d-block mt-2">
+                                <input type="submit" class="btn btn-primary w-100 btn-sm mt-2" value="تایید کد" />
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+<!-- #endregion VerifySmsCode -->
